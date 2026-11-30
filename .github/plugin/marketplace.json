@@ -13,6 +13,11 @@
       "name": "architecture",
       "source": "plugins/architecture",
       "description": "Assess architectural maintainability from PR and Git evidence and recommend maintenance priorities."
+    },
+    {
+      "name": "engineering-workflow",
+      "source": "plugins/engineering-workflow",
+      "description": "Learn from completed coding-agent work and human feedback."
     }
   ],
   "metadata": {

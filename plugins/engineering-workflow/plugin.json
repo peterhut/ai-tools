@@ -1,0 +1,11 @@
+{
+  "name": "engineering-workflow",
+  "description": "Learn from completed coding-agent work and human feedback.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Peter Hut",
+    "url": "https://github.com/peterhut"
+  },
+  "repository": "https://github.com/peterhut/ai-tools",
+  "skills": ["explicit-skills/"]
+}
