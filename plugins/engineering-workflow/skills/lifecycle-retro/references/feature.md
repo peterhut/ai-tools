@@ -1,0 +1,5 @@
+# Feature retrospective
+
+Explicit selection of a coordinator workflow that states it includes a retrospective supplies invocation for that phase. Review once at integrated feature completion using available coordinator conversation, spec and ticket history, handovers, ADRs, review and council findings, diffs, test results and human feedback. References or plain text are sufficient. State material gaps if only a subset is available.
+
+Trace consequential changes in requirements, misunderstood domain terms, invalidated architectural premises, missed alternatives and deviations from the plan. Check whether reviews found real problems or created rework through false positives, and whether council discussion added evidence or left useful dissent behind. Consider coordination cost and whether slice boundaries helped or hindered integration. Compare claims in handovers against the integrated result where possible. Apply the same evidence threshold and produce one consolidated result, including when several slices supply evidence for the same lesson.

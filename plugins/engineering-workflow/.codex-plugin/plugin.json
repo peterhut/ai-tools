@@ -1,0 +1,25 @@
+{
+  "name": "engineering-workflow",
+  "description": "Learn from completed coding-agent work and human feedback.",
+  "version": "0.1.0+codex.20261130192033",
+  "author": {
+    "name": "Peter Hut",
+    "url": "https://github.com/peterhut"
+  },
+  "repository": "https://github.com/peterhut/ai-tools",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Engineering Workflow",
+    "shortDescription": "Learn from completed coding-agent work",
+    "longDescription": "Review completed work and human feedback to propose evidence-backed improvements to project guidance, skills and working practices.",
+    "developerName": "Peter Hut",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Analyze"
+    ],
+    "defaultPrompt": [
+      "Use $engineering-workflow:lifecycle-retro on the completed work in this conversation."
+    ],
+    "websiteURL": "https://github.com/peterhut/ai-tools"
+  }
+}
