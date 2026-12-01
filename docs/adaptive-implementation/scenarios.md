@@ -4,7 +4,7 @@ Use these scenarios to check how the workflow scales. Compare its decisions and 
 
 | Scenario | Expected behavior | Evidence to inspect |
 | --- | --- | --- |
-| Small local fix with an agreed spec | Brief alignment, one implementation stream, focused checks, integrated verification, one retro. | No unnecessary design or slicing artifact. The local diff matches the spec. |
+| Small local fix with an agreed spec | Brief alignment using the existing agreement, one implementation stream, focused checks, integrated verification, one retro. | Proceed without a full interview or renewed confirmation of settled choices. No unnecessary design or slicing artifact. The local diff matches the spec. |
 | Small change with a lasting design choice | Inspect existing contracts, prepare independent alternatives, deliberate, and present the trade-off for a user decision before dependent work. | Initial positions are independent. Compare the eventual rationale with them and check whether any material objection was resolved or retained. With no independent contexts, report the gap and let the user decide whether to proceed. |
 | Wide change with shared prerequisites and independent slices | Settle the shared contract first. Dispatch independently verifiable slices in isolated checkouts where supported. Integrate their reports and review the combined change once. | Compare prerequisites and checkout bases, run the integrated checks, and confirm review covers a cross-slice issue that local verification cannot see. Use serial implementation when isolation is unavailable. |
 
