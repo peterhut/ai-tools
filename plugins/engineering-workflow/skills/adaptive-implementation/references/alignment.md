@@ -1,6 +1,8 @@
 # Alignment and design
 
-Read the [grilling skill](../../../references/upstream/grilling/SKILL.md) for the interview. Establish the starting point from the request and actual repository. Read an existing issue, spec, or decisions before asking questions. Ask for open decisions in dependency order, giving concrete alternatives and recommendations. Investigate inspectable facts directly or through eligible read-only exploration. For an agreed and well-scoped change, a brief alignment confirming scope and delivery can suffice.
+Establish the starting point from the request and actual repository. Read an existing issue, spec, or decisions before asking questions. Carry prior agreements forward. For an agreed and well-scoped change, state the scope and delivery briefly and proceed within the existing authorization. Investigate inspectable facts directly or through eligible read-only exploration.
+
+When a consequential decision remains open, read the [grilling skill](../../../references/upstream/grilling/SKILL.md) as a reference for dependent question rounds. Scope the interview and its confirmation rule to those unresolved choices; prior agreement satisfies confirmation for settled choices. Ask in dependency order, giving concrete alternatives and recommendations, and obtain the user's decision before work that depends on a material change in scope, risk, or design.
 
 The **aligned spec** describes observable behavior, boundaries, and acceptance criteria. Reuse an adequate issue or spec. Update the agreed account when scope changes. If gaps need a shared record, write a short local supplement and give implementers and reviewers its location or contents. Use [to-spec](../../../references/upstream/to-spec/SKILL.md) for synthesis and testing seams, leaving implementation rationale in its own records. Its tracker publication and triage instructions are outside this composition. Publish a spec or issue only when authorized.
 

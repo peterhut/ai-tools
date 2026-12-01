@@ -2,6 +2,36 @@
 
 Use this reference only when architecture exploration benefits from a visual. The generated HTML is disposable; the repository remains the source of truth.
 
+## Visual workflow
+
+The explorer uses:
+
+- Cytoscape.js with ELK semantic layout for Logical, Development, and Physical graph views.
+- Mermaid sequence diagrams inside the same HTML shell for Process scenarios where order matters.
+- One renderer-neutral element catalog with stable IDs across tabs; view definitions contain membership, grouping, emphasis, layout preferences, and optional overview/detail navigation.
+- Optional view families with one primary overview and narrowly scoped detail views linked by shared catalog identities.
+- An optional comparison overlay where added, modified, and removed elements use halos and badges while connection colour and pattern retain their semantic meaning.
+
+A soft threshold of roughly 25–35 visible nodes is a signal to split, group, or raise the level, not a hard cap.
+
+When a candidate remains unreadable after bounded layout retries, prefer a view family over an overloaded graph: raise the overview one C4 level when that preserves the question, then add no more than two focused detail views. Same-level splits are valid when promotion would hide the answer. Keep the 4+1 perspective consistent unless the question genuinely requires a Process view.
+
+For agent-owned presentation quality, use a bounded candidate loop rather than silently accepting the first valid graph:
+
+1. Run the [data and advisory complexity preflight](#preflight-and-regeneration) and generate the documented default layout.
+2. Render the complete view family at the intended sharing viewport and export representative PNGs.
+3. Inspect diagnostics and the exact PNGs for labels, boundaries, routing, and initial fit.
+4. Try at most five layout candidates per view, within a shared ten-minute budget for the entire family (including decomposition and all detail retries). Start with the authored default, then try right/spacious/orthogonal, down/spacious/orthogonal, right/spacious/straight, and down/spacious/straight, skipping duplicates. Preserve evidence and stop early when visual inspection passes. A verifier invocation has a 120-second ceiling; do not start another if the family budget is exhausted.
+5. If all candidates remain unreadable, generate the bounded overview/detail view family described above. Preserve the best candidate and report whether the result is verified, has readability concerns, or could not be verified.
+
+The verifier collects evidence for these decisions; it does not choose candidates or edit the architecture model autonomously. Treat exact post-layout geometry errors as candidate failures and follow the attached repair suggestion before retrying. Straight routing is the default. The [verification gate](#verification-gate) distinguishes automated geometry checks from routing checks that require visual inspection.
+
+Keep a temporary candidate log with view id, profile, elapsed time, exact PNG/report paths, inspection findings, and selection/rejection reasons. Preserve the best candidate and record its selection reason. Inspect exports at 960 CSS pixels wide by default (override for the intended destination), targeting at least 12 CSS pixels for essential text and no obscured labels. The verifier's `visual inspection pending` result is not approval: only the inspecting agent may conclude `verified`. On budget exhaustion, report `readability concerns` for rendered but unsuitable output or `verification unavailable` when rendering could not be established.
+
+Open the generated file in an available browser and inspect every view. An integrated browser such as T3 Code's file preview or VS Code's browser is sufficient; the viewer needs no specialized extension or Node runtime. When a browser surface is unavailable, the optional [headless verifier](../scripts/verify-architecture-explorer.mjs) can render the local file at a fixed target viewport, exercise the explorer, export every view, and return diagnostics. It requires Playwright and Chromium in the calling environment. The agent owns candidate selection and retries; the viewer does not run an autonomous optimizer.
+
+If pinned browser dependencies cannot load, help the user enable access. If they decline or access remains unavailable, return the evidence-backed prose answer and disclose that the visual was not rendered.
+
 ## Renderer-neutral data
 
 Copy `assets/architecture-explorer.html` into a fresh temporary directory and replace its single `__ARCHITECTURE_DATA_BASE64__` placeholder with UTF-8 JSON encoded as Base64.
@@ -90,11 +120,11 @@ For a Process sequence:
 }
 ```
 
-Prefer Mermaid sequence syntax for ordered collaborations. The explorer normalizes participant aliases and message text before rendering, converts self-messages to readable Notes when necessary, and preserves the original Mermaid source in fallback diagnostics. Use a graph view only when topology or branching matters more than time.
+Prefer Mermaid sequence syntax for ordered collaborations. The explorer normalizes participant aliases and message text before rendering, converts self-messages to readable Notes when necessary, and preserves the original Mermaid source in fallback diagnostics. If Mermaid still rejects it, report the parse line and deliver the ordered readable fallback rather than hiding the failure behind an error card. Use a graph view only when topology or branching matters more than time.
 
 ## Preflight and regeneration
 
-The explorer validates the embedded data before attempting to load Cytoscape, ELK, or Mermaid. It rejects duplicate ids, missing endpoints, invalid renderer fields, compound-parent cycles, invalid drilldowns, and renderer-specific required fields with repair-oriented diagnostics. Generate graph views only after this preflight passes; geometry checks then run after layout and report exact overlaps, label collisions, endpoint problems, and viewport overflow with suggestions such as shortening `displayName`/`displayLabel` values or splitting a view.
+Run the explorer's [data preflight](../scripts/preflight-architecture-explorer.mjs) before opening a preview. The explorer also validates the embedded data before attempting to load Cytoscape, ELK, or Mermaid. It rejects duplicate ids, missing endpoints, invalid renderer fields, compound-parent cycles, invalid drilldowns, multiple hero relationships, and renderer-specific required fields with repair-oriented diagnostics. Generate graph views only after this preflight passes; geometry checks then run after layout and report exact overlaps, label collisions, endpoint problems, and viewport overflow with suggestions such as shortening `displayName`/`displayLabel` values or splitting a view.
 
 The runtime exposes a content-derived artifact fingerprint in `window.__architectureExplorer.diagnostics()`. Generators may set `meta.artifactId` for a human-readable identity; otherwise the fingerprint is used. When a preview host is recovered, reopen or reload the current HTML and compare the reported identity before investigating renderer errors. A stale identity is reported separately from schema, dependency, and Mermaid failures, so manual timestamp cache-busting is not required to establish which payload loaded.
 
@@ -142,11 +172,11 @@ Do not put secrets, environment values, source excerpts, or other sensitive mate
 
 Hovering a graph element highlights its direct neighbours and relationships, preserving their compound boundaries and fading unrelated elements. Hover emphasis is temporary and respects search and evidence filters.
 
-The viewer provides pan/zoom/fit, ELK re-layout, direction/density/routing presets, search/focus, evidence filtering, tabbed views, element/relationship details, collapse/expand, theme selection, session-only dragging, overview/detail navigation, and PNG export of the active view. A compact legend below the diagram shows only relationship types, change states, and evidence exceptions present in the active view. The detailed legend and definitions remain in the closable Details dialog. Rendering diagnostics live in Tools; search, filters, layout and theme controls live in Tools. Both dialogs support Close and Escape and remain closed on initial load. The canvas retains the available viewport height without a permanent sidebar. Fit and zoom buttons work for both renderers; sequence diagrams can be enlarged and scrolled. Resizing or rotating the viewport refits the view without changing the model or layout preferences.
+The HTML is a viewer; model editing is outside its scope. It provides pan/zoom/fit, ELK re-layout, direction/density/routing presets, search/focus, evidence filtering, tabbed views, element/relationship details, collapse/expand, theme selection, session-only dragging, overview/detail navigation, and PNG export of the active view. A compact legend below the diagram shows only relationship types, change states, and evidence exceptions present in the active view. The detailed legend and definitions remain in the closable Details dialog. Rendering diagnostics live in Tools; search, filters, layout and theme controls live in Tools. Both dialogs support Close and Escape and remain closed on initial load. The canvas retains the available viewport height without a permanent sidebar. Fit and zoom buttons work for both renderers; sequence diagrams can be enlarged and scrolled. Resizing or rotating the viewport refits the view without changing the model or layout preferences.
 
 In sequence views, search highlights matching participant chips instead of graph nodes, and Enter opens the first match's details. Layout changes are session-only and scoped per view; theme changes and tab switches preserve them. `Re-layout` applies the current preferences. `Reset view` clears search, evidence filtering, collapse state, and the current view's layout overrides, restoring its documented defaults. It does not add, delete, or edit architecture claims. Node pinning is intentionally not part of this contract until constrained layout is proven safe.
 
-Export prepares the complete active graph or sequence as a PNG Blob and displays it before saving. A visible footer includes the compact legend, title, question, C4 level, perspective, view, optional scenario and repository name, optional comparison range labels, the supplied generation timestamp, and the export timestamp in ISO UTC. Missing generation time is explicitly labelled "not supplied"; export time never substitutes for source generation time. Set `meta.generatedAt` at generation time. Repository roots and source excerpts are not copied into the export footer. Explorer controls and the details panel are excluded. Both renderers use the same Download/Open/Share flow. Share is offered only when file sharing is supported and runs on a separate tap. The preview remains available if downloads or sharing are blocked; never equate a download request with a confirmed save. Images target 2× scale, capped at 4096 pixels per side and eight megapixels to bound mobile canvas memory. Each export receives a run-scoped unique filename. Treat the image as disposable and keep it outside the repository unless the user explicitly requests a repository artifact.
+Export prepares the complete active graph or sequence as a PNG Blob and displays it before saving. A visible footer includes the compact legend, title, question, C4 level, perspective, view, optional scenario and repository name, optional comparison range labels, the supplied generation timestamp, and the export timestamp in ISO UTC. Missing generation time is explicitly labelled "not supplied"; export time never substitutes for source generation time. Set `meta.generatedAt` at generation time in ISO UTC. Repository roots and source excerpts are not copied into the export footer. Explorer controls and the details panel are excluded. Both renderers use the same Download/Open/Share flow. Share is offered only when file sharing is supported and runs on a separate tap. The preview remains available if downloads or sharing are blocked; never equate a download request with a confirmed save. Images target 2× scale, capped at 4096 pixels per side and eight megapixels to bound mobile canvas memory. Each export receives a run-scoped unique filename. Treat the image as disposable and keep it outside the repository unless the user explicitly requests a repository artifact.
 
 Source evidence renders as a visible repository-relative `path:line` plus an absolute `vscode://file/...:line:column` link. The visible path is the fallback when the browser blocks the VS Code protocol.
 
@@ -164,7 +194,9 @@ In T3 Code, the paths below refer to files on the machine running the thread, no
 
 Use the client's file Preview or integrated browser. No additional server, upload, Tailscale configuration, or public URL is needed when the client already serves these files. Keep the generated HTML as a single file with embedded model data: host previews may not serve sibling files outside the workspace. Its pinned CDN scripts still need network access. If the client caches an older test, generate a fresh artifact filename.
 
-For remote/mobile use, provide inspected PNG companions proactively. A sandboxed web view may render the explorer while restricting downloads or native sharing. Its save behavior must be checked on that client; a local Chromium download test is not proof of an iPhone save. If browser saving fails, the user can use the PNG already delivered in chat. Do not weaken host security policies to enable downloads.
+For remote/mobile use, link the HTML with its absolute path on the thread's host and embed the inspected overview PNG. Add detail PNGs when they help answer the question, or link them to keep the response concise. Reuse exports from verification rather than rendering a second model. Introduce hosting or publication only when requested or the client's file delivery is unavailable. Keep final artifacts available after handoff; temporary links depend on the host and files remaining available.
+
+A sandboxed web view may render the explorer while restricting downloads or native sharing. Its save behavior must be checked on that client; a local Chromium download test is not proof of an iPhone save. If browser saving fails, the user can use the PNG already delivered in chat. Do not weaken host security policies to enable downloads.
 
 The packaged verifier exports one PNG per view, plus display previews and diagnostics:
 
@@ -179,7 +211,7 @@ Playwright and its Chromium browser are optional host dependencies. If they are 
 
 ## Theming contract
 
-- Dark mode is the default for the HTML and exported PNGs, independent of the host's light/dark preference. Tools → Theme offers light and automatic modes; an export follows the selected theme. The verifier restores the artifact's initial theme after exercising theme controls, so default deliverables stay dark.
+- Dark mode is the default for the HTML and exported PNGs, independent of the host's light/dark preference. Honor an explicit light-theme request. Tools → Theme offers light and automatic modes; an export follows the selected theme. The verifier restores the artifact's initial theme after exercising theme controls, so default deliverables stay dark.
 - Colours, shadows, and grid lines are defined exactly once each in `:root` (light) and `:root[data-theme="dark"]`. An inline head script sets dark `data-theme` on `<html>` before first paint. The Theme control updates it; `prefers-color-scheme` changes apply only in automatic mode. There is no CSS `@media` mirror to keep in sync.
 - `color-scheme` follows `data-theme`, so native controls (inputs, select, scrollbars) match the chosen theme rather than the OS default.
 - Renderers source every colour and font from `palette()`, which reads the CSS custom properties at render time. Never hard-code colours or font stacks in Cytoscape styles, generated SVG node cards, or Mermaid configuration.
@@ -199,10 +231,10 @@ Before delivery:
 5. For every Process view, confirm Mermaid renders and participant detail buttons preserve shared catalog identity.
 6. Check light and dark themes. Confirm inferred/conflict states remain distinguishable without colour, and that Cytoscape nodes, generated SVG node cards, and Mermaid sequence diagrams all follow the shell palette in both themes.
 7. Export a representative view for each renderer present. Confirm the PNG preview appears and test the explicit save action separately. Open each PNG and confirm the complete active view is present at a useful resolution without explorer chrome. Inspect every exact PNG delivered to the user.
-8. Open the final output as a local file or through the client's file preview. For mobile delivery, check portrait and landscape layouts, closable dialogs, reachable touch controls, graph fit, and sequence zoom/scroll. No additional local server should be required. Report client save restrictions separately from rendering failures.
+8. Open the final output as a local file or through the client's file preview. For mobile delivery, also inspect a phone-sized viewport in portrait and landscape, opening and closing Details and Tools, switching tabs, fitting/zooming, sequence scrolling, and the PNG preview. Confirm dialogs close and touch controls remain reachable. No additional local server should be required. Report client save restrictions separately from rendering failures.
 9. Confirm the dependency-failure state explains the missing renderer and the prose fallback rather than silently switching formats. Append `?fail-deps=1` during testing to simulate this state. When regenerating an artifact after preview-host recovery, compare `window.__architectureExplorer.diagnostics().artifact` so stale content, schema failure, Mermaid failure, and unavailable dependencies remain distinct.
 
-For agent-owned quality evaluation, use the optional headless verifier when a browser surface is unavailable. It should render the complete view family at a fixed target viewport, exercise controls, export each renderer, collect diagnostics, and preserve the best candidate within a bounded attempt/time budget. Complexity diagnostics are advisory; the agent must inspect the exact exported PNG before calling a candidate verified.
+Use the [visual workflow](#visual-workflow) for candidate selection and time bounds. Complexity diagnostics are advisory; the agent must inspect the exact exported PNG before calling a candidate verified.
 
 The graph diagnostics check exact rendered leaf-node overlap and clearance, relationship-label collisions and clearance, label-geometry availability, fitted viewport containment, valid edge endpoints, configured taxi direction, and straight-edge obstruction by nodes or other relationship labels. An exact geometry error fails automated verification; node clearance below 8 pixels and label clearance below 4 pixels remain warnings. Curved views report `bezier-endpoints-and-labels-only`; curve obstruction, shared corridors, and route rhythm require visual inspection. For orthogonal views, Cytoscape's taxi renderer does not expose its internal bend points. Diagnostics therefore report `taxi-endpoints-and-labels-only`, and taxi segment obstruction, shared corridors, border runs, and route rhythm must remain pending visual inspection rather than being inferred from ELK's discarded route geometry.
 
