@@ -63,6 +63,11 @@ a question. Distinguish introduced choices from existing behavior the change mer
 uses. Finish this initial inventory before consulting the author's explanation;
 the inventory is scratch work, not a promised list of objections.
 
+If asked to compare a plan with the implementation, finish this inventory
+before reading the plan's design rationale or slice implementation reports.
+Required behavior and explicitly agreed constraints still belong in the
+initial requirements brief.
+
 ## 3. Investigate whether each question is already answered
 
 Now read the implementer's explanation and relevant requirements, conventions,
@@ -103,6 +108,12 @@ Keep unresolved premises open as you continue independent questions. Record what
 evidence is missing rather than inventing a problem, a threshold, or a validation
 result. The six questions guide investigation; the final report includes only
 decisions whose unresolved premises have a material consequence.
+
+For a plan comparison, now check the supplied plan against the actual change.
+Use decisions, reports, and verification to distinguish explained departures,
+invalidated premises, and choices with no recorded explanation. Retain a
+departure only when its impact or rationale materially remains in question.
+If the plan is incomplete, state the gap and identify inferred intent as such.
 
 Seek evidence that would dismiss the candidate: a mandated contract, an established
 convention, an accepted tradeoff whose context still holds, a measured constraint,

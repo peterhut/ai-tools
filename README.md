@@ -9,7 +9,7 @@ This repository currently contains:
 - A repo-local plugin marketplace for both Codex and the GitHub Copilot CLI.
 - The `visualisation` plugin, whose first skill is `architecture-views`.
 - The `architecture` plugin, with `assess-maintainability`, `why-review`, and `council`.
-- The `engineering-workflow` plugin, with `lifecycle-retro`.
+- The `engineering-workflow` plugin, with `adaptive-implementation` and `lifecycle-retro`.
 
 ## Repository layout
 
@@ -126,6 +126,18 @@ publishes three plugins:
 
 ### `engineering-workflow`
 
+Invoke [`adaptive-implementation`](plugins/engineering-workflow/skills/adaptive-implementation/SKILL.md)
+to align and deliver an engineering change from an idea, issue, or existing spec.
+The coordinator scales design and implementation independently, reviews the
+integrated change, and runs one feature retrospective. Confirm PR or local
+delivery during alignment. The planning council needs independent reviewer
+contexts, and parallel implementation needs isolated checkouts.
+
+Use `$engineering-workflow:adaptive-implementation` in Codex or
+`/engineering-workflow:adaptive-implementation` in Copilot.
+See the [workflow scenarios](docs/adaptive-implementation/scenarios.md) and
+[dependency instructions](docs/adaptive-implementation/dependencies.md).
+
 Invoke [`lifecycle-retro`](plugins/engineering-workflow/skills/lifecycle-retro/SKILL.md)
 after completing coding-agent work to review the available evidence and propose
 improvements. It uses the whole available conversation by default and can use
@@ -137,8 +149,7 @@ After adding the marketplace, install with
 `copilot plugin install engineering-workflow@ai-tools`. Start a new session.
 Use `$engineering-workflow:lifecycle-retro` in Codex or
 `/engineering-workflow:lifecycle-retro` in Copilot.
-See the [examples and pilot results](docs/engineering-retro/examples.md) and
-[dependency update instructions](docs/engineering-retro/dependencies.md).
+See the [examples and pilot results](docs/engineering-retro/examples.md).
 The ADRs explain [lesson promotion](docs/adr/0002-separate-retrospectives-from-lesson-promotion.md)
 and [upstream packaging](docs/adr/0003-bundle-retrospective-dependencies-as-references.md).
 
@@ -172,6 +183,7 @@ justifications. It returns a few code-grounded questions about unresolved
 assumptions, alternatives, and tradeoffs; an empty result is valid. It runs with
 ordinary repository tools and one reviewer, without requiring other skills or
 models. It produces questions rather than a general code review or merge verdict.
+Supply a plan to compare against the implementation after the initial discovery pass.
 
 Example requests:
 
