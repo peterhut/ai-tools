@@ -10,6 +10,8 @@ Review the whole change in its surrounding system. Give each reviewer the same b
 
 Resolve material findings, carry forward accepted decisions whose premises hold, and bring material changes in scope or risk back to the user. Record dissent with the findings. Put a lasting risk on the eligible ADR for the accepted decision, including why it was accepted and when to revisit. Fix an unmet acceptance criterion or agree a scope change. After fixes, identify the new version and reverify affected findings and checks.
 
+If review exposes a fundamental design problem or invalidates a design premise, pause affected work and return to alignment or design rather than repeatedly patching symptoms. Investigate alternatives proportionately, involve the user when a material decision changes, and reassess dependent slices and integrated review against the resulting revision.
+
 ## Delivery
 
 For an agreed PR, complete integrated review and local verification before publishing by default. Open a draft sooner when remote verification or stakeholder feedback requires it. This differs from [implement-spec](../../../references/upstream/implement-spec/SKILL.md), which can publish after the first slice integrates. Follow project branch and PR conventions. Describe the behavior change, verification, relevant decisions, and material risk in the PR.

@@ -89,6 +89,25 @@ pstack source revision:
 
 ## Empirical model and review evidence
 
+- [Agent Management Science](https://agent-sciences.org/blog/ams/) and its
+  [experiment results](https://github.com/agent-sciences/agent-management-science-results)
+  motivate hypotheses, not validation of this workflow. In the
+  [groupthink experiment](https://github.com/agent-sciences/agent-management-science-results/tree/main/groupthink),
+  peer reading increased both same-right and same-wrong answers on 25 math
+  problems; it used one model and seed and did not control for reading's extra
+  turns. Independent preparation followed by selective challenge is a council
+  adaptation, not a demonstrated optimum. The
+  [program reconstruction experiment](https://github.com/agent-sciences/agent-management-science-results/tree/main/contingency-theory)
+  compares two arrangements across 18 tasks with one run per cell, one model
+  and different scoring rules; it does not measure task modularity or establish
+  that modular boundaries reduce coordination cost. The
+  [harness optimizer results](https://github.com/agent-sciences/agent-management-science-results/tree/main/superstitious-learning)
+  lack their underlying logs and code at inspection. These experiments do not
+  establish maintainability gains in real software. The linked
+  [knowledge issue](https://github.com/peterhut/personal-knowledge/issues/144)
+  and its underlying references were inaccessible at inspection. The blog itself
+  was available only through search snippets, not direct retrieval; revisit both
+  before relying on claims not verified in the results archive.
 - [ReConcile](https://aclanthology.org/2024.acl-long.381/),
   [full text v3](https://arxiv.org/html/2309.13007v3), finds heterogeneous-team gains
   on reasoning benchmarks. Its system combines model choice, discussion, confidence

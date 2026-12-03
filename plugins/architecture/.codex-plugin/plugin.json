@@ -1,7 +1,7 @@
 {
   "name": "architecture",
   "description": "Assess maintainability, surface unexplained implementation decisions, and evaluate design tradeoffs with an ATAM-inspired council.",
-  "version": "0.5.0+codex.20261201182954",
+  "version": "0.5.1+codex.20261203210527",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
