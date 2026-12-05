@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { fingerprintEncodedPayload, validateArchitectureData } from './preflight-architecture-explorer.mjs';
+import { fingerprintEncodedPayload, parseArchitectureJson, validateArchitectureData } from './preflight-architecture-explorer.mjs';
 
 async function main() {
   const args = process.argv.slice(2);
@@ -19,7 +19,7 @@ async function main() {
 
   // Read the saved payload, including UTF-8 files written by Windows tools.
   // A failed build never consumes or rewrites the model.
-  const data = JSON.parse((await fs.readFile(values['--json'], 'utf8')).replace(/^\uFEFF/, ''));
+  const data = parseArchitectureJson(await fs.readFile(values['--json'], 'utf8'));
   const errors = validateArchitectureData(data);
   if (errors.length) throw new Error(`Architecture preflight failed:\n${errors.join('\n')}`);
   const template = await fs.readFile(new URL('../assets/architecture-explorer.html', import.meta.url), 'utf8');

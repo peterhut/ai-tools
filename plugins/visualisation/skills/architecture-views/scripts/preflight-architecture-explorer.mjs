@@ -25,10 +25,14 @@ export function validateArchitectureData(data) {
   return validate(data);
 }
 
+export function parseArchitectureJson(source) {
+  return JSON.parse(source.replace(/^\uFEFF/, ''));
+}
+
 export function decodeArchitectureHtml(html) {
   const match = String(html).match(/<script type="text\/plain" id="architecture-data">([\s\S]*?)<\/script>/i);
   if (!match) throw new Error('The HTML does not contain an architecture-data payload.');
-  return JSON.parse(Buffer.from(match[1].trim(), 'base64').toString('utf8'));
+  return parseArchitectureJson(Buffer.from(match[1].trim(), 'base64').toString('utf8'));
 }
 
 async function main() {
@@ -39,7 +43,7 @@ async function main() {
   const sourcePath = args[htmlIndex >= 0 ? htmlIndex + 1 : jsonIndex + 1];
   if (!sourcePath) throw new Error('A source path is required.');
   const source = await fs.readFile(sourcePath, 'utf8');
-  const data = htmlIndex >= 0 ? decodeArchitectureHtml(source) : JSON.parse(source);
+  const data = htmlIndex >= 0 ? decodeArchitectureHtml(source) : parseArchitectureJson(source);
   const errors = validateArchitectureData(data);
   console.log(JSON.stringify({ valid: errors.length === 0, errors }, null, 2));
   if (errors.length) process.exitCode = 1;

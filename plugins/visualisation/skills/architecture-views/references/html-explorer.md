@@ -47,7 +47,7 @@ The root object has this shape:
     "question": "The one question these views answer",
     "repository": "display name",
     "repositoryRoot": "absolute/path/for/source/links",
-    "generatedAt": "ISO-8601 timestamp",
+    "generatedAt": "2026-12-05T08:30:00Z",
     "artifactId": "optional stable content identity",
     "primaryView": "optional-default-view-id"
   },
@@ -177,7 +177,7 @@ $explorerHtml = [IO.File]::ReadAllText($explorerTemplatePath).Replace(
 [IO.File]::WriteAllText($explorerOutputPath, $explorerHtml, [Text.UTF8Encoding]::new($false))
 ```
 
-The PowerShell fallback only substitutes data; run preflight separately when Node is available, or check browser-side validation before calling it schema-valid. Use equivalent file and Base64 operations on other platforms. The template contains pinned CDN references for Cytoscape.js, ELK.js, the Cytoscape ELK adapter, and Mermaid; a browser executes them directly.
+The PowerShell fallback only substitutes data; run preflight separately when Node is available, or check browser-side validation before calling it schema-valid. Both preflight and the explorer accept UTF-8 JSON with or without a byte order mark. Use equivalent file and Base64 operations on other platforms. The template contains pinned CDN references for Cytoscape.js, ELK.js, the Cytoscape ELK adapter, and Mermaid; a browser executes them directly.
 
 Do not put secrets, environment values, source excerpts, or other sensitive material in the HTML. It is a plain file whose Base64 payload is encoding, not encryption.
 
@@ -222,7 +222,7 @@ node <skill-directory>/scripts/verify-architecture-explorer.mjs \
 
 Playwright and its Chromium browser are optional host dependencies. Check configured `ARCHITECTURE_PLAYWRIGHT_MODULE` (module entry path) and `ARCHITECTURE_CHROMIUM_PATH` (browser executable) first; avoid broad user-directory searches. If no configured installation is available, use an existing host browser or install Playwright in the calling environment. Machine-specific paths belong in the host configuration.
 
-Standard output is a compact JSON result with `status`, `automatedChecks`, `failedViews`, `errorCounts` (`geometry`, `sequence`, `exports`, `console`, `page`, `preflight`), `failureKind`, `error`, `artifact`, `exports`, and the full JSON `report` path. Use these documented keys to decide the next action. Load the detailed report only to investigate a failure; `--full-report` also prints it. Exit codes are 0 for automated checks passed with visual inspection pending, 1 for an invalid artifact or failed verification, and 2 for unavailable verification. A degraded sequence or skipped export fails automated checks even without a console error.
+Standard output is a compact JSON result with `status`, `automatedChecks`, `failedViews`, `errorCounts` (`geometry`, `sequence`, `exports`, `console`, `page`, `preflight`), `failureKind`, `error`, `artifact`, `exports`, and the full JSON `report` path. Use these documented keys to decide the next action. Load the detailed report only to investigate a failure; `--full-report` also prints it. Exit codes are 0 for automated checks passed with visual inspection pending, 1 for an invalid artifact or failed verification, and 2 for unavailable verification. A degraded sequence or a missing PNG export fails automated checks even without a console error. The detailed report includes the export error for each affected view.
 
 Use the actual PNG and `displayPreview` paths in `exports` for inspection and delivery. Inspect the exported images at the sharing width and the viewer at the intended phone viewport; these are separate readability checks. Preserve final artifacts after delivery and explain temporary retention when relevant.
 

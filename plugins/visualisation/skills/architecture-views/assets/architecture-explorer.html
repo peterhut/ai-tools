@@ -465,6 +465,15 @@
     const layoutDensities = new Set(['COMPACT', 'BALANCED', 'SPACIOUS']);
     const layoutRoutings = new Set(['CURVED', 'STRAIGHT', 'ORTHOGONAL']);
 
+    function validGenerationTime(value) {
+      if (typeof value !== 'string') return false;
+      const match = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.exec(value);
+      if (!match) return false;
+      // Date can normalize an impossible day (such as February 30).
+      const midnight = new Date(`${match[1]}T00:00:00Z`);
+      return Number.isFinite(midnight.getTime()) && midnight.toISOString().slice(0, 10) === match[1];
+    }
+
     function validate(data) {
       const errors = [];
       const object = value => value && typeof value === 'object' && !Array.isArray(value);
@@ -481,6 +490,7 @@
 
       allowed(data.meta, new Set(['title', 'question', 'repository', 'repositoryRoot', 'generatedAt', 'artifactId', 'primaryView']), 'meta');
       if (!object(data.meta) || !nonEmptyText(data.meta.title) || !nonEmptyText(data.meta.question) || !nonEmptyText(data.meta.repositoryRoot)) errors.push('meta requires non-empty title, question, and repositoryRoot strings.');
+      if (data.meta?.generatedAt !== undefined && !validGenerationTime(data.meta.generatedAt)) errors.push('meta.generatedAt must be an ISO 8601 timestamp with seconds and a time zone when present (for example 2026-12-05T08:30:00Z).');
       if (object(data.meta) && data.meta.artifactId !== undefined && !nonEmptyText(data.meta.artifactId)) errors.push('meta.artifactId must be a non-empty string when present.');
 
       const transition = data.comparison !== undefined;

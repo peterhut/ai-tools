@@ -87,8 +87,12 @@ async function diagnostics(page) {
   return page.evaluate(() => window.__architectureExplorer?.diagnostics?.() || { ready: false, reason: 'diagnostics unavailable' });
 }
 
+function exportFailed(view) {
+  return Boolean(view.exportSkipped || view.exportError);
+}
+
 export function verificationSummary(report, reportPath) {
-  const failedViews = report.views.filter(view => view.sequence?.degraded || view.exportSkipped || view.geometry?.errors > 0).map(view => view.activeView);
+  const failedViews = report.views.filter(view => view.sequence?.degraded || exportFailed(view) || view.geometry?.errors > 0).map(view => view.activeView);
   return {
     status: report.status,
     automatedChecks: report.automatedChecks,
@@ -96,7 +100,7 @@ export function verificationSummary(report, reportPath) {
     errorCounts: {
       geometry: report.geometry?.errors || 0,
       sequence: report.views.filter(view => view.sequence?.degraded).length,
-      exports: report.views.filter(view => view.exportSkipped).length,
+      exports: report.views.filter(exportFailed).length,
       console: report.consoleErrors.length,
       page: report.pageErrors.length,
       preflight: report.preflightErrors?.length || 0
@@ -111,15 +115,23 @@ export function verificationSummary(report, reportPath) {
 
 async function exportActiveView(page, outputDir, index) {
   await page.locator('#export').click();
-  await page.locator('#export-dialog[open]').waitFor();
-  await page.locator('#export-image').evaluate(image => image.decode());
-  const downloadPromise = page.waitForEvent('download', { timeout: 20000 });
-  await page.locator('#export-download').click();
-  const download = await downloadPromise;
-  const target = path.join(outputDir, uniqueName(`view-${String(index + 1).padStart(2, '0')}`, 'png'));
-  await download.saveAs(target);
-  await page.locator('[data-close="export-dialog"]').click();
-  return target;
+  // The viewer also finishes a failed export by re-enabling the button.
+  await page.waitForFunction(() => document.querySelector('#export-dialog[open]') || !document.querySelector('#export').disabled);
+  if (!await page.locator('#export-dialog[open]').count()) {
+    throw new Error(await page.locator('#status').textContent() || 'The PNG preview did not open.');
+  }
+  try {
+    await page.locator('#export-image').evaluate(image => image.decode());
+    const [download] = await Promise.all([
+      page.waitForEvent('download', { timeout: 20000 }),
+      page.locator('#export-download').click()
+    ]);
+    const target = path.join(outputDir, uniqueName(`view-${String(index + 1).padStart(2, '0')}`, 'png'));
+    await download.saveAs(target);
+    return target;
+  } finally {
+    if (!page.isClosed()) await page.locator('[data-close="export-dialog"]').click();
+  }
 }
 
 async function main() {
@@ -233,20 +245,29 @@ async function main() {
       const viewId = await tabs.nth(index).getAttribute('data-view');
       if ((await diagnostics(page)).activeView !== viewId) await tabs.nth(index).click();
       await waitForExplorer(page, viewId);
-      const viewDiagnostics = await diagnostics(page);
-      if (await page.locator('#export').isEnabled()) {
+      const viewReport = { ...await diagnostics(page), visualInspection: 'pending' };
+      report.views.push(viewReport);
+      if (!await page.locator('#export').isEnabled()) {
+        viewReport.exportSkipped = true;
+        continue;
+      }
+      try {
         const png = await exportActiveView(page, outputDir, index);
         const bytes = await fs.readFile(png);
-        const preview = await context.newPage();
-        await preview.setViewportSize({ width: values.display_width, height: 768 });
-        await preview.setContent(`<body style="margin:0"><img style="display:block;width:100%;height:auto" src="data:image/png;base64,${bytes.toString('base64')}"></body>`);
-        await preview.locator('img').evaluate(img => img.decode());
         const displayPreview = path.join(outputDir, uniqueName(`display-${index + 1}`, 'png'));
-        await preview.locator('img').screenshot({ path: displayPreview });
-        await preview.close();
-        report.views.push({ ...viewDiagnostics, png, displayPreview, pngWidth: bytes.readUInt32BE(16), pngHeight: bytes.readUInt32BE(20), visualInspection: 'pending' });
-      } else {
-        report.views.push({ ...viewDiagnostics, exportSkipped: true, visualInspection: 'pending' });
+        const preview = await context.newPage();
+        try {
+          await preview.setViewportSize({ width: values.display_width, height: 768 });
+          await preview.setContent(`<body style="margin:0"><img style="display:block;width:100%;height:auto" src="data:image/png;base64,${bytes.toString('base64')}"></body>`);
+          await preview.locator('img').evaluate(img => img.decode());
+          await preview.locator('img').screenshot({ path: displayPreview });
+        } finally {
+          await preview.close();
+        }
+        Object.assign(viewReport, { png, displayPreview, pngWidth: bytes.readUInt32BE(16), pngHeight: bytes.readUInt32BE(20) });
+      } catch (error) {
+        if (page.isClosed()) throw error;
+        viewReport.exportError = error.message;
       }
     }
 
@@ -262,8 +283,8 @@ async function main() {
       issues: geometryIssues,
       routeCoverage: Object.fromEntries(report.views.filter(view => view.renderer === 'graph').map(view => [view.activeView, view.geometry?.routeCoverage || 'unavailable']))
     };
-    const renderFailures = report.views.filter(view => view.sequence?.degraded || view.exportSkipped);
-    report.automatedChecks = consoleErrors.length || pageErrors.length || geometryErrors.length || renderFailures.length ? 'failed' : 'passed';
+    const renderFailures = report.views.some(view => view.sequence?.degraded || exportFailed(view));
+    report.automatedChecks = consoleErrors.length || pageErrors.length || geometryErrors.length || renderFailures ? 'failed' : 'passed';
     if (report.automatedChecks === 'failed') report.status = 'verification failed';
   } catch (error) {
     report.failureKind = error.failureKind || 'environment';
