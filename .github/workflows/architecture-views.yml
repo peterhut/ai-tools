@@ -1,0 +1,34 @@
+name: Architecture views
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/visualisation/**'
+      - '.github/workflows/architecture-views.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/visualisation/**'
+      - '.github/workflows/architecture-views.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: plugins/visualisation/skills/architecture-views/scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: plugins/visualisation/skills/architecture-views/scripts/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

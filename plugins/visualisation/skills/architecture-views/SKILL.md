@@ -22,6 +22,8 @@ Choose three coordinates for each view:
 
 Infer omitted coordinates from the question and audience. Ask only when different choices would materially change the answer. If the question needs multiple perspectives, create coordinated, perspective-pure views with shared element identities. Read [references/dimensions.md](references/dimensions.md) when choosing or explaining coordinates.
 
+For a focused scenario already diagnosed in the conversation, reuse that evidence and start with one view. Recheck only claims affected by subsequent changes; add another perspective only when it materially answers the question.
+
 ## Explore
 
 1. Read applicable `AGENTS.md` files, then `CONTEXT-MAP.md`/`CONTEXT.md` and relevant ADRs when present. Domain docs supply terminology and intent; they do not override contradictory current code.

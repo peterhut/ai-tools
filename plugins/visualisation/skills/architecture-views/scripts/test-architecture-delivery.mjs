@@ -17,7 +17,18 @@ const evidence = [{ path: '/tmp/evidence/example.ts', line: 1, note: 'Test fixtu
 const catalog = ['client', 'api', 'group'].map(id => ({ id, name: id, kind: id === 'group' ? 'Boundary' : 'Container', evidenceState: 'observed', confidence: 'high', evidence }));
 const graph = { id: 'graph', label: 'Delivery structure', level: 'Container', perspective: 'Logical', scenario: 'A long scenario that must not push the controls or page outside the viewport', renderer: 'graph', direction: 'DOWN', nodes: [{ id: 'client' }, { id: 'api', parent: 'group' }, { id: 'group' }], edges: ['calls'] };
 const sequence = { id: 'sequence', label: 'Delivery sequence', level: 'Container', perspective: 'Process', scenario: 'Request', renderer: 'sequence', participants: ['client', 'api'], mermaid: 'sequenceDiagram\n participant client as iPhone client\n participant api as Mini PC host\n client->>api: Requests generated HTML\n api-->>client: HTML with embedded model\n Note over client,api: The preview must remain available if downloads are blocked' };
-const data = { meta: { title: 'HTML delivery from the Mini PC to the iPhone app with a long title', question: 'How does generated HTML reach the app?', repositoryRoot: '/tmp/fixture' }, catalog, relationships: [{ id: 'calls', source: 'client', target: 'api', label: 'Requests HTML', evidenceState: 'observed', confidence: 'high', evidence }], views: [graph, sequence] };
+const extraViews = ['Runtime and deployment boundaries', 'API ownership and service layers', 'Process collaborators and evidence'].map((label, index) => ({ ...graph, id: `extra-${index}`, label }));
+const data = {
+  meta: {
+    title: 'HTML delivery from the Mini PC to the iPhone app with a long title',
+    question: 'How does generated HTML reach the app?',
+    repositoryRoot: '/tmp/fixture',
+    primaryView: graph.id
+  },
+  catalog,
+  relationships: [{ id: 'calls', source: 'client', target: 'api', label: 'Requests HTML', evidenceState: 'observed', confidence: 'high', evidence }],
+  views: [sequence, ...extraViews, graph]
+};
 const html = template.replace('__ARCHITECTURE_DATA_BASE64__', Buffer.from(JSON.stringify(data)).toString('base64'));
 const filePath = path.join(directory, 'index.html');
 await fs.writeFile(filePath, html);
@@ -31,11 +42,21 @@ async function close(page, id) { await page.locator(`[data-close="${id}"]`).clic
 async function assertCanvas(page) {
   const metrics = await page.evaluate(() => {
     const rect = document.querySelector('.canvas').getBoundingClientRect();
-    return { width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth, canvasHeight: rect.height, canvasBottom: rect.bottom, dialogs: document.querySelectorAll('dialog[open]').length };
+    const tabs = document.querySelector('#tabs').getBoundingClientRect();
+    const activeTab = document.querySelector('.tab[aria-selected="true"]').getBoundingClientRect();
+    return {
+      width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth,
+      canvasHeight: rect.height, canvasBottom: rect.bottom, canvasWidth: rect.width, canvasTop: rect.top,
+      tabsBottom: tabs.bottom, activeTabVisible: activeTab.left >= tabs.left - 1 && activeTab.right <= tabs.right + 1,
+      dialogs: document.querySelectorAll('dialog[open]').length
+    };
   });
   assert.ok(metrics.scrollWidth <= metrics.width, `horizontal page overflow: ${JSON.stringify(metrics)}`);
   assert.ok(metrics.canvasHeight >= metrics.height * .5, `canvas too small: ${JSON.stringify(metrics)}`);
   assert.ok(metrics.canvasBottom <= metrics.height);
+  assert.equal(metrics.canvasWidth, metrics.width);
+  assert.ok(metrics.canvasTop >= metrics.tabsBottom);
+  assert.equal(metrics.activeTabVisible, true, 'the active tab should stay visible when the tab strip overflows');
   assert.equal(metrics.dialogs, 0);
   await page.waitForFunction(() => {
     const { graphBounds: b, canvasSize: c } = window.__architectureExplorer.diagnostics();
@@ -59,7 +80,7 @@ try {
     await page.goto(sandbox ? `http://127.0.0.1:${server.address().port}/` : pathToFileURL(filePath).href);
     await ready(page);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark', 'delivery defaults to dark even on a light host');
-    for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 700 }, { width: 844, height: 390 }, { width: 1366, height: 768 }]) {
+    for (const viewport of [{ width: 320, height: 480 }, { width: 320, height: 568 }, { width: 390, height: 700 }, { width: 844, height: 390 }, { width: 1005, height: 740 }, { width: 1366, height: 768 }]) {
       await page.setViewportSize(viewport);
       await page.locator('#fit').click();
       await assertCanvas(page);
@@ -167,6 +188,17 @@ try {
   assert.equal(await page.locator('#export-image').isVisible(), true);
   await context.close();
   console.log(`${engine} share: file and user activation preserved; cancellation retains preview`);
+  const staleUrl = pathToFileURL(filePath);
+  staleUrl.searchParams.set('artifact', 'old-fingerprint');
+  staleUrl.searchParams.set('artifact-check', '1');
+  const stalePage = await browser.newPage();
+  await stalePage.goto(staleUrl.href);
+  assert.equal(await stalePage.locator('#failure-title').innerText(), 'Stale architecture artifact');
+  assert.equal(await stalePage.evaluate(() => window.__architectureExplorer.diagnostics().failure.kind), 'stale');
+  await stalePage.goto(pathToFileURL(filePath).href);
+  await ready(stalePage);
+  await stalePage.close();
+  console.log(`${engine} preview recovery: stale fingerprint reported, current path renders`);
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
