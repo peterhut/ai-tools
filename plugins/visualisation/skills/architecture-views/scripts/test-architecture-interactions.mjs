@@ -10,7 +10,7 @@ const { chromium } = await import(path.isAbsolute(modulePath) ? pathToFileURL(mo
 const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'architecture-interactions-'));
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const catalog = ['boundary', 'client', 'api', 'store', 'unrelated'].map(id => ({
-  id, name: id, kind: id === 'boundary' ? 'Boundary' : 'Container',
+  id, name: id === 'boundary' ? 'Boundary with a long title that remains available in the evidence panel' : id, kind: id === 'boundary' ? 'Boundary' : 'Container',
   evidenceState: 'observed', confidence: 'high', evidence: []
 }));
 const relationships = [['request', 'client', 'api'], ['persist', 'api', 'store']].map(([id, source, target]) => ({
@@ -47,6 +47,16 @@ try {
   assert.equal((await diagnostics()).layout.routing, 'STRAIGHT');
   assert.ok((await diagnostics()).edgeRouting.every(edge => edge.curve === 'straight'));
   assert.equal((await diagnostics()).geometry.errors, 0);
+  const { caption, area, child } = await page.evaluate(() => {
+    const boundary = window.__testGraph().getElementById('boundary');
+    const area = boundary.boundingBox({ includeLabels: false, includeOverlays: false });
+    const caption = boundary.boundingBox({ includeNodes: false, includeLabels: true, includeOverlays: false });
+    const child = boundary.children().boundingBox({ includeLabels: false, includeOverlays: false });
+    return { caption, area, child };
+  });
+  assert.ok(caption.w > 0 && caption.h > 0, 'the compound has a rendered caption');
+  assert.ok(caption.x1 >= area.x1 && caption.x2 <= area.x2, 'the caption fits across the compound');
+  assert.ok(caption.y1 >= area.y1 && caption.y2 < child.y1, 'the caption fits above the children inside the compound');
   const position = await page.evaluate(() => window.__testGraph().getElementById('client').renderedPosition());
   const bounds = await page.locator('#graph').boundingBox();
   await page.mouse.move(bounds.x + position.x, bounds.y + position.y);
