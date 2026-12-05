@@ -86,9 +86,9 @@ eliminate host relay cost. Disclose relevant prior involvement.
 - Use an immutable checkout/snapshot that agents can actually read. A T3 isolated
   worktree starts at a commit and does not copy uncommitted changes; supply any
   frozen working-tree material explicitly rather than assuming it is present.
-- Async completion is delivered by the host. Continue useful work or yield; use
-  bounded status checks only when a result is needed mid-turn, and do not duplicate
-  active work. Ordinary top-level thread creation is not a subagent mechanism.
+- Follow the host's live completion instructions, including any `next` returned by
+  a delegate. Continue useful work or yield as directed and avoid duplicating active
+  work. Ordinary top-level thread creation is not a subagent mechanism.
 - For a caller time budget, check the clock before dispatch and waits, and bound
   supported wait timeouts by remaining time with room to write the readout. Stop
   new exchanges at the deadline. Cancel unfinished child work when appropriate;

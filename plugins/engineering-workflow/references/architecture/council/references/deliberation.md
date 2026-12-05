@@ -49,9 +49,10 @@ For example:
 > snapshot S and answer R1's objection. Retain your earlier assessment separately,
 > name any evidence/rebuttal causing a revision, and state remaining uncertainty.
 
-Return the answer to R1. A new unrelated review is not a reply. A concession needs a
-reason; repeated support or a majority does not verify a disputed claim. Any
-substantive moderator claim follows the same process.
+Return the answer to R1. A new unrelated review is not a reply. Name the evidence,
+rebuttal, or changed premise behind each revision or concession. Repeated support or
+a majority does not verify a disputed claim. Label substantive moderator claims and
+give them the same scrutiny.
 
 When a reviewer runs a probe or benchmark, retain the command, reviewed revision,
 conditions, and result so another participant can trace the empirical claim.
@@ -71,19 +72,22 @@ An assigned emphasis does not supply the missing system requirement.
 
 **Substantive dissent:** shared facts and constraints leave a defensible difference
 in tradeoff assessment. Preserve its rationale and consequences, including what
-would change it. Established requirements may be challenged as advice; an accepted
-ADR is reopened only for a named change in context or assumptions.
+would change it. Evaluate compliance against the current requirements and present
+proposed changes to those requirements as advice. Reopen an accepted ADR only for a
+named change in context or assumptions.
 
 Before continuing, name the unresolved claim and expected new contribution. After
 the exchange, record what actually developed. Continue on material evidence, answers,
-alternatives, or reasoned revisions; close repeated positions or understood dissent.
+alternatives, or reasoned revisions. Close exchanges that repeat positions or reach
+an understood tradeoff. Use progress as the stopping criterion within the caller's
+or host's budget.
 A user-only premise suspends the affected conclusion until the final readout.
-Explicit resource limits end work with open issues honestly recorded, not consensus.
+When a resource limit ends work, report material deferrals and unfinished exchanges.
 
 No material concern, justified complexity, conditional advice, substantive dissent,
-and suspension are all valid results. All material conclusions need evidence and
-assumptions, even when unanimous; preserve meaningful counterconditions rather than
-creating an extra adversarial round merely because reviewers agree.
+and suspension are all valid results. Support every material conclusion with evidence,
+assumptions, and a meaningful alternative or countercondition, even when unanimous.
+Close an agreed conclusion once it meets that bar.
 
 ## Fictional example
 
@@ -109,13 +113,16 @@ reopen only this item. None of these invented facts describes the current reposi
 
 ## Fidelity and readout
 
-A reviewer checks the draft account for material omissions. Each retained material
-dissent's originator checks its portrayal, not the conclusion. Return distorted
-claims for correction; lack of confirmation is disclosed without suppressing the
-recorded dissent or blocking forever.
+A reviewer checks the draft account for material omissions or misrepresentation.
+Each retained material dissent's originator checks that it is portrayed accurately.
+Correct any misrepresentation. If a check is unavailable, preserve the recorded
+objection and disclose the unchecked portrayal.
 
-Keep scope/snapshot, actual roster, relevant prior involvement, and material coverage
-gaps discoverable. Lead with the central tradeoffs, strongest arguments, decisive
-evidence, and what changed; give recommendations and then necessary user questions.
-Include material exclusions, deferrals, conditional branches, and missing premises,
-without requiring the user to read chronological meeting notes.
+Lead with the central tradeoffs, strongest arguments, traceable evidence, why
+positions changed, and meaningful remaining dissent. Keep the scope and snapshot,
+actual roster, relevant prior involvement, material coverage gaps, exclusions,
+deferrals, conditional branches, and missing premises discoverable.
+
+Give recommendations with reasons and conditions, leaving decisions to the user.
+For each necessary question, explain its consequence and give a recommendation when
+the evidence supports one.

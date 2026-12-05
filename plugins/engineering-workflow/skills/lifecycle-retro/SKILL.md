@@ -14,6 +14,6 @@ Review completed work and propose a small set of changes that could improve futu
 
 ## Follow-up
 
-A useful proposal remains a hypothesis. Agreement with a finding leaves the retrospective read-only. An explicit request to apply a specific change or file an issue can start that work in the same conversation. Follow destination guidance, including the personal wiki's knowledge compiler and raw-source immutability. Use minimal, sanitized evidence in drafts and shared records.
+A useful proposal remains a hypothesis. Agreement with a finding leaves the retrospective read-only. An explicit request to apply a specific change or file an issue can start that work in the same conversation. Follow destination guidance. For a personal-wiki destination, use its knowledge compiler and preserve raw sources. Use minimal, sanitized evidence in drafts and shared records.
 
 When concrete feedback about this skill reveals a potential improvement, offer to draft an issue for `peterhut/ai-tools` with expected behavior, observed behavior and a minimal example. File it only on an explicit request. Keep evidence about an individual lesson's later outcome with its owning project records and suggest a project issue only when useful.

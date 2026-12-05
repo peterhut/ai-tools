@@ -226,15 +226,9 @@ Standard output is a compact JSON result with `status`, `automatedChecks`, `fail
 
 Use the actual PNG and `displayPreview` paths in `exports` for inspection and delivery. Inspect the exported images at the sharing width and the viewer at the intended phone viewport; these are separate readability checks. Preserve final artifacts after delivery and explain temporary retention when relevant.
 
-## Theming contract
+## Theme selection
 
-- Dark mode is the default for the HTML and exported PNGs, independent of the host's light/dark preference. Honor an explicit light-theme request. Tools → Theme offers light and automatic modes; an export follows the selected theme. Per-artifact verification preserves the initial theme; regression checks restore it after exercising theme controls.
-- Colours, shadows, and grid lines are defined exactly once each in `:root` (light) and `:root[data-theme="dark"]`. An inline head script sets dark `data-theme` on `<html>` before first paint. The Theme control updates it; `prefers-color-scheme` changes apply only in automatic mode. There is no CSS `@media` mirror to keep in sync.
-- `color-scheme` follows `data-theme`, so native controls (inputs, select, scrollbars) match the chosen theme rather than the OS default.
-- Renderers source every colour and font from `palette()`, which reads the CSS custom properties at render time. Never hard-code colours or font stacks in Cytoscape styles, generated SVG node cards, or Mermaid configuration.
-- Change-context colours are defined in the same light and dark palette blocks as evidence colours. In comparison mode, change colours override ordinary evidence colouring while inferred and conflict glyphs remain visible.
-- Mermaid sequence diagrams use `theme: 'base'` with `themeVariables` derived from `palette()`; stock Mermaid themes (`neutral`, `dark`) clash with the shell.
-- Re-render the active view after every theme change so `palette()` is re-read; the re-render preserves search text, collapsed boundaries, and selection. New visual states ship light and dark values together in the `:root` blocks, and no meaning may depend on colour alone.
+Dark mode is the default for HTML and exported PNGs, independent of the host's theme. Honor an explicit light-theme request. Tools → Theme offers light and automatic modes. Exports follow the selected theme, and per-artifact verification preserves it.
 
 ## Verification gate
 
@@ -244,8 +238,6 @@ Before final delivery:
 2. Check load-bearing claims, descriptions, evidence states, confidence, source links, and shared participant identities against the saved evidence. For change context, confirm the range, change states, and scenario focus.
 3. Inspect each exact exported PNG at sharing width for readable text, complete boundaries, unobscured labels, and routing. A rendered preview or automated pass alone is not visual approval. Apply the bounded layout loop only where needed.
 4. Open the final local HTML or client file preview and confirm the artifact fingerprint. For mobile delivery, check the intended viewport and control reachability. Distinguish stale content, schema failure, Mermaid failure, missing dependencies, and preview-host loss; rendering success does not prove client saving works.
-
-Reusable viewer interaction checks belong to plugin maintenance, rather than every generated artifact. The automated Architecture views workflow runs the generation, explorer, interaction, and delivery suites on Ubuntu. To run them locally, use `npm ci`, `npx playwright install chromium`, then `npm test` from the skill's `scripts` directory. The explorer suite uses `--regression-controls` to exercise layouts, reset, filters, and themes; the other browser suites cover selection, collapse, navigation, dragging, mobile controls, exports, and dependency failures. Re-run these suites when changing the viewer or verifier.
 
 Use the [visual workflow](#visual-workflow) for candidate selection and time bounds. Complexity diagnostics are advisory; the agent must inspect the exact exported PNG before calling a candidate verified.
 
