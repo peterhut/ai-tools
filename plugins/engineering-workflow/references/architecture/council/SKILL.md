@@ -68,6 +68,12 @@ documented rationale, inferred rationale, and unknown author intent.
 ## 3. Obtain private positions
 
 Launch separate preparations without peers' conclusions or prescribed answers.
+For an implementation review, withhold implementer explanations and planning
+advocacy until reviewers record their independent assessments. Give them the
+requirements, relevant constraints, and evidence needed to judge the change;
+do not hide an accepted requirement or constraint as if it were mere rationale.
+After preparation, share relevant rationale for challenge and reassess affected
+conclusions against it.
 Ask each reviewer for:
 
 - Assessment, inspected evidence, assumptions, and cross-attribute consequences.
