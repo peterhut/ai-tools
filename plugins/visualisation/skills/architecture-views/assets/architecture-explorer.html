@@ -405,15 +405,11 @@
     const stateMark = { observed: '◉', documented: '▤', inferred: '?', conflict: '≠' };
     const stateName = { observed: 'Observed', documented: 'Documented', inferred: 'Inferred', conflict: 'Conflict' };
     const changeMark = { added: '+', modified: 'Δ', removed: '−', unchanged: '·' };
-    const relationshipTypes = { 'depends-on': 'Depends on', calls: 'Calls', reads: 'Reads', writes: 'Writes', sends: 'Sends', implements: 'Implements' };
     const changeLabel = { added: 'Added', modified: 'Modified', removed: 'Removed', unchanged: 'Context' };
     const kindMark = {
       Person: '◉', Client: '▣', Server: '▥', Artifact: '▧', 'External Service': '↗', 'External service': '↗',
       'Data Store': '▱', Queue: '≋'
     };
-    const layoutDirections = new Set(['RIGHT', 'DOWN']);
-    const layoutDensities = new Set(['COMPACT', 'BALANCED', 'SPACIOUS']);
-    const layoutRoutings = new Set(['CURVED', 'STRAIGHT', 'ORTHOGONAL']);
     const layoutControls = [['layout-direction', 'direction'], ['layout-density', 'density'], ['layout-routing', 'routing']];
     let renderRevision = 0;
     let completedRevision = 0;
@@ -461,6 +457,13 @@
       const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
       return JSON.parse(new TextDecoder().decode(bytes));
     }
+
+    // BEGIN ARCHITECTURE SCHEMA
+    // Keep this block independent of the DOM so the CLI can run it before creating HTML.
+    const relationshipTypes = { 'depends-on': 'Depends on', calls: 'Calls', reads: 'Reads', writes: 'Writes', sends: 'Sends', implements: 'Implements' };
+    const layoutDirections = new Set(['RIGHT', 'DOWN']);
+    const layoutDensities = new Set(['COMPACT', 'BALANCED', 'SPACIOUS']);
+    const layoutRoutings = new Set(['CURVED', 'STRAIGHT', 'ORTHOGONAL']);
 
     function validate(data) {
       const errors = [];
@@ -635,7 +638,7 @@
       });
 
       if (transition) data.relationships.forEach((relationship, index) => {
-        if (!changeStates.has(relationship.changeState)) return;
+        if (!changeStates.has(relationship?.changeState)) return;
         const sourceState = catalogById.get(relationship.source)?.changeState;
         const targetState = catalogById.get(relationship.target)?.changeState;
         const endpointStates = [sourceState, targetState];
@@ -645,6 +648,7 @@
       });
       return errors;
     }
+    // END ARCHITECTURE SCHEMA
 
     function activeView() { return state.data.views.find(view => view.id === state.activeView); }
     function viewsFor(elementId) { return state.data.views.filter(view => (view.nodes || []).some(node => node.id === elementId) || (view.participants || []).includes(elementId)); }

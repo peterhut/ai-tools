@@ -1,6 +1,6 @@
 {
   "name": "visualisation",
-  "version": "0.5.1+codex.20261205091625",
+  "version": "0.5.2+codex.20261205093202",
   "description": "Explore and visualize a codebase's current architecture or the context of a branch, pull request, or working-tree change.",
   "author": {
     "name": "Peter Hut",

@@ -40,5 +40,14 @@ assert.deepEqual(JSON.parse((await run(process.execPath, args)).stdout).artifact
 const invalidPath = path.join(directory, 'invalid.json');
 await fs.writeFile(invalidPath, JSON.stringify({ ...data, views: [{ ...data.views[0], nodes: [{ id: 'missing' }] }] }));
 await assert.rejects(run(process.execPath, [generator, '--json', invalidPath, '--output-dir', directory]), error => /unknown node missing/.test(error.stderr));
+await fs.writeFile(invalidPath, JSON.stringify({ ...data, views: [{ ...data.views[0], layout: { routng: 'STRAIGHT' } }] }));
+await assert.rejects(run(process.execPath, [generator, '--json', invalidPath, '--output-dir', directory]), error => /layout has unknown field 'routng'/.test(error.stderr));
 assert.equal((await fs.readdir(directory)).filter(name => name.endsWith('.html')).length, 0);
+
+data.meta.title = 'Updated saved payload';
+await fs.writeFile(modelPath, JSON.stringify(data));
+const changed = JSON.parse((await run(process.execPath, args)).stdout);
+assert.notEqual(changed.html, first.html);
+assert.notEqual(changed.artifact.fingerprint, first.artifact.fingerprint);
+assert.deepEqual(decodeArchitectureHtml(await fs.readFile(changed.html, 'utf8')), data);
 console.log(`File-based generation: passed (${original.length} characters, ${args.join(' ').length}-character arguments; artifacts at ${directory})`);

@@ -188,6 +188,17 @@ try {
   assert.equal(await page.locator('#export-image').isVisible(), true);
   await context.close();
   console.log(`${engine} share: file and user activation preserved; cancellation retains preview`);
+  const staleUrl = pathToFileURL(filePath);
+  staleUrl.searchParams.set('artifact', 'old-fingerprint');
+  staleUrl.searchParams.set('artifact-check', '1');
+  const stalePage = await browser.newPage();
+  await stalePage.goto(staleUrl.href);
+  assert.equal(await stalePage.locator('#failure-title').innerText(), 'Stale architecture artifact');
+  assert.equal(await stalePage.evaluate(() => window.__architectureExplorer.diagnostics().failure.kind), 'stale');
+  await stalePage.goto(pathToFileURL(filePath).href);
+  await ready(stalePage);
+  await stalePage.close();
+  console.log(`${engine} preview recovery: stale fingerprint reported, current path renders`);
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
