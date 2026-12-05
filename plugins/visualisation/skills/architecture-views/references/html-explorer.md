@@ -16,17 +16,19 @@ A soft threshold of roughly 25–35 visible nodes is a signal to split, group, o
 
 When a candidate remains unreadable after bounded layout retries, prefer a view family over an overloaded graph: raise the overview one C4 level when that preserves the question, then add no more than two focused detail views. Same-level splits are valid when promotion would hide the answer. Keep the 4+1 perspective consistent unless the question genuinely requires a Process view.
 
-For agent-owned presentation quality, use a bounded candidate loop rather than silently accepting the first valid graph:
+For a focused question, generate one view with only the catalog and relationships needed for that slice. Make the first rendered preview available with its verification state before optional perspectives or presentation refinement. A preflight pass means schema-valid; a rendered preview still needs geometry, evidence, and exact-PNG inspection before it is verified.
+
+Use a bounded candidate loop when the first layout has a concrete readability problem:
 
 1. Run the [data and advisory complexity preflight](#preflight-and-regeneration) and generate the documented default layout.
-2. Render the complete view family at the intended sharing viewport and export representative PNGs.
+2. Render the selected view at the intended sharing viewport and export its PNG.
 3. Inspect diagnostics and the exact PNGs for labels, boundaries, routing, and initial fit.
 4. Try at most five layout candidates per view, within a shared ten-minute budget for the entire family (including decomposition and all detail retries). Start with the authored default, then try right/spacious/orthogonal, down/spacious/orthogonal, right/spacious/straight, and down/spacious/straight, skipping duplicates. Preserve evidence and stop early when visual inspection passes. A verifier invocation has a 120-second ceiling; do not start another if the family budget is exhausted.
 5. If all candidates remain unreadable, generate the bounded overview/detail view family described above. Preserve the best candidate and report whether the result is verified, has readability concerns, or could not be verified.
 
 The verifier collects evidence for these decisions; it does not choose candidates or edit the architecture model autonomously. Treat exact post-layout geometry errors as candidate failures and follow the attached repair suggestion before retrying. Straight routing is the default. The [verification gate](#verification-gate) distinguishes automated geometry checks from routing checks that require visual inspection.
 
-Keep a temporary candidate log with view id, profile, elapsed time, exact PNG/report paths, inspection findings, and selection/rejection reasons. Preserve the best candidate and record its selection reason. Inspect exports at 960 CSS pixels wide by default (override for the intended destination), targeting at least 12 CSS pixels for essential text and no obscured labels. The verifier's `visual inspection pending` result is not approval: only the inspecting agent may conclude `verified`. On budget exhaustion, report `readability concerns` for rendered but unsuitable output or `verification unavailable` when rendering could not be established.
+When retrying, keep a temporary log of the attempted profiles, PNG/report paths, and rejection reasons. Preserve the best candidate and record its selection reason. Inspect exports at 960 CSS pixels wide by default (override for the intended destination), targeting at least 12 CSS pixels for essential text and no obscured labels. The verifier's `visual inspection pending` result is not approval: only the inspecting agent may conclude `verified`. On budget exhaustion, report `readability concerns` for rendered but unsuitable output or `verification unavailable` when rendering could not be established.
 
 Open the generated file in an available browser and inspect every view. An integrated browser such as T3 Code's file preview or VS Code's browser is sufficient; the viewer needs no specialized extension or Node runtime. When a browser surface is unavailable, the optional [headless verifier](../scripts/verify-architecture-explorer.mjs) can render the local file at a fixed target viewport, exercise the explorer, export every view, and return diagnostics. It requires Playwright and Chromium in the calling environment. The agent owns candidate selection and retries; the viewer does not run an autonomous optimizer.
 
@@ -34,7 +36,7 @@ If pinned browser dependencies cannot load, help the user enable access. If they
 
 ## Renderer-neutral data
 
-Copy `assets/architecture-explorer.html` into a fresh temporary directory and replace its single `__ARCHITECTURE_DATA_BASE64__` placeholder with UTF-8 JSON encoded as Base64.
+Save UTF-8 JSON in a fresh temporary directory through the host's file-writing tool, then use the [file-based generation recipe](#generate-from-a-saved-model). The generator embeds it in the shipped HTML template as Base64.
 
 The root object has this shape:
 
@@ -152,9 +154,20 @@ Use a minimal C4-inspired vocabulary:
 
 Type labels and the generated legend are authoritative. Shape, colour, border, and evidence marks are redundant cues; no meaning may depend on colour alone. UML-style symbols are informal visual shorthand, not formal UML semantics.
 
-## Generate without Node
+## Generate from a saved model
 
-On PowerShell, the complete substitution is:
+Write `model.json` directly with a file-writing tool (for example `apply_patch`). Keep the JSON out of shell arguments, PowerShell here-strings passed to a process, and inline scripts: large payloads can exceed Windows process-command limits. Keep the saved model after any failure and retry from that file.
+
+With Node available, this command validates the saved model and writes a new self-contained HTML file:
+
+```sh
+node <skill-directory>/scripts/generate-architecture-explorer.mjs \
+  --json <scratch-directory>/model.json --output-dir <scratch-directory>
+```
+
+Use the returned `html` path for preview and verification. Each build receives a fresh filename, and its content fingerprint identifies the embedded model. `verification: "not run"` explicitly labels the initial artifact; generation alone does not establish rendering or readability.
+
+Without Node, PowerShell can embed the same saved JSON file. Set the three paths to the saved model, shipped template, and a fresh output filename, then run this short script:
 
 ```powershell
 $encodedArchitecture = [Convert]::ToBase64String([IO.File]::ReadAllBytes($architectureJsonPath))
@@ -164,7 +177,7 @@ $explorerHtml = [IO.File]::ReadAllText($explorerTemplatePath).Replace(
 [IO.File]::WriteAllText($explorerOutputPath, $explorerHtml, [Text.UTF8Encoding]::new($false))
 ```
 
-Use equivalent environment-native file and Base64 operations on other platforms. This is data substitution, not a build pipeline. The template contains pinned CDN references for Cytoscape.js, ELK.js, the Cytoscape ELK adapter, and Mermaid; a browser executes them directly.
+The PowerShell fallback only substitutes data; run preflight separately when Node is available, or check browser-side validation before calling it schema-valid. Use equivalent file and Base64 operations on other platforms. The template contains pinned CDN references for Cytoscape.js, ELK.js, the Cytoscape ELK adapter, and Mermaid; a browser executes them directly.
 
 Do not put secrets, environment values, source excerpts, or other sensitive material in the HTML. It is a plain file whose Base64 payload is encoding, not encryption.
 
@@ -207,11 +220,15 @@ node <skill-directory>/scripts/verify-architecture-explorer.mjs \
   --width 390 --height 700
 ```
 
-Playwright and its Chromium browser are optional host dependencies. If they are installed elsewhere, use `ARCHITECTURE_PLAYWRIGHT_MODULE` (module entry path) and optionally `ARCHITECTURE_CHROMIUM_PATH` (browser executable). Use actual PNG paths from the report for delivery, not screenshots of the whole explorer. Inspect the exported images at the sharing width and the viewer at the intended phone viewport; these are separate readability checks. Preserve final artifacts after delivery and explain temporary retention when relevant.
+Playwright and its Chromium browser are optional host dependencies. Check configured `ARCHITECTURE_PLAYWRIGHT_MODULE` (module entry path) and `ARCHITECTURE_CHROMIUM_PATH` (browser executable) first; avoid broad user-directory searches. If no configured installation is available, use an existing host browser or install Playwright in the calling environment. Machine-specific paths belong in the host configuration.
+
+Standard output is a compact JSON result with `status`, `automatedChecks`, `failedViews`, `errorCounts` (`geometry`, `sequence`, `exports`, `console`, `page`, `preflight`), `failureKind`, `error`, `artifact`, `exports`, and the full JSON `report` path. Use these documented keys to decide the next action. Load the detailed report only to investigate a failure; `--full-report` also prints it. Exit codes are 0 for automated checks passed with visual inspection pending, 1 for an invalid artifact or failed verification, and 2 for unavailable verification. A degraded sequence or skipped export fails automated checks even without a console error.
+
+Use the actual PNG and `displayPreview` paths in `exports` for inspection and delivery. Inspect the exported images at the sharing width and the viewer at the intended phone viewport; these are separate readability checks. Preserve final artifacts after delivery and explain temporary retention when relevant.
 
 ## Theming contract
 
-- Dark mode is the default for the HTML and exported PNGs, independent of the host's light/dark preference. Honor an explicit light-theme request. Tools → Theme offers light and automatic modes; an export follows the selected theme. The verifier restores the artifact's initial theme after exercising theme controls, so default deliverables stay dark.
+- Dark mode is the default for the HTML and exported PNGs, independent of the host's light/dark preference. Honor an explicit light-theme request. Tools → Theme offers light and automatic modes; an export follows the selected theme. Per-artifact verification preserves the initial theme; regression checks restore it after exercising theme controls.
 - Colours, shadows, and grid lines are defined exactly once each in `:root` (light) and `:root[data-theme="dark"]`. An inline head script sets dark `data-theme` on `<html>` before first paint. The Theme control updates it; `prefers-color-scheme` changes apply only in automatic mode. There is no CSS `@media` mirror to keep in sync.
 - `color-scheme` follows `data-theme`, so native controls (inputs, select, scrollbars) match the chosen theme rather than the OS default.
 - Renderers source every colour and font from `palette()`, which reads the CSS custom properties at render time. Never hard-code colours or font stacks in Cytoscape styles, generated SVG node cards, or Mermaid configuration.
@@ -221,18 +238,14 @@ Playwright and its Chromium browser are optional host dependencies. If they are 
 
 ## Verification gate
 
-Before delivery:
+Before final delivery:
 
-1. Confirm browser-side data validation passes and the page has no console errors.
-2. For every graph view, inspect ELK layout, nested boundaries, cross-boundary routing, labels, and initial fit. Pan and zoom when compound structure makes the fit view dense; split the view if it still cannot answer its question.
-   For change context, confirm the comparison range is visible, every graph element has a change state, the scenario remains the obvious focus, unchanged context recedes, removed elements remain legible, and the hero relationship is not competing with another edge.
-3. Select representative nodes and relationships. Confirm descriptions, evidence states, confidence, and source links are correct.
-4. Exercise search, evidence filtering, collapse/expand, fit, layout presets, re-layout, reset, tab changes, overview/detail navigation, and session-only drag.
-5. For every Process view, confirm Mermaid renders and participant detail buttons preserve shared catalog identity.
-6. Check light and dark themes. Confirm inferred/conflict states remain distinguishable without colour, and that Cytoscape nodes, generated SVG node cards, and Mermaid sequence diagrams all follow the shell palette in both themes.
-7. Export a representative view for each renderer present. Confirm the PNG preview appears and test the explicit save action separately. Open each PNG and confirm the complete active view is present at a useful resolution without explorer chrome. Inspect every exact PNG delivered to the user.
-8. Open the final output as a local file or through the client's file preview. For mobile delivery, also inspect a phone-sized viewport in portrait and landscape, opening and closing Details and Tools, switching tabs, fitting/zooming, sequence scrolling, and the PNG preview. Confirm dialogs close and touch controls remain reachable. No additional local server should be required. Report client save restrictions separately from rendering failures.
-9. Confirm the dependency-failure state explains the missing renderer and the prose fallback rather than silently switching formats. Append `?fail-deps=1` during testing to simulate this state. When regenerating an artifact after preview-host recovery, compare `window.__architectureExplorer.diagnostics().artifact` so stale content, schema failure, Mermaid failure, and unavailable dependencies remain distinct.
+1. Run preflight and render every delivered view at the intended viewport. Require no schema, renderer, console, or exact geometry errors. Check the compact verifier result; failed or unavailable checks remain explicit.
+2. Check load-bearing claims, descriptions, evidence states, confidence, source links, and shared participant identities against the saved evidence. For change context, confirm the range, change states, and scenario focus.
+3. Inspect each exact exported PNG at sharing width for readable text, complete boundaries, unobscured labels, and routing. A rendered preview or automated pass alone is not visual approval. Apply the bounded layout loop only where needed.
+4. Open the final local HTML or client file preview and confirm the artifact fingerprint. For mobile delivery, check the intended viewport and control reachability. Distinguish stale content, schema failure, Mermaid failure, missing dependencies, and preview-host loss; rendering success does not prove client saving works.
+
+Reusable viewer interaction checks belong to plugin maintenance, rather than every generated artifact. The automated Architecture views workflow runs the generation, explorer, interaction, and delivery suites on Ubuntu. To run them locally, use `npm ci`, `npx playwright install chromium`, then `npm test` from the skill's `scripts` directory. The explorer suite uses `--regression-controls` to exercise layouts, reset, filters, and themes; the other browser suites cover selection, collapse, navigation, dragging, mobile controls, exports, and dependency failures. Re-run these suites when changing the viewer or verifier.
 
 Use the [visual workflow](#visual-workflow) for candidate selection and time bounds. Complexity diagnostics are advisory; the agent must inspect the exact exported PNG before calling a candidate verified.
 

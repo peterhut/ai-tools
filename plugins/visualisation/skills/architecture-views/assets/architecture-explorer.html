@@ -314,7 +314,7 @@
       h1::before { content: none; }
       .toolbar { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 4px 8px; }
       .primary-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-      .primary-tools .tool { padding: 6px; font-size: 14px; }
+      .primary-tools .tool { padding: 6px; font-size: 14px; white-space: normal; }
       .tab { font-size: 14px; padding: 7px 10px; }
       .view-meta { gap: 6px; padding: 4px 8px; min-height: 30px; font-size: 11px; }
       .coordinate { font-size: 10px; padding: 2px 4px; }
@@ -1207,6 +1207,10 @@
           const label = sequenceSafeText(declaration[4] || displayName(item) || declaration[3]);
           return `${declaration[1]}${declaration[2]} ${alias}${label ? ` as ${label}` : ''}`;
         }
+        // Parse Notes before arrows: timestamps and code in note text can resemble messages.
+        const note = parseSequenceNote(line, aliases, view);
+        if (note) return `${note.prefix}${note.participants.map(value => sequenceAlias(value, aliases, view)).join(', ')}: ${sequenceSafeText(note.label)}`;
+        if (/^\s*Note\b/i.test(line)) return line;
         const message = line.match(/^(\s*)(.+?)(-->>|->>|-->|-x|--x|-)([+-]?[^\s]+)\s*:\s*(.*)$/);
         if (message) {
           const statement = { indent: message[1], source: message[2], arrow: message[3], target: message[4], label: message[5] };
@@ -1220,8 +1224,6 @@
           if (source === target) return `${statement.indent}Note over ${source}: ${sequenceSafeText(`Self-message: ${label}`)}`;
           return `${statement.indent}${source}${statement.arrow}${activation}${target}: ${label}`;
         }
-        const note = parseSequenceNote(line, aliases, view);
-        if (note) return `${note.prefix}${note.participants.map(value => sequenceAlias(value, aliases, view)).join(', ')}: ${sequenceSafeText(note.label)}`;
         if (/^\s*(loop|alt|else|opt|par|and|critical|break)\b/i.test(line)) return line.replace(/:\s*(.*)$/, (_, value) => `: ${sequenceSafeText(value)}`);
         return line.replace(/[\u0000-\u001f]/g, ' ');
       });

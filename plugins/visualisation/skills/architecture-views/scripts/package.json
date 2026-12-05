@@ -1,0 +1,11 @@
+{
+  "name": "architecture-views-regressions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test-architecture-generation.mjs && node test-architecture-explorer.mjs && node test-architecture-interactions.mjs && node test-architecture-delivery.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
