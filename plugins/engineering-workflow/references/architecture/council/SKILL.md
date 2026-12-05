@@ -90,59 +90,18 @@ per item and for the whole review. There is no objection quota.
 ## 4. Deliberate on each item
 
 Before exchanging arguments, read the [deliberation guide](references/deliberation.md)
-for turn briefs and disposition examples. Reveal positions, route concrete material
-objections to respondents, and return replies to objectors for response or revision.
-Label the moderator's own substantive claims and expose them to the same scrutiny.
-
-Classify what remains unresolved:
-
-- **Fact:** inspect behavior or evidence and establish what is known.
-- **Missing user premise:** suspend the affected conclusion, retain useful
-  conditional branches, and name the unanswered requirement and its consequence.
-  Continue independent items.
-- **Substantive dissent:** shared facts and constraints still admit different
-  defensible tradeoff assessments. Preserve the reasoning.
-
-Requirements can be challenged; a proposed replacement does not make current code
-compliant with the current specification. Reopen an accepted ADR only when its
-context or assumptions changed, identifying that change.
-
-Each material conclusion, including unanimous ones, needs evidence, assumptions,
-and a meaningful alternative or countercondition. Each revision names the evidence,
-rebuttal, or changed premise that caused it. Headcount or unexplained convergence
-does not establish a fact or resolve an objection.
-
-**Continue on progress.** Before another exchange, name the unresolved claim and
-what a further contribution could change. Permit multiple steps while evidence,
-answers, alternatives, or reasoned revisions develop. Stop when exchanges only
-repeat, the remaining disagreement is an understood tradeoff, or a missing user
-premise prevents progress. Agreement needs no manufactured debate. There is no
-small fixed round cap or extra numeric ceiling; honor explicit caller/host budgets,
-and report material deferrals or unfinished work when they end.
+and follow its exchange and disposition rules. Give each material objection a
+response and record what the exchange changed. Continue on progress until each item
+has a disposition or the caller's or host's budget ends.
 
 If evidence changes, distinguish versions and reassess affected items before
 claiming conclusions apply to the new revision. Do not merge incompatible snapshots.
 
 ## 5. Check the account and give the readout
 
-Write a concise account of the main tradeoffs, strongest arguments, decisive
-evidence, why positions changed, and meaningful remaining dissent. A reviewer checks
-for material omissions or misrepresentation. Give each retained material dissent's
-originator a narrow fidelity check as well: correction of portrayal, not a veto.
-If unavailable, preserve the recorded objection and disclose the unchecked portrayal.
-
-Then present:
-
-1. The significance-first account, with traceable evidence, relevant prior
-   involvement, and material coverage gaps, exclusions, deferrals, or suspended items.
-2. Recommendations with reasons and conditions, distinct from the user's decisions.
-3. Only necessary clarification or decision questions, explaining consequences and
-   a recommendation where supportable.
-
-The user stays outside internal deliberation: no intermediate clarification
-requests. Inspect facts yourself; suspend missing user premises instead of guessing
-or repeatedly debating them. Use dependent question rounds only after the readout
-when necessary. If no clarification is needed, finish without a forced interview.
+Apply the [fidelity checks and readout](references/deliberation.md#fidelity-and-readout)
+before handing recommendations and any necessary decisions to the user. Keep user
+questions for the readout, then use dependent question rounds only when needed.
 
 An answer selecting an analyzed branch updates the recommendation directly.
 A materially changed premise can reopen affected items without restarting the

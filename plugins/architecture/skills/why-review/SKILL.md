@@ -1,6 +1,6 @@
 ---
 name: why-review
-description: Surface consequential, non-obvious implementation decisions in a PR, branch, commit range, or working-tree diff and check whether their rationale is supported. Use when asked to discover hidden assumptions, ask why choices were made, or review decision rationale; produces a few evidence-backed questions rather than a general code review.
+description: Discover consequential implementation choices and examine their rationale in a PR, branch, commit range, or working-tree diff. Use for hidden assumptions and why questions; returns evidence-backed questions rather than a general code review.
 ---
 
 # Why review
@@ -72,8 +72,11 @@ initial requirements brief.
 
 Now read the implementer's explanation and relevant requirements, conventions,
 ADRs, code comments, and tests. Use targeted Git history or linked discussions when
-they could settle a specific uncertainty. Available repository evidence is enough
-to begin; missing external access is a limitation, not a reason to invent intent.
+they could settle a specific uncertainty. Keep **observed behavior**, **documented
+rationale**, **inference**, and **unknown intent** distinct throughout the investigation.
+A plausible story does not establish historical intent. If rationale is absent,
+name the sources checked; that absence alone establishes neither a defect,
+unnecessary functionality, nor a need to redesign.
 
 For each consequential candidate, work through these problem-first questions in
 order. Use the available requirements, code, tests, Git history, and rationale;
@@ -104,10 +107,9 @@ when evidence answers a question, continue to the next one.
    keeping agreed requirements intact. For removal of a safeguard, explain why
    its guarantee would survive: the safeguard itself may enforce the invariant.
 
-Keep unresolved premises open as you continue independent questions. Record what
-evidence is missing rather than inventing a problem, a threshold, or a validation
-result. The six questions guide investigation; the final report includes only
-decisions whose unresolved premises have a material consequence.
+Continue independent questions while keeping unresolved premises open and naming
+missing evidence. The final report includes only decisions whose unresolved
+premises have a material consequence.
 
 For a plan comparison, now check the supplied plan against the actual change.
 Use decisions, reports, and verification to distinguish explained departures,
@@ -118,17 +120,10 @@ If the plan is incomplete, state the gap and identify inferred intent as such.
 Seek evidence that would dismiss the candidate: a mandated contract, an established
 convention, an accepted tradeoff whose context still holds, a measured constraint,
 or an alternative that fails a requirement. Compare the explanation with actual
-behavior and constraints. A plausible story is not evidence that it motivated
-the original choice.
-
-Treat the mechanism's claimed contribution as supported, contradicted by evidence,
-or still unknown. Missing justification or incident history does not establish
+behavior and constraints. Treat the mechanism's claimed contribution as supported,
+contradicted by evidence, or still unknown. Missing incident history does not establish
 unnecessary functionality. This is scenario and tradeoff reasoning, not a numerical
 worth score or a separate approval gate.
-
-Keep these distinct: **observed behavior**, **documented rationale**, **inference**,
-and **unknown intent**. If rationale is absent, say it was not found in the sources
-checked. That absence alone establishes neither a defect nor a need to redesign.
 
 Dismiss adequately justified candidates. Retain a question only when a material
 premise, alternative, or tradeoff remains unresolved or the explanation conflicts

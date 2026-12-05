@@ -5,6 +5,8 @@ description: Explain or visualize codebase architecture. Use for architecture ov
 
 # Architecture Views
 
+When changing the shipped viewer or verifier, use the [viewer maintenance guide](references/viewer-maintenance.md).
+
 Answer one architecture question from the repository or one comparison range. Treat every visualization as a disposable projection of evidence, not as a second architecture model.
 
 ## Choose the projection
@@ -46,6 +48,6 @@ Build visual artifacts in a fresh OS temporary directory unless the user explici
 
 State the selected level and perspective, plus the scenario when one scopes the view; for change context, also state the comparison range. Answer the architecture question, cite the load-bearing source files and ADRs, and distinguish observed reality, documented intent, inference, and conflict.
 
-For a visual, deliver the artifacts and verification status using the explorer guide. When rendering is unavailable, return the evidence-backed prose answer and disclose that the visual was not rendered. Suggest one useful adjacent perspective after answering, without silently generating it.
+For a visual, deliver the artifacts and verification status using the explorer guide. When rendering is unavailable, return the evidence-backed prose answer and disclose that the visual was not rendered. Suggest an adjacent perspective only when it would help the user make a decision or choose what to investigate next. Generate it only if requested.
 
 The exploration is complete when the answer resolves the named question with supported claims and no unrelated detail. A delivered visual also needs supported nodes and edges and must satisfy the explorer's verification gate.
