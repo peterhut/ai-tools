@@ -2,6 +2,8 @@
 
 Review the whole change in its surrounding system. Give each reviewer the same base, integrated change, and agreed version of the aligned spec. For PR delivery review a local commit on the coordinator's branch. For local-only work or when a commit is outside scope, freeze the relevant tracked diff and untracked files against an identified base without altering the source worktree. Ensure reviewers can actually read the evidence.
 
+For tracked work with the shared context skill available, use its independent-brief guidance to separate requirements and accepted constraints from implementer advocacy in mixed tracker discussions. Refresh the relevant scope and evidence before delivery and checkpoint the result under existing write authorization. A PR delivery does not automatically make the work item Done: use its agreed acceptance criteria and delivery boundary, with separate authorization for state changes.
+
 ## Review
 
 - **Specification and standards.** Check both on every run. Use the [code-review](../../../references/upstream/code-review/SKILL.md) axes and independent briefs. Supply the aligned spec without requiring tracker setup. Substitute the selected base and target or frozen local snapshot for the upstream commit-range selector. Use separate read-only contexts where available and proportionate. If separate review is unavailable, perform direct checks and report the coverage accurately. Distinguish an unavailable requirement from a requirement met. Keep defects, standards findings, and questions distinct.

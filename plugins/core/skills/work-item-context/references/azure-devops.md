@@ -1,0 +1,32 @@
+# Azure DevOps Boards
+
+Resolve the organization URL, project, work item ID, and work item type. Azure Boards can govern code hosted elsewhere. Use an already available authenticated MCP/API capability or the Azure DevOps CLI extension; discover actual tool support rather than requiring a runtime, extension installation, or custom fields.
+
+## Read and refresh
+
+REST `GET https://dev.azure.com/{organization}/{project}/_apis/wit/workitems/{id}?$expand=relations&api-version=7.1` exposes fields, revision (`rev`), and relations. Read `System.Title`, `System.Description`, `Microsoft.VSTS.Common.AcceptanceCriteria` when present, `System.State`, `System.AssignedTo`, and relevant relations. Follow the parent relation to the Feature and pertinent artifact/spec links; disclose inaccessible parents. Field availability depends on the process and work item type. If a field is absent, establish the project's actual scope/acceptance location rather than creating a custom field. See [work item reads](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/work-items/get-work-item?view=azure-devops-rest-7.1).
+
+Comments are separate: `GET .../_apis/wit/workItems/{id}/comments?api-version=7.1-preview.4` supports `$top`, `continuationToken`, and `order`. Follow continuation tokens when relevant history needs more pages. There is no documented `since` filter on this endpoint; use ordering and comment IDs/versions to locate relevant changes. Retain decision provenance and account for edits/deletions when evidence is inconsistent. See [comment reads](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/comments/get-comments?view=azure-devops-rest-7.1).
+
+## Workflow mapping
+
+Read the configured mapping and actual process states. Scrum PBIs commonly use New, Approved, Committed, Done, and Removed; Agile User Stories and Basic Issues use different names. Approved supports planning; Committed means sprint commitment, not proof that coding has started. Azure's state categories can also distinguish implemented-but-unverified work from completion. Preserve the team's review/testing stages and transition rules. See [process workflows](https://learn.microsoft.com/en-us/azure/devops/boards/work-items/guidance/choose-process?view=azure-devops) and [state categories](https://learn.microsoft.com/en-us/azure/devops/boards/work-items/workflow-and-state-categories?view=azure-devops).
+
+Map shared phases to existing fields, states, and conventions; if no state distinguishes readiness, discuss the project's mapping rather than changing the process. State is evidence to reconcile with requirements and decisions, not independent authority.
+
+## Authorized writes
+
+Use `PATCH .../_apis/wit/workitems/{id}?api-version=7.1` with `application/json-patch+json`. Begin the patch with a test of the revision just read, followed only by authorized field changes. For example, with the actual prior revision substituted:
+
+```json
+[
+  {"op": "test", "path": "/rev", "value": 42},
+  {"op": "add", "path": "/fields/System.Description", "value": "The reconciled description"}
+]
+```
+
+Preserve unrelated description/acceptance content and HTML formatting. A failed revision test requires a fresh read and reconciliation. `validateOnly` can check the proposed patch without saving; ordinary updates must respect process rules. Do not bypass rules to force a transition. See [work item updates](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/work-items/update?view=azure-devops-rest-7.1).
+
+Post checkpoints using `POST .../_apis/wit/workItems/{id}/comments?format=markdown&api-version=7.1-preview.4` with a `text` body. Comments and field patches are separate operations, not one transaction. If one succeeds and the other fails, report what is durable and what remains pending. Check for an already-created comment after an uncertain response before retrying. See [comment creation](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/comments/add-work-item-comment?view=azure-devops-rest-7.1).
+
+The REST documentation identifies `vso.work` for reads and `vso.work_write` for writes. Effective access also depends on project/area permissions, identity, and process rules; credentials with a scope do not themselves authorize the user-requested action. Use the host's supported authentication flow. If the available tool cannot express revision protection, prefer another available authenticated operation that can; otherwise disclose the lost protection before a best-effort write under the shared skill's rules. Report read-only access and provide proposed field/comment text when writes are unavailable.

@@ -10,6 +10,7 @@ This repository currently contains:
 - The `visualisation` plugin, whose first skill is `architecture-views`.
 - The `architecture` plugin, with `assess-maintainability`, `why-review`, and `council`.
 - The `engineering-workflow` plugin, with `adaptive-implementation` and `lifecycle-retro`.
+- The `core` plugin, with shared `work-item-context` for GitHub and Azure DevOps.
 
 ## Repository layout
 
@@ -122,7 +123,30 @@ dotnet run --project tests/SpotifyPlaylistManager.Tests
 
 The repository marketplace is defined in
 [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json). It currently
-publishes three plugins:
+publishes four plugins:
+
+### `core`
+
+Use [`work-item-context`](plugins/core/skills/work-item-context/SKILL.md) for work
+tied to a GitHub issue or Azure DevOps work item. It loads current scope and
+decisions, refreshes them before consequential actions, and records authorized
+checkpoints so another session can resume. It preserves human judgment when
+workflow state and requirements conflict.
+
+Install with `codex plugin add core@ai-tools` or
+`copilot plugin install core@ai-tools` after adding this marketplace, then start a
+new session. The skill supports automatic discovery and explicit invocation as
+`$core:work-item-context` in Codex or `/core:work-item-context` in Copilot.
+Repository setup uses `docs/agents/issue-tracker.md`; see the
+[configuration examples](plugins/core/skills/work-item-context/references/configuration.md).
+Installation does not create tracker configuration or authorize tracker writes.
+
+Adaptive implementation uses this separately installed skill when available.
+It does not copy or automatically install it; absence is reported and the
+standalone workflow remains available. See the [design](docs/work-item-context/design.md),
+[validation scenarios](docs/work-item-context/scenarios.md), and
+[host limitations](plugins/core/skills/work-item-context/references/hosts.md),
+including the documented M365 import path and its connector requirements.
 
 ### `engineering-workflow`
 

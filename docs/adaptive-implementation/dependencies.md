@@ -28,3 +28,5 @@ done
 ```
 
 Check the [workflow scenarios](scenarios.md) and [standalone retro examples](../engineering-retro/examples.md) for behavioral changes. In particular, check scope alignment, publication boundaries, integrated review, and independence before exchanging rationale. Run the repository's version and plugin validators. Consumers install through their native marketplace.
+
+Work item context is a separate shared skill in the Core plugin. Adaptive implementation discovers it through the host's installed skills; it is not copied into this package or added to the APM bundle. A missing Core skill is an accepted limitation: disclose it and preserve the standalone workflow. Automatic installation and dependency management for this skill are deferred.
