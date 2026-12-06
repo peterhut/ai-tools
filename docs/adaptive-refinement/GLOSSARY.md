@@ -9,3 +9,6 @@ A transfer of refinement context to someone who can pick up the work, including 
 
 **Developer design handoff**:
 An account of agreed outcomes, scope, domain rules, consequential constraints, and observable acceptance criteria that a developer can use to begin design.
+
+**Refinement task**:
+A bounded investigation or preparation activity with a concrete result that informs a refinement decision.

@@ -54,6 +54,14 @@ Tracker writes require explicit, scoped permission. Permission to implement does
 
 Within a coordinated session, workers return findings to the coordinator for checkpoint publication. Independent sessions may each publish. Assignment establishes neither exclusivity nor decision authority. Before retrying a write with an uncertain outcome, check whether it already succeeded; duplicate comments create misleading history and notifications.
 
+## Track a refinement task
+
+Keep preparation in the governing item's checkpoint by default. Consider a linked work item for a bounded investigation or preparation task when separate assignment or follow-up would help and the people involved can find it through their existing views or queries. Describe the expected result, its intended recipient or assignee when known, and the decision or activity it informs. If visibility is poor, leave the action in the checkpoint.
+
+Follow the relevant provider guide for authorized creation, linking, assignment, or closure. Check for an existing task covering the same work before creating one and reconcile an uncertain write before retrying. In the next authorized checkpoint on the governing item, link the task by title and state what is waiting on its result. Use a native dependency when an entire linked item must wait for the result, the team tracks it that way, and the link is authorized.
+
+Record or link the finding on the task. Before relying on it, check that the expected evidence was supplied and still applies, even when the task is closed. Record human agreement in the governing item's decision history and incorporate scope changes into its leading description under the existing rules. Reassess readiness from the governing item and continue work that can proceed independently.
+
 ## Independent reviewer briefs
 
 Give reviewers the agreed requirements/version, acceptance criteria, applicable constraints, relevant accepted decisions, and code. Extract those from mixed comments rather than forwarding the entire discussion. Provide their contents when reviewers lack tracker access and disclose evidence gaps. Keep persuasive implementer rationale, prior review positions, and self-assessment out of the initial brief. After independent findings are recorded, supply that material for reconciliation. A chosen mechanism explicitly required by the agreed scope remains a constraint, even when its rationale is held back.

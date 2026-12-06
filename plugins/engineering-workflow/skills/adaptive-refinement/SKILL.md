@@ -21,6 +21,8 @@ Use the roles that matter to the decisions at hand. The product owner leads purp
 
 Investigate facts first. Use [grilling](../../references/upstream/grilling/SKILL.md) for material questions in dependency order, scoped to this contribution. Give evidence, consequences, and a recommendation, then seek a decision from the responsible human. Carry disagreements forward with both positions, their impact, and the next person or action. Continue unaffected work while the affected decision is open. An agent's recommendation, a tracker assignment, or a status does not establish human agreement.
 
+When several consequential choices depend on one another, briefly scan for prerequisites and parallel work before going deep. When a material question is open, use [refinement decisions and evidence](references/discovery-and-decisions.md#choose-the-next-decision-or-investigation) to choose the next investigation, prototype, or human discussion. Use Core's refinement task guidance if a specific piece of preparation needs separate tracking.
+
 Use [domain modeling](../../references/upstream/domain-modeling/SKILL.md) when terms or rules matter. Test them with concrete scenarios and check against domain artifacts and existing behavior. Capture agreed language in the applicable glossary and use its ADR threshold for lasting decisions. Establish observable acceptance criteria and verification expectations, including consequential failure paths. When a proposed check would enforce a different obligation from the requirement, ask which governs or carry the question forward explicitly. Leave internal design choices with the developer unless a mechanism is an agreed constraint.
 
 ## Hand off the next step

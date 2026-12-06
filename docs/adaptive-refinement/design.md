@@ -15,3 +15,15 @@ Agreed design for [issue #31](https://github.com/peterhut/ai-tools/issues/31).
 - **Stopping point.** Refinement clarifies conflicts and reduces risk enough to make the next step useful. Preserve uncertainty with its impact, the person who can resolve it, and the next action. Agreed requirements may support developer design while a consequential migration choice remains open. Use the existing readiness contract before announcing readiness for implementation or changing tracker state. A handoff carries context and does not authorize implementation.
 
 See the [skill](../../plugins/engineering-workflow/skills/adaptive-refinement/SKILL.md) and [validation scenarios](scenarios.md).
+
+## Wayfinder adaptation
+
+The design for [issue #32](https://github.com/peterhut/ai-tools/issues/32) applies three practices from [Wayfinder](https://github.com/mattpocock/skills/blob/c31e1691f9d22911b0819d8bf8e4624fdf190a9f/skills/engineering/wayfinder/SKILL.md).
+
+- Scan for prerequisites when consequential choices depend on one another. Keep routine refinement direct.
+- Choose fact-finding, a prototype, or a conversation according to what would change the decision. The responsible human settles the consequential choice.
+- Use an occasional linked refinement task for a concrete investigation or preparation activity that benefits from separate follow-up. Put its evidence on the task and keep the decision on the governing item. Link the task and name the affected decision in the governing item's checkpoint, subject to write authorization. Prefer an inline action when separate tracking would make it harder to find.
+
+The existing governing item and its checkpoints give later sessions their starting point. Sessions follow the relevant evidence links and pick up the next useful activity. Core handles provider operations and keeps the existing scope authority.
+
+Engineering Workflow `0.5.0` and Core `0.2.0` are minor releases for the new optional refinement task workflow.

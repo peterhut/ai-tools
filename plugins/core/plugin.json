@@ -1,7 +1,7 @@
 {
   "name": "core",
   "description": "Shared work item context for GitHub and Azure DevOps across people and agent sessions.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
