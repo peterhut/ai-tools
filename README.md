@@ -9,7 +9,7 @@ This repository currently contains:
 - A repo-local plugin marketplace for both Codex and the GitHub Copilot CLI.
 - The `visualisation` plugin, whose first skill is `architecture-views`.
 - The `architecture` plugin, with `assess-maintainability`, `why-review`, and `council`.
-- The `engineering-workflow` plugin, with `adaptive-implementation` and `lifecycle-retro`.
+- The `engineering-workflow` plugin, with `adaptive-refinement`, `adaptive-implementation`, and `lifecycle-retro`.
 - The `core` plugin, with shared `work-item-context` for GitHub and Azure DevOps.
 
 ## Repository layout
@@ -141,14 +141,26 @@ Repository setup uses `docs/agents/issue-tracker.md`; see the
 [configuration examples](plugins/core/skills/work-item-context/references/configuration.md).
 Installation does not create tracker configuration or authorize tracker writes.
 
-Adaptive implementation uses this separately installed skill when available.
-It does not copy or automatically install it; absence is reported and the
-standalone workflow remains available. See the [design](docs/work-item-context/design.md),
+Adaptive refinement and adaptive implementation use this separately installed
+skill when available. They report missing Core access and can continue
+standalone. See the [design](docs/work-item-context/design.md),
 [validation scenarios](docs/work-item-context/scenarios.md), and
 [host limitations](plugins/core/skills/work-item-context/references/hosts.md),
 including the documented M365 import path and its connector requirements.
 
 ### `engineering-workflow`
+
+Invoke [`adaptive-refinement`](plugins/engineering-workflow/skills/adaptive-refinement/SKILL.md)
+to investigate a proposed change, clarify decisions with the responsible people,
+or resume refinement across roles. Use it with a GitHub or Azure Boards work item
+or directly from a conversation. It can hand off agreed requirements to developer
+design while recording decisions that still need attention.
+
+Use `$engineering-workflow:adaptive-refinement` in Codex or
+`/engineering-workflow:adaptive-refinement` in Copilot.
+See the [design](docs/adaptive-refinement/design.md),
+[validation scenarios](docs/adaptive-refinement/scenarios.md), and
+[Microsoft 365 and Teams assessment](docs/adaptive-refinement/host-compatibility.md).
 
 Invoke [`adaptive-implementation`](plugins/engineering-workflow/skills/adaptive-implementation/SKILL.md)
 to align and deliver an engineering change from an idea, issue, or existing spec.

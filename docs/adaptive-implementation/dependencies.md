@@ -1,6 +1,6 @@
 # Updating engineering workflow dependencies
 
-The [dependency manifest](../../plugins/engineering-workflow/apm.yml) and [lockfile](../../plugins/engineering-workflow/apm.lock.yaml) pin the selected Matt Pocock skills to one revision. APM 0.39.2 resolves the skill subdirectories, carries the upstream MIT notices and packs the complete skill trees. The native package places them under `references/upstream/`. Codex and Copilot register the two explicit workflow entrypoints. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
+The [dependency manifest](../../plugins/engineering-workflow/apm.yml) and [lockfile](../../plugins/engineering-workflow/apm.lock.yaml) pin the selected Matt Pocock skills to one revision. APM 0.39.2 resolves the skill subdirectories, carries the upstream MIT notices and packs the complete skill trees. The native package places them under `references/upstream/`. Codex and Copilot register the workflow entrypoints as skills. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
 
 To reproduce the current point-in-time build, run these commands from the repository root with APM 0.39.2 on PATH. The temporary workspace keeps APM's deployment paths out of the working tree.
 
@@ -29,4 +29,4 @@ done
 
 Check the [workflow scenarios](scenarios.md) and [standalone retro examples](../engineering-retro/examples.md) for behavioral changes. In particular, check scope alignment, publication boundaries, integrated review, and independence before exchanging rationale. Run the repository's version and plugin validators. Consumers install through their native marketplace.
 
-Work item context is a separate shared skill in the Core plugin. Adaptive implementation discovers it through the host's installed skills; it is not copied into this package or added to the APM bundle. A missing Core skill is an accepted limitation: disclose it and preserve the standalone workflow. Automatic installation and dependency management for this skill are deferred.
+Work item context is a separate shared skill in the Core plugin. Adaptive refinement and adaptive implementation discover it through the host's installed skills. If the Core skill is missing, disclose the gap and use the standalone workflow. Automatic installation and dependency management for this skill are deferred.
