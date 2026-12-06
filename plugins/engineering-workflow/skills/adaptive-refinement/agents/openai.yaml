@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adaptive Refinement"
+  short_description: "Refine a change and hand off agreed requirements"
+  default_prompt: "Use $engineering-workflow:adaptive-refinement to refine this change and identify the next decision."

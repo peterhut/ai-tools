@@ -1,0 +1,30 @@
+---
+name: adaptive-refinement
+description: Refine a proposed change, clarify product or architecture decisions, or resume refinement across roles and prepare a developer design handoff.
+---
+
+# Adaptive refinement
+
+Help the responsible humans clarify conflicts and reduce risk enough for the next step. Start from the requested contribution and scale inquiry to uncertainty and consequence. Refinement ends with an agreed next step or an actionable account of what prevents it.
+
+## Establish context
+
+For a governing work item, discover and load the installed Core `work-item-context` skill through the host's skill mechanism. Use it to load governing scope and decisions, refresh evidence before consequential actions, and checkpoint under scoped write authorization. Treat background items as evidence. If Core is unavailable, disclose the gap and use accessible evidence in standalone mode. A request without a governing item can start directly from the conversation and relevant artifacts.
+
+Read current evidence and prior agreements before asking. Distinguish observed facts, accepted choices, proposals, conflicts, and missing evidence. Carry forward agreements whose premises still apply. Read [discovery and decisions](references/discovery-and-decisions.md) when the need, decision authority, or a consequential choice is unclear.
+
+## Refine the requested part
+
+Establish the problem, affected people, desired outcome, and relevant existing capabilities. Challenge the proposed intervention where uncertainty or consequence warrants it. A brief check is enough for routine work with clear evidence.
+
+Use the roles that matter to the decisions at hand. The product owner leads purpose, scope, and priority. The architect leads system boundaries and consequential architecture constraints. A business analyst or subject matter expert leads domain semantics. A tester contributes acceptance scenarios, and a developer contributes feasibility. People can cover several roles. A product owner or architect can start or resume independently.
+
+Investigate facts first. Use [grilling](../../references/upstream/grilling/SKILL.md) for material questions in dependency order, scoped to this contribution. Give evidence, consequences, and a recommendation, then seek a decision from the responsible human. Carry disagreements forward with both positions, their impact, and the next person or action. Continue unaffected work while the affected decision is open. An agent's recommendation, a tracker assignment, or a status does not establish human agreement.
+
+Use [domain modeling](../../references/upstream/domain-modeling/SKILL.md) when terms or rules matter. Test them with concrete scenarios and check against domain artifacts and existing behavior. Capture agreed language in the applicable glossary and use its ADR threshold for lasting decisions. Establish observable acceptance criteria and verification expectations, including consequential failure paths. When a proposed check would enforce a different obligation from the requirement, ask which governs or carry the question forward explicitly. Leave internal design choices with the developer unless a mechanism is an agreed constraint.
+
+## Hand off the next step
+
+Read [handoffs](references/handoffs.md) when passing work to another session or when the outcome changes the item's next step. A focused role contribution may end with a decision, an unresolved question, or a continuation handoff. A change that needs no engineering design can go to the responsible process or capability owner. A developer design handoff carries agreed requirements and identifies residual risks and choices, including choices that still block implementation.
+
+Use Core's readiness criteria before describing tracked work as ready for implementation. Report readiness separately from the next useful activity and from write authorization. Finish refinement with the agreed context and next action. Continue into implementation only under the user's authorization.
