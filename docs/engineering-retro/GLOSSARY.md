@@ -16,6 +16,9 @@ A consequential evidence-backed observation whose implications for an improvemen
 **Retrospective feedback**:
 A human assessment of the retrospective's omissions, accuracy or usefulness. It concerns the retrospective itself rather than the observed effects of an individual adopted lesson.
 
+**Retrospective supplement**:
+An account of findings added or changed by evidence that arrived after a retrospective.
+
 **Lesson promotion**:
 The explicitly authorized application of a candidate lesson to its intended destination.
 

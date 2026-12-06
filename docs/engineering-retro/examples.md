@@ -37,3 +37,19 @@ The local marketplace installed one skill on each host using Codex CLI 0.172.0 a
 | Empty result | Codex proposed no hook. An early interactive Copilot run drew findings from adjacent records. After tightening the scope rule, the namespaced slash command returned an empty result for the selected copy edit. |
 
 Use the namespaced commands in the repository README. An unqualified Copilot prompt did not reliably load the wrapper. The pilot ran with read-only access and no issue-writing tools. Fixture hashes matched before and after the runs. Evidence of whether adopted lessons help is collected through later project work.
+
+## Distributed lifecycle and skill refinement
+
+Independent agent sessions exercised the updated skills for [issue #34](https://github.com/peterhut/ai-tools/issues/34) using read-only synthetic GitHub and Azure Boards snapshots.
+
+| Case | Observed result |
+| --- | --- |
+| GitHub release with a refinement handoff, design note, two drafting sessions, and integrated review | Returned one candidate for narrowing a confirmation step that twice reopened agreed platform scope. Cited the approved manifest and reported the unavailable reviewer transcript. Preserved a helpful manifest-based review check and identified a review finding that conflicted with the recorded scope. |
+| Later human PR correction | Revised the same candidate to also check the current release's manifest. Kept the original scope because macOS was approved only for the next release. Identified the unavailable follow-up transcript and left the proposed change unvalidated at this stage. |
+| Azure Boards export with conflicting review findings | Kept label suppression unresolved. Distinguished row-level acceptance from column policy, named the inaccessible parent, policy and session evidence, and identified what the responsible humans needed to verify. |
+| Standalone copy edit | Reported no worthwhile change and stayed within the selected session. |
+| Requested skill refinement | Narrowed the proposal, reused the release evidence, kept owner escalation for missing scope, and specified observable checks for an approved, superseded, or incomplete manifest. Left the guidance decision with its owner. |
+
+A forward test used different simulated releases to compare the original blanket confirmation instruction with the proposed conditional wording. On the same request and evidence, the original asked the owner to confirm the approved scope and the revision drafted directly using the current manifest. Both asked for a human decision when the manifest omitted platform scope. An exploratory baseline initially drafted directly before following the blanket instruction in its final response, so the frequency of repeat questions remains uncertain. Tracker evidence came from snapshots and actual use on future releases has yet to be observed.
+
+Engineering Workflow `0.6.0` passed plugin validation, and both canonical skills passed frontmatter validation. The bundled references match the previous frozen APM pack.

@@ -13,6 +13,8 @@ For a governing work item, discover and load the installed Core `work-item-conte
 
 Read current evidence and prior agreements before asking. Distinguish observed facts, accepted choices, proposals, conflicts, and missing evidence. Carry forward agreements whose premises still apply. Read [discovery and decisions](references/discovery-and-decisions.md) when the need, decision authority, or a consequential choice is unclear.
 
+When asked to refine a candidate lesson that proposes changing a skill, use [skill improvement](references/skill-improvement.md) to scope the behavior change and its validation.
+
 ## Refine the requested part
 
 Establish the problem, affected people, desired outcome, and relevant existing capabilities. Challenge the proposed intervention where uncertainty or consequence warrants it. A brief check is enough for routine work with clear evidence.
