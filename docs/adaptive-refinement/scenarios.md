@@ -26,3 +26,18 @@ A fresh developer received only the export handoff and its cited brief. The deve
 The new workflow is a minor release, Engineering Workflow `0.4.0`. It passed `validate_plugin.py` after the Codex cachebuster update. Both refinement skill entrypoints passed `quick_validate.py`. Codex CLI 0.174.0 read the local marketplace package, and GitHub Copilot CLI 1.0.121 discovered the three workflow skills through its local plugin directory option. A frozen APM 0.39.2 replay matched the existing lockfile and bundled upstream files.
 
 Tracker exercises used snapshots. Native checks verified package discovery. See the [host compatibility assessment](host-compatibility.md) for documentation-based Microsoft 365 Copilot and Teams findings.
+
+## Wayfinder adaptation for issue 32
+
+Independent sessions received the same routine GitHub copy change and uncertain Azure CSV import. Both the original and updated skills handed off the copy change with the approved text and existing verification in one response. Both kept repeat-import matching open, let the tester refine invalid-file cases, and chose a child investigation Task because the vendor contact needed to supply evidence and used **Assigned to me**. The baseline already reached that outcome with explicit permission in the fixture. The adaptation makes the decision criteria, visibility check, and continuation steps explicit.
+
+The updated skills were also exercised against these snapshots:
+
+| Scenario | Observed behavior |
+| --- | --- |
+| The Azure Task was removed and the expected samples never arrived | Kept the matching decision open and continued the independent acceptance work. |
+| The vendor contact used only the refinement queue, or the tool was read-only | Kept the action in the PBI checkpoint when a child Task would be hard to find. In the read-only variant, supplied drafts. |
+| GitHub creation timed out and readback found the intended investigation issue | Reused the existing issue and avoided duplicate creation. Used a titled link in the governing checkpoint when the sub-issue link failed. Treated the separate dependency for matching implementation as its own operation. |
+| The GitHub investigation supplied evidence and the product owner agreed to the rule | Put evidence on the investigation and agreement on the governing issue. Identified the leading scope update as a separate authorized operation. |
+
+Both plugin validators and the skill frontmatter checks passed. Live GitHub reads for the sub-issue and blocker lists on [issue #32](https://github.com/peterhut/ai-tools/issues/32) returned empty lists. The Azure scenarios and tracker writes used snapshots only. [GitHub sub-issues](https://docs.github.com/en/rest/issues/sub-issues) · [GitHub dependencies](https://docs.github.com/en/rest/issues/issue-dependencies) · [Azure link types](https://learn.microsoft.com/en-us/azure/devops/boards/queries/link-type-reference?view=azure-devops)
