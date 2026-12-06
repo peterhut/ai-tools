@@ -141,9 +141,9 @@ Repository setup uses `docs/agents/issue-tracker.md`; see the
 [configuration examples](plugins/core/skills/work-item-context/references/configuration.md).
 Installation does not create tracker configuration or authorize tracker writes.
 
-Adaptive refinement and adaptive implementation use this separately installed
-skill when available. They report missing Core access and can continue
-standalone. See the [design](docs/work-item-context/design.md),
+Adaptive refinement, adaptive implementation, and lifecycle retro use this
+separately installed skill for tracked work. They report missing Core access
+and can continue standalone. See the [design](docs/work-item-context/design.md),
 [validation scenarios](docs/work-item-context/scenarios.md), and
 [host limitations](plugins/core/skills/work-item-context/references/hosts.md),
 including the documented M365 import path and its connector requirements.
@@ -176,9 +176,11 @@ See the [workflow scenarios](docs/adaptive-implementation/scenarios.md) and
 
 Invoke [`lifecycle-retro`](plugins/engineering-workflow/skills/lifecycle-retro/SKILL.md)
 after completing coding-agent work to review the available evidence and propose
-improvements. It uses the whole available conversation by default and can use
-a supplied session or feature handover. An empty result is valid. The analysis
-is read-only. Explicit requests can start the editing or issue-filing work.
+improvements. Use a session, feature handover, or tracked work item as scope,
+or default to the available conversation. Ask for a supplement when later PR
+feedback changes the readout, or for adaptive refinement to scope and test a
+proposed skill change. An empty result is valid. The analysis is read-only.
+Explicit requests can start editing or issue-filing work.
 
 After adding the marketplace, install with
 `codex plugin add engineering-workflow@ai-tools` or
