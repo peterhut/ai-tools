@@ -1,0 +1,3 @@
+interface:
+  display_name: "Work Item Context"
+  short_description: "Resume and share GitHub or Azure work item context"

@@ -1,0 +1,25 @@
+{
+  "name": "core",
+  "description": "Shared work item context for GitHub and Azure DevOps across people and agent sessions.",
+  "version": "0.1.0+codex.20261206063641",
+  "author": {
+    "name": "Peter Hut",
+    "url": "https://github.com/peterhut"
+  },
+  "repository": "https://github.com/peterhut/ai-tools",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Core",
+    "shortDescription": "Share durable work item context across sessions",
+    "longDescription": "Load and synchronize GitHub or Azure DevOps work item context, record authorized decisions and handoffs, and prepare independent reviewer briefs.",
+    "developerName": "Peter Hut",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Analyze"
+    ],
+    "defaultPrompt": [
+      "Use $core:work-item-context to resume work on this item."
+    ],
+    "websiteURL": "https://github.com/peterhut/ai-tools"
+  }
+}
