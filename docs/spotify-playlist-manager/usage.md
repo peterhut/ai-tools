@@ -61,6 +61,14 @@ dotnet run --project tools/SpotifyPlaylistManager -- export PLAYLIST_ID --output
 dotnet run --project tools/SpotifyPlaylistManager -- duplicates PLAYLIST_ID --output duplicates.csv
 ```
 
+Remove one playlist occurrence by its current one-based position:
+
+```sh
+dotnet run --project tools/SpotifyPlaylistManager -- remove PLAYLIST_ID --position 2140
+```
+
+The command shows the track at that position and proceeds only after you type `yes`. Spotify's current remove endpoint removes every occurrence of a URI in a request, so the CLI refuses to remove a track or episode URI that appears more than once. Use Spotify directly to remove only one repeated occurrence. Positions can change when the playlist is edited, so run the duplicate report again before each removal. Local files and entries without a Spotify URI cannot be removed through this command.
+
 Export preserves one-based positions, repeated entries, full version titles, all artists (separated by `; `), album, duration, Spotify URL, track ID, relinked original track ID, entry type, and status. Local files, unavailable entries, and episodes retain their positions and whatever metadata Spotify supplies. If Spotify returns a null item, metadata is blank and status is unavailable. The export contains readable metadata, not an automatically selected review file; use title/artist input and resolve to choose catalog entries for additions.
 
 Duplicate reporting prints a terminal summary and writes every member of each group to CSV, including group ID, base title, first artist, and the export columns. A group must have at least two entries. Only available catalog music tracks with artist metadata participate.
