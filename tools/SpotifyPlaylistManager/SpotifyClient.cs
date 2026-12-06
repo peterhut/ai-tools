@@ -10,6 +10,8 @@ public record PlaylistInfo(string Id, string Name, string Owner, bool Collaborat
     public string Url => "https://open.spotify.com/playlist/" + Id;
 }
 
+public record PlaylistSnapshot(string SnapshotId, List<Entry> Entries);
+
 public class SpotifyClient(HttpClient http, Func<bool, CancellationToken, Task<string>> token) : ISpotify
 {
     private const string Base = "https://api.spotify.com/v1/";
@@ -29,6 +31,27 @@ public class SpotifyClient(HttpClient http, Func<bool, CancellationToken, Task<s
         var items = await Pages($"playlists/{playlist}/items?limit=50&additional_types=track,episode", ct);
         return items.Select((wrapper, index) => Entry.Parse(wrapper.Child("item").ValueKind != JsonValueKind.Undefined
             ? wrapper.Child("item") : wrapper.Child("track"), index + 1, wrapper.Bool("is_local") == true)).ToList();
+    }
+
+    public async Task<PlaylistSnapshot> RemovalSnapshot(string playlist, CancellationToken ct)
+    {
+        using var json = await Request(HttpMethod.Get, $"playlists/{playlist}", null, ct);
+        var snapshotId = json.RootElement.Str("snapshot_id");
+        if (snapshotId == "") throw new SpotifyException("Spotify did not return a playlist snapshot ID.");
+        return new(snapshotId, await Entries(playlist, ct));
+    }
+
+    public async Task Remove(string playlist, Entry entry, string snapshotId, CancellationToken ct)
+    {
+        if (entry.Position < 1 || entry.Id == "" || entry.Type is not ("track" or "episode") || entry.Status == "local")
+            throw new ArgumentException("Only a Spotify track or episode entry can be removed.");
+        var uri = $"spotify:{entry.Type}:{entry.Id}";
+        var body = new
+        {
+            items = new[] { new { uri, positions = new[] { entry.Position - 1 } } },
+            snapshot_id = snapshotId
+        };
+        using var result = await Request(HttpMethod.Delete, $"playlists/{playlist}/items", body, ct);
     }
 
     public async Task<List<Entry>> Search(string title, string artist, CancellationToken ct)

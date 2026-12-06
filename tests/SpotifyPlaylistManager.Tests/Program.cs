@@ -358,4 +358,11 @@ sealed class FakeSpotify : ISpotify
         if (fail) throw new HttpRequestException("Lost response");
         return Task.CompletedTask;
     }
+    public Task<PlaylistSnapshot> RemovalSnapshot(string playlist, CancellationToken ct) =>
+        Task.FromResult(new PlaylistSnapshot("snapshot", Current.ToList()));
+    public Task Remove(string playlist, Entry entry, string snapshotId, CancellationToken ct)
+    {
+        Current.Remove(entry);
+        return Task.CompletedTask;
+    }
 }

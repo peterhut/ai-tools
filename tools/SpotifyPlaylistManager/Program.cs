@@ -16,11 +16,13 @@ public static class Program
         resolve --input tracks.csv --output review.csv
         add PLAYLIST --review review.csv
         duplicates PLAYLIST --output duplicates.csv
+        remove PLAYLIST --position N
 
         PLAYLIST accepts an ID, Spotify URI, or Spotify playlist URL.
         Input CSV requires title,artist headers. Review CSV: mark selected=true
         for at most one candidate per request_id; then run add.
         Add appends in input order and skips only exact IDs already present.
+        Remove deletes one playlist entry at its current one-based position after confirmation.
         Export positions are one-based. Output files are replaced atomically.
 
         Spotify app redirect URI: http://127.0.0.1:43821/callback
@@ -77,6 +79,31 @@ public static class Program
                         foreach (var e in group) Console.WriteLine($"  {e.Position}: {e.Title} — {e.ArtistNames} [{e.Album}] {e.Id}");
                     }
                     Console.WriteLine($"{groups.Count} groups. Report: {options.Require("output")}"); break;
+                case "remove":
+                    var removePlaylist = SpotifyIds.Playlist(options.Playlist!);
+                    if (!int.TryParse(options.Require("position"), System.Globalization.NumberStyles.None,
+                            System.Globalization.CultureInfo.InvariantCulture, out var position) || position < 1)
+                        throw new ArgumentException("--position must be a positive one-based playlist position.");
+                    using (store.LockPlaylist(removePlaylist))
+                    {
+                        var snapshot = await api.RemovalSnapshot(removePlaylist, ct);
+                        var entry = snapshot.Entries.SingleOrDefault(e => e.Position == position)
+                            ?? throw new ArgumentException($"Playlist position {position} does not exist.");
+                        if (entry.Id == "" || entry.Type is not ("track" or "episode") || entry.Status == "local")
+                            throw new ArgumentException($"Playlist position {position} has no removable Spotify track or episode URI.");
+                        if (snapshot.Entries.Count(e => e.Type == entry.Type && e.Id == entry.Id) > 1)
+                            throw new SpotifyException("Spotify removes every occurrence of a URI in one request, so the CLI refuses to remove this repeated item. Remove it in Spotify directly or wait for occurrence-specific API support.");
+                        Console.WriteLine($"Remove position {position}: {entry.Title} — {entry.ArtistNames} [{entry.Album}]?");
+                        Console.Write("Type yes to remove this one entry: ");
+                        if (!string.Equals(Console.ReadLine()?.Trim(), "yes", StringComparison.OrdinalIgnoreCase))
+                        {
+                            Console.WriteLine("Canceled; playlist unchanged.");
+                            break;
+                        }
+                        await api.Remove(removePlaylist, entry, snapshot.SnapshotId, ct);
+                        Console.WriteLine($"Removed position {position}: {entry.Title}.");
+                    }
+                    break;
             }
             return 0;
         }
@@ -97,9 +124,10 @@ public record Arguments(string Command, string? Playlist, Dictionary<string, str
         {
             "login" => new[] { "client-id", "no-browser" }, "logout" => [], "playlists" => ["filter"],
             "export" or "duplicates" => ["output"], "resolve" => ["input", "output"], "add" => ["review"],
+            "remove" => ["position"],
             _ => throw new ArgumentException($"Unknown command '{command}'. Run help.")
         };
-        var hasPlaylist = command is "export" or "duplicates" or "add";
+        var hasPlaylist = command is "export" or "duplicates" or "add" or "remove";
         var index = hasPlaylist ? 2 : 1;
         if (hasPlaylist && (args.Length < 2 || args[1].StartsWith("--", StringComparison.Ordinal))) throw new ArgumentException("Missing playlist URL or ID.");
         var options = new Dictionary<string, string>(StringComparer.Ordinal);

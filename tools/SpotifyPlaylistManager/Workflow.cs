@@ -7,6 +7,8 @@ public interface ISpotify
     Task<List<Entry>> Search(string title, string artist, CancellationToken ct);
     Task<List<Entry>> Entries(string playlist, CancellationToken ct);
     Task Append(string playlist, string[] ids, CancellationToken ct);
+    Task<PlaylistSnapshot> RemovalSnapshot(string playlist, CancellationToken ct);
+    Task Remove(string playlist, Entry entry, string snapshotId, CancellationToken ct);
 }
 
 public record Selection(int Request, string TrackId);
