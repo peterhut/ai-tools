@@ -8,4 +8,6 @@ Use [handoff](../../../references/upstream/handoff/SKILL.md) to compact context 
 
 Before handing off to design, compare acceptance and verification for consequential conditions. For example, a recovery deadline and a completion deadline measure different outcomes. Where the proposed check adds or changes an obligation, preserve both statements and identify who needs to reconcile them. Continue design work that can proceed independently.
 
+Before a meaningful transfer or loss of working context, use [lifecycle retro's handover mode](../../lifecycle-retro/references/handover.md) to reflect on how the work went. A useful observation can go in the handoff comment.
+
 For tracked work, refresh the evidence this handoff relies on and use Core's authoritative fields and checkpoint guidance. Reflect material accepted scope changes in the leading account when authorized. Preserve proposals, pending incorporation, and blockers in the handoff so the next session can distinguish them from governing scope. If access or write authorization is missing, provide proposed text or an accessible handoff and identify what the tracker lacks. A fresh recipient checks the evidence relevant to its next action rather than reopening agreed requirements.

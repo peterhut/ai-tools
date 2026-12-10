@@ -53,3 +53,16 @@ Independent agent sessions exercised the updated skills for [issue #34](https://
 A forward test used different simulated releases to compare the original blanket confirmation instruction with the proposed conditional wording. On the same request and evidence, the original asked the owner to confirm the approved scope and the revision drafted directly using the current manifest. Both asked for a human decision when the manifest omitted platform scope. An exploratory baseline initially drafted directly before following the blanket instruction in its final response, so the frequency of repeat questions remains uncertain. Tracker evidence came from snapshots and actual use on future releases has yet to be observed.
 
 Engineering Workflow `0.6.0` passed plugin validation, and both canonical skills passed frontmatter validation. The bundled references match the previous frozen APM pack.
+
+## Handover mode walkthrough
+
+These examples cover the comment and evidence paths for [issue #41](https://github.com/peterhut/ai-tools/issues/41).
+
+| Situation | Expected outcome |
+| --- | --- |
+| A refiner compares two teams' worked examples and catches an ambiguity before design. The user authorized adding comments to the governing GitHub issue. | The refiner's handoff includes a `Micro-retro` section about the worked-example technique and links the interview evidence. The evolving interpretation stays in the work item's refinement context. Core routes the comment to GitHub. |
+| A separate implementation coordinator works from that issue. A failing fixture reveals a faulty assumption before review. The workflow has comment permission on the linked PR. | The coordinator records the useful fixture check in a `Micro-retro` PR comment with the check reference. |
+| A fresh agent receives only the issue and PR links after delivery. Both the review thread and the second micro-retro cite the same fixture failure. No session transcripts are available. | The agent recovers both observations, treats the two accounts of the failure as one event, and applies the usual evidence and overlap checks. It cites the durable sources and identifies anything the missing history prevents it from verifying. With comment permission, it posts or links one `Lifecycle retro` result on the issue. |
+| Later human PR feedback shows the fixture checks only one of two relevant paths. The user requests a supplement, then supplies the same feedback again. | The agent appends a `Lifecycle retro supplement` linked to the earlier result, narrowing the fixture lesson to the path it covers. The second request finds the existing supplement and adds no comment. |
+| The governing item is an Azure Boards PBI with a linked GitHub PR. Only reading is authorized. The user then grants permission to add comments to the PBI. | The agent drafts the useful observation and reports that it remains unpublished. Under the new grant, Core uses the Azure Boards comment route. The grant covers later learning comments on the PBI within the workflow. The PR remains outside the grant. |
+| A routine slice finishes in the same context. At a later handoff, reflection yields only the recorded verification status. | The slice return follows its normal path. The recipient gets the ordinary handoff without a `Micro-retro` section or comment. |

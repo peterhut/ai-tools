@@ -1,6 +1,6 @@
 ---
 name: lifecycle-retro
-description: Propose evidence-backed improvements from completed coding-agent work and human feedback.
+description: Capture process observations at meaningful handovers and propose evidence-backed improvements from completed work and feedback.
 disable-model-invocation: true
 ---
 

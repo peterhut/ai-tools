@@ -50,7 +50,7 @@ A compact checkpoint can contain only the applicable parts:
 
 Keep current scope in the leading description and decision history in comments. Link still-relevant records in handoffs so a new session can find them without its predecessor's transcript. Reuse authoritative artifacts; avoid another competing specification.
 
-Tracker writes require explicit, scoped permission. Permission to implement does not imply permission to comment, change scope, state, or ownership. Existing permission persists within its scope; do not ask again for every authorized checkpoint. If read-only or unauthorized, provide proposed text and explain that it is not yet durable in the tracker. Use an accessible local handoff when useful, making that limitation clear.
+Tracker writes require explicit, scoped permission. Permission to implement does not imply permission to comment, change scope, state, or ownership. A grant to add comments can cover checkpoints and other records from the calling workflow, such as retrospective findings, on work items in scope. Honor narrower grants and reuse permission for subsequent comments it covers. If read-only or unauthorized, provide proposed text and identify where it remains unpublished. Use an accessible local handoff when useful.
 
 Within a coordinated session, workers return findings to the coordinator for checkpoint publication. Independent sessions may each publish. Assignment establishes neither exclusivity nor decision authority. Before retrying a write with an uncertain outcome, check whether it already succeeded; duplicate comments create misleading history and notifications.
 
