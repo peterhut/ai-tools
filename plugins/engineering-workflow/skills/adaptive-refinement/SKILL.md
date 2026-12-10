@@ -29,6 +29,6 @@ Use [domain modeling](../../references/upstream/domain-modeling/SKILL.md) when t
 
 ## Hand off the next step
 
-Read [handoffs](references/handoffs.md) when passing work to another session or when the outcome changes the item's next step. A focused role contribution may end with a decision, an unresolved question, or a continuation handoff. A change that needs no engineering design can go to the responsible process or capability owner. A developer design handoff carries agreed requirements and identifies residual risks and choices, including choices that still block implementation.
+Read [handoffs](references/handoffs.md) when passing work to another session, when working context may be lost, or when the outcome changes the item's next step. A focused role contribution may end with a decision, an unresolved question, or a continuation handoff. A change that needs no engineering design can go to the responsible process or capability owner. A developer design handoff carries agreed requirements and identifies residual risks and choices, including choices that still block implementation.
 
 Use Core's readiness criteria before describing tracked work as ready for implementation. Report readiness separately from the next useful activity and from write authorization. Finish refinement with the agreed context and next action. Continue into implementation only under the user's authorization.

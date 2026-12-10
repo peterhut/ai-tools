@@ -175,12 +175,14 @@ See the [workflow scenarios](docs/adaptive-implementation/scenarios.md) and
 [dependency instructions](docs/adaptive-implementation/dependencies.md).
 
 Invoke [`lifecycle-retro`](plugins/engineering-workflow/skills/lifecycle-retro/SKILL.md)
-after completing coding-agent work to review the available evidence and propose
-improvements. Use a session, feature handover, or tracked work item as scope,
-or default to the available conversation. Ask for a supplement when later PR
-feedback changes the readout, or for adaptive refinement to scope and test a
-proposed skill change. An empty result is valid. The analysis is read-only.
-Explicit requests can start editing or issue-filing work.
+at a meaningful handover to capture useful process observations, or to review
+completed work and propose improvements. Adaptive refinement and adaptive
+implementation use the handover mode where useful. A feature retrospective can
+start from work-item and PR records in a fresh session. Ask for a supplement
+when later human PR feedback changes the readout, or for adaptive refinement to
+scope and test a proposed skill change. Standalone analysis defaults to read-only.
+Scoped comment permission lets the workflow record findings and links. Applying
+a lesson or filing an issue requires an explicit request for that action.
 
 After adding the marketplace, install with
 `codex plugin add engineering-workflow@ai-tools` or

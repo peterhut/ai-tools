@@ -1,11 +1,14 @@
 # Engineering Retrospective
 
-Learning from completed coding-agent work and human feedback to improve future engineering work.
+Learning from engineering work and human feedback to improve future engineering work.
 
 ## Language
 
 **Retrospective**:
 An evidence-backed review of completed work and feedback that identifies candidate lessons for future work.
+
+**Micro-retro**:
+A brief reflection at a meaningful handover or before working context is lost that preserves worthwhile observations about how the work was done.
 
 **Candidate lesson**:
 An evidence-backed hypothesis about a useful improvement, with a stated scope and exceptions. A proposal's acceptance does not establish its usefulness in future work.
