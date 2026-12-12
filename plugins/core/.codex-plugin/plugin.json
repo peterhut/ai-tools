@@ -1,7 +1,7 @@
 {
   "name": "core",
   "description": "Scout developments, research decisions, curate knowledge and share work item context.",
-  "version": "0.5.0+codex.20261212151615",
+  "version": "0.5.1+codex.20261212152628",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"

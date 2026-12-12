@@ -5,7 +5,7 @@ description: Scan internal and external developments for a team, domain or enter
 
 # Scout
 
-Find what deserves this unit's attention and why. Stop at a prioritized question or revisit condition. The caller owns scheduling, notifications, task creation and adoption.
+Identify the organizational unit you are scouting for (a team, domain or enterprise). Find what deserves its attention and why. Stop at a prioritized question or revisit condition. The caller owns scheduling, notifications, task creation and adoption.
 
 ## Establish the baseline
 
