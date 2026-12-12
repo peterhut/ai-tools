@@ -34,7 +34,7 @@ Use [work-item history for recurring scans](../adr/0006-keep-recurring-scout-his
 
 Learning can follow from seeing a missed alternative and understanding its consequences. Use existing grilling and design guidance. Avoid prediction prompts, withheld recommendations and separate learning assessments.
 
-Refinement can challenge the request, use Research where deeper evidence would help and conclude that no implementation is needed. Design compares plausible alternatives proportionately. Implementation continues valid agreed work and uses existing retrospective opportunities for worthwhile discoveries. Follow existing escalation rules when evidence invalidates an agreed premise. Verify behavior first and change workflow guidance only for observed gaps.
+Refinement can challenge the request, use Research where deeper evidence would help and conclude that no implementation is needed. Design compares plausible alternatives proportionately. Implementation continues valid agreed work and uses existing retrospective opportunities for worthwhile discoveries. Follow existing escalation rules when evidence invalidates an agreed premise. Verify behavior first and change workflow guidance only for observed gaps. See the [workflow evaluation](workflow-evaluation.md) for the observed decisions and interruptions.
 
 ## Shared evaluation
 
