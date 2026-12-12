@@ -10,7 +10,7 @@ This repository currently contains:
 - The `visualisation` plugin, whose first skill is `architecture-views`.
 - The `architecture` plugin, with `assess-maintainability`, `why-review`, and `council`.
 - The `engineering-workflow` plugin, with `adaptive-refinement`, `adaptive-implementation`, and `lifecycle-retro`.
-- The `core` plugin, with decision research, knowledge curation and shared work item context for GitHub and Azure DevOps.
+- The `core` plugin, with horizon scanning, decision research, knowledge curation and shared work item context for GitHub and Azure DevOps.
 
 ## Repository layout
 
@@ -126,6 +126,13 @@ The repository marketplace is defined in
 publishes four plugins:
 
 ### `core`
+
+Use [`scout`](plugins/core/skills/scout/SKILL.md) to spot developments that
+matter to a team, domain or enterprise. Ask `$core:scout` in Codex or
+`/core:scout` in Copilot for a one-off scan or supply the unit's recurring
+work item to compare against previous findings. The caller schedules runs
+and decides which questions to pursue.
+See the [Scout evaluation](docs/knowledge-and-exploration/scout-evaluation.md).
 
 Use [`research`](plugins/core/skills/research/SKILL.md) to weigh existing evidence
 for a decision. For example, ask `$core:research` in Codex or `/core:research` in

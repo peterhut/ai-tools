@@ -1,7 +1,7 @@
 {
   "name": "core",
-  "description": "Research decisions, curate team knowledge and share work item context across sessions.",
-  "version": "0.4.0+codex.20261212144501",
+  "description": "Scout developments, research decisions, curate knowledge and share work item context.",
+  "version": "0.5.0+codex.20261212151615",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -10,8 +10,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Core",
-    "shortDescription": "Research, curate knowledge and share work context",
-    "longDescription": "Compare evidence for a decision and maintain reusable team knowledge. Load and synchronize GitHub or Azure DevOps work item context, record authorized decisions and handoffs, and prepare independent reviewer briefs.",
+    "shortDescription": "Scout, research and curate shared knowledge",
+    "longDescription": "Prioritize developments, compare evidence for a decision and maintain reusable team knowledge. Load and synchronize GitHub or Azure DevOps work item context, record authorized decisions and handoffs, and prepare independent reviewer briefs.",
     "developerName": "Peter Hut",
     "category": "Developer Tools",
     "capabilities": [
@@ -20,7 +20,8 @@
     "defaultPrompt": [
       "Use $core:work-item-context to resume work on this item.",
       "Use $core:research to check whether the evidence supports switching.",
-      "Use $core:curate to review this finding against our existing guidance."
+      "Use $core:curate to review this finding against our existing guidance.",
+      "Use $core:scout to identify developments that affect our team."
     ],
     "websiteURL": "https://github.com/peterhut/ai-tools"
   }
