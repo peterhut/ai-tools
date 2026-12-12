@@ -2,6 +2,7 @@
 
 ## Contexts
 
+- [Knowledge and Exploration](docs/knowledge-and-exploration/GLOSSARY.md): how organizational units find, evaluate and maintain knowledge.
 - [Spotify Playlist Management](tools/SpotifyPlaylistManager/GLOSSARY.md): personal playlist export, selection, and additions.
 - [Architecture Assessment](docs/architecture-review/GLOSSARY.md): maintainability assessment and maintenance prioritization.
 - [Council Review](docs/council/GLOSSARY.md): review of the considerations behind an implemented change.

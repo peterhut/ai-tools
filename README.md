@@ -10,7 +10,7 @@ This repository currently contains:
 - The `visualisation` plugin, whose first skill is `architecture-views`.
 - The `architecture` plugin, with `assess-maintainability`, `why-review`, and `council`.
 - The `engineering-workflow` plugin, with `adaptive-refinement`, `adaptive-implementation`, and `lifecycle-retro`.
-- The `core` plugin, with shared `work-item-context` for GitHub and Azure DevOps.
+- The `core` plugin, with horizon scanning, decision research, knowledge curation and shared work item context for GitHub and Azure DevOps.
 
 ## Repository layout
 
@@ -127,6 +127,27 @@ publishes four plugins:
 
 ### `core`
 
+Use [`scout`](plugins/core/skills/scout/SKILL.md) to spot developments that
+matter to a team, domain or enterprise. Ask `$core:scout` in Codex or
+`/core:scout` in Copilot for a one-off scan or supply the unit's recurring
+work item to compare against previous findings. The caller schedules runs
+and decides which questions to pursue.
+See the [Scout evaluation](docs/knowledge-and-exploration/scout-evaluation.md).
+
+Use [`research`](plugins/core/skills/research/SKILL.md) to weigh existing evidence
+for a decision. For example, ask `$core:research` in Codex or `/core:research` in
+Copilot whether a service entering preview changes a previous recommendation.
+Research can work standalone or with a tracked question. It proposes tests when
+evidence runs out and uses [Capture](plugins/core/references/capture.md) for
+checkpoints and reusable reports. Publishing requires explicit authorization.
+See the [Research evaluation](docs/knowledge-and-exploration/research-evaluation.md).
+
+Use [`curate`](plugins/core/skills/curate/SKILL.md) to review a finding or a
+collection. For example, ask `$core:curate` in Codex or `/core:curate` in Copilot
+to check which guidance a new release affects. Curate preserves the original
+evidence and distinguishes factual errors from changes in applicability.
+See the [Curate evaluation](docs/knowledge-and-exploration/curate-evaluation.md).
+
 Use [`work-item-context`](plugins/core/skills/work-item-context/SKILL.md) for work
 tied to a GitHub issue or Azure DevOps work item. It loads current scope and
 decisions, refreshes them before consequential actions, and records authorized
@@ -135,7 +156,7 @@ workflow state and requirements conflict.
 
 Install with `codex plugin add core@ai-tools` or
 `copilot plugin install core@ai-tools` after adding this marketplace, then start a
-new session. The skill supports automatic discovery and explicit invocation as
+new session. Core skills support automatic discovery. Invoke work item context with
 `$core:work-item-context` in Codex or `/core:work-item-context` in Copilot.
 Repository setup uses `docs/agents/issue-tracker.md`; see the
 [configuration examples](plugins/core/skills/work-item-context/references/configuration.md).
