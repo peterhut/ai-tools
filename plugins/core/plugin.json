@@ -1,7 +1,7 @@
 {
   "name": "core",
-  "description": "Research decisions and share work item context across people and agent sessions.",
-  "version": "0.3.0",
+  "description": "Research decisions, curate team knowledge and share work item context across sessions.",
+  "version": "0.4.0",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
