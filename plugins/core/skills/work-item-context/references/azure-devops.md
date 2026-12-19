@@ -33,6 +33,10 @@ Post checkpoints using `POST .../_apis/wit/workItems/{id}/comments?format=markdo
 
 The REST documentation identifies `vso.work` for reads and `vso.work_write` for writes. Effective access also depends on project/area permissions, identity, and process rules; credentials with a scope do not themselves authorize the user-requested action. Use the host's supported authentication flow. If the available tool cannot express revision protection, prefer another available authenticated operation that can; otherwise disclose the lost protection before a best-effort write under the shared skill's rules. Report read-only access and provide proposed field/comment text when writes are unavailable.
 
+## Child creation
+
+Resolve the permitted child type and required fields from the actual process, including Bug placement. Verify the parent relation and team visibility through the intended area, iteration and board or query. An Epic may need a Feature and a Feature may need a PBI. Use the Task example below only for a confirmed Task. If the mapping is unclear, propose the child and keep working with existing links.
+
 ## Refinement tasks
 
 Use a child Task of the PBI or its equivalent where the project supports it. The REST create operation is `POST .../_apis/wit/workitems/$Task?api-version=7.1` with `application/json-patch+json`. A patch that supports creation with relations can add `System.LinkTypes.Hierarchy-Reverse` to `/relations/-` on the Task with the governing work item's REST URL. Read back the relation. For a separately tracked item that truly waits on the Task, Azure's distinct dependency is a Predecessor link from the waiting item to the Task. If a requested relation is unavailable, record the relationship in an authorized checkpoint and report the gap. [Work item creation](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/work-items/create?view=azure-devops-rest-7.1) · [Link types](https://learn.microsoft.com/en-us/azure/devops/boards/queries/link-type-reference?view=azure-devops)

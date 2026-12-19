@@ -20,7 +20,7 @@ The GitHub body leads scope. Azure Description and Acceptance Criteria jointly l
 
 When work spans items, follow only links that affect the next decision. Read upward for intent and constraints, downward for child scope, current coordinator or owner, progress and verified evidence, and sideways for prerequisites and consumers. Distinguish containment from blocking. Check the linked item's current record before relying on a summary. Reconcile conflicting scope with the responsible human and leave unaffected work available.
 
-Reuse existing items. Create a child only for independent ownership, visibility or durable continuity, under explicit permission for each write involved. Apply the duplicate, relation and read-back checks below to any child. Keep detailed evidence on its governing item and summarize only consequences for the parent. Include current coordination responsibility and any pending transfer in handoffs, separate from transient session or checkout details.
+Reuse existing items. Create a child only for independent ownership, visibility or durable continuity, after checking for duplicates and confirming team visibility. Check authorization separately for creation, linking and assignment. Read back each change. If only some succeed, preserve the item ID, report pending changes and reconcile before retrying only the missing operations. Never recreate a child to repair a failed link. Keep detailed evidence on its governing item and summarize only consequences for the parent. Include current coordination responsibility and any pending transfer in handoffs, separate from transient session or checkout details.
 
 ## Interpret decisions and state
 

@@ -1,7 +1,7 @@
 {
   "name": "core",
   "description": "Coordinate dependent work and recover scope, evidence and handoffs from GitHub or Azure DevOps.",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"

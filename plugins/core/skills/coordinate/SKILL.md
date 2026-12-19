@@ -19,11 +19,13 @@ Keep one session when it can verify the outcome directly. Split only where separ
 
 Before dispatch check permission, host capabilities and access to inputs. Isolate concurrent edits at known revisions. If delegation or isolation is unavailable, work serially within authority and flag any missing independence to the caller. Self-review cannot satisfy an independent check.
 
-Give each owner a fresh brief with the result and exclusions, prerequisites and versions, relevant decisions and accessible inputs, allowed actions and limits, required evidence, stop conditions and who receives the result. Narrow inherited authority as needed. Supply missing context directly. Use the caller's independent brief rules for reviewers.
+Give each owner a fresh brief with the result and exclusions, prerequisites and versions, relevant decisions and accessible inputs, allowed actions and limits, required evidence, stop conditions and who receives the result. Agree when evidence or a checkpoint is due, scaled to the task and remaining mandate. Narrow inherited authority as needed. Supply missing context directly. Use the caller's independent brief rules for reviewers.
 
 Apply the same choices inside a child only if useful. Keep one named coordinator per active scope and return evidence to the parent. Collapse layers that only relay messages. A child owns its agreed scope. Map its evidence to the parent criteria and identify uncovered outcomes. A narrower child can be one contribution. Neither broaden the child nor narrow the parent by inference. Refer conflicting mandates to the responsible human.
 
 ## Check progress and adapt
+
+If a return is missed, use the host's completion or liveness mechanism. Reconcile live work, partial artifacts and dependencies before retry or transfer. If observation or resumption is unavailable, disclose the gap and hand back a concrete next action. Pause or escalate the blocked stream and continue independent work within limits. Avoid polling loops.
 
 At a handoff, dependency change or setback, compare the result with the evidence needed next. Check the actual artifact, revision, test scope and result against current prerequisites. Release dependent work only when its prerequisite holds on the base it will use. Distinguish a worker report, a verified revision, an integrated result, delivery, observed operation and consumer acceptance. Claim only the stages supported by evidence.
 
@@ -34,6 +36,8 @@ For a decision outside authority, pause affected work. Escalate once to the deci
 ## Resume or return
 
 On transfer or interruption, leave the current coordinator and stream owners, verified revisions, gaps, blockers, pending decisions and next action in the existing checkpoint or accessible handoff. Link durable artifacts so another session can recover without a transcript or checkout. Publish only changes that affect continuation.
+
+Where sessions can overlap, every coordinator must recheck current ownership, authority and live revisions immediately before dispatch, integration or consequential shared writes. Stop if ownership has passed, even when resuming an old session. Stay read-only if ownership is uncertain and serialize when isolation is insufficient. Use available revision protection and reconcile uncertain writes against live state before retrying. These checks reduce races without guaranteeing exclusivity.
 
 Before takeover refresh scope, check previous ownership, live work and actual revisions, and reconcile partial results. Prefer explicit transfer. Stale markers, assignments and heartbeats provide no lock. Disclose visibility limits and stop overlapping work on conflict or uncertain ownership until resolved.
 

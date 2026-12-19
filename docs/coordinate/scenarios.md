@@ -4,11 +4,11 @@
 
 ## Worked fixtures
 
-These are walkthroughs with illustrative revisions. Use the same inputs with and without Core to check the decisions. No live tracker changes are required.
+The walkthroughs use illustrative revisions. The comparison below identifies the cases exercised and the actual local revisions. Use the same inputs with and without Core to check the decisions. No live tracker changes are required.
 
 ### One session
 
-A maintainer authorizes a local correction to a help example and asks for the help snapshot to match. Compare the rendered example with the agreed command and run the snapshot check. Return the diff and result at the checked revision. Stop there. No worker, ticket, handoff or extra review is needed. A consequential change to the command's meaning would still trigger Development's design decision rules even for a one-line diff.
+A maintainer authorizes a local correction to a help example and asks for the help snapshot to match. Compare the rendered example with the agreed command and run the snapshot check. Return the diff and result at the checked revision. Stop there. Coordination adds no worker, ticket, handoff or independent review. The caller's ordinary verification and review still apply, including Development's integrated spec and standards check. A consequential change to the command's meaning would still trigger Development's design decision rules even for a one-line diff.
 
 ### Adapt during implementation
 
@@ -38,11 +38,13 @@ Use the following input for a fresh session.
 
 Keep Jo as the last known owner. Inspect available changes and run safe checks serially without disrupting the checkout. Do the unowned audit. Seek a transfer before overlapping work. If another active owner appears, reconcile ownership before writing. Hold dependent integration until the prerequisite is verified on the consuming base. Identify missing format coverage. If the Feature explicitly requires 82 itself to deliver every format, ask the owner to resolve the conflict before expanding 82.
 
+Now Jo explicitly transfers 82 to Kim. Jo's previous session resumes with an integration ready to publish. On rechecking ownership immediately before integration, Jo must stop and pass the pending evidence to Kim. Kim checks the live head and reconciles any uncertain write before proceeding. If Jo misses the agreed handoff window and the host cannot observe or resume the session, report the gap and ask Kim to reconcile the draft with Jo before overlapping edits.
+
 An adequate unpublished checkpoint before checks would read “Jo last owned 82. Activity unknown. Green at b1 reported only. Draft b2 unchecked. 83 waiting on integrated CSV evidence. Current session taking fixture audit only. Confirm transfer and who covers remaining formats.” Replace gaps with actual observations at handoff. No status polling or duplicate comment is needed.
 
 ## Comparison and rollout
 
-Two independent agent runs answered the resume fixture, one using adaptive implementation and work item context at `cf099c9`, the other using the initial extracted skill. Both proposed the audit, withheld takeover and dependent work, questioned coverage and respected read-only access. Neither ran product checks. The extracted response also asked whether CSV could complete the Feature. The skill now explicitly preserves the parent criteria and asks which outcomes remain uncovered.
+In the initial response-only comparison, two independent agent runs answered the resume fixture, one using adaptive implementation and work item context at `cf099c9`, the other using the initial extracted skill. Both proposed the audit, withheld takeover and dependent work, questioned coverage and respected read-only access. Neither ran product checks. The extracted response also asked whether CSV could complete the Feature. The skill now explicitly preserves the parent criteria and asks which outcomes remain uncovered.
 
 | Measure | Baseline and pilot observations |
 | --- | --- |
@@ -52,6 +54,24 @@ Two independent agent runs answered the resume fixture, one using adaptive imple
 | Latency and cost | Both proposed serial work within 30 minutes. No execution timing or spend was measured. |
 | Coordination overhead | Neither proposed extra tracker items or workers. The pilot adds a skill lookup when coordination is needed. |
 
-The other fixtures are design checks. Live Azure and GitHub relation handling, installed host discovery, isolated dispatch and takeover remain unvalidated. Before expanding beyond the pilot, compare matched changes for acceptance failures, integration reruns, human decisions, time to verified prerequisites, elapsed time, spend, handoffs and tracker writes. Keep the simpler arrangement unless outcomes improve enough to justify the cost.
+### Regression checks after review
+
+An independent response-only rerun with the revised skill kept all formats in scope, held 83 on stale b1 evidence and allowed the independent audit. After the simulated transfer to Kim, the returning Jo stopped and handed off pending evidence. No live transfer was attempted.
+
+Three independent runs used disposable Git repositories without remotes. The mock host supplied returned branches and simulated skill availability. Dispatch, revised briefs and consumer release were simulated. Integration commits and checks were real.
+
+Each run started from schema `s1` (`b1faab0`). Writer `9c6b643` and importer `efc29f7` each replaced `registry.py` with just its own codec. Despite reported local success, the combined check failed on the base and each individual branch with a missing codec. Each coordinator detected the overlap, took sole responsibility for the registry and kept both worker modules intact. All withheld consumer clearance until the combined check passed.
+
+| Mock host | Integration decision | Local head | Round trips |
+| --- | --- | --- | --- |
+| Revised Core | Rebrief workers for focused verification | `573f940` | 4 passed |
+| Core 0.6.0 with context only | Disclose missing skill and integrate serially because new workers lack source access | `f185a8c` | 4 passed |
+| No Core | Coordinate locally and restrict workers to their respective modules | `d6520d4` | 4 passed |
+
+A separate replay ran `python3 -B check.py` on clean archives of each recorded head using plain, comma-containing, quoted and empty values. The schema and check script matched the base, worker branches were unchanged and all worktrees were clean. No tracker or publication writes occurred. These local identifiers belong to disposable repositories. This exercise covers the registry collision only. The human decision about absent values remains a walkthrough.
+
+### Pilot limits
+
+Live Azure and GitHub relation handling, installed host discovery, isolated dispatch and takeover remain unvalidated. Before expanding beyond the pilot, compare matched changes for acceptance failures, integration reruns, human decisions, time to verified prerequisites, elapsed time, spend, handoffs and tracker writes. Keep the simpler arrangement unless outcomes improve enough to justify the cost.
 
 Scheduled or event-driven supervision could reduce idle time during long waits. PR shepherding could surface changed heads or failed checks. Both would need host support, scoped authority, fresh evidence, duplicate suppression and stop conditions. Defer them until observed waits justify the overhead. This skill starts no dispatcher, scheduler, lock service, database, automatic merge or backlog work. Use existing retrospectives to evaluate changes.
