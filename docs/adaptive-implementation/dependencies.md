@@ -18,30 +18,29 @@ diff -r "$retro_build/packed/engineering-workflow-dependencies-0.1.0/skills" \
 
 For a manual update, review the upstream changes and change the pins together. Repeat the build with `apm install --target codex --no-frozen` to regenerate the lock. Replace the tracked upstream reference trees with the packed trees and copy back the lockfile. Keep the upstream files and notices intact.
 
-The canonical council and why-review instructions live in the Review plugin. Ship exact copies as references in Development so standalone command names stay the same and the coordinator can load its dependencies on either host without a second plugin installation. When changing a canonical skill, refresh its bundled copy before releasing the dependent workflow. Verify the copies from the repo root:
+## Keeping standalone copies in sync
+
+[The bundle check](../../tools/check-plugin-bundles.py) lists each source and
+its consumers. Review owns Council and Why Review. Improvement owns Lifecycle
+Retro. Development owns Planning Council and the pinned upstream trees.
+Analysis carries only the handover and publication parts of Lifecycle Retro.
+
+Run the same check as the pull request workflow from the repository root.
+Use the target branch as the base for release checks.
 
 ```sh
-for skill in council why-review; do
-  diff -r "plugins/review/skills/$skill" \
-    "plugins/development/references/architecture/$skill" || exit 1
-done
+python3 tools/check-plugin-bundles.py --base origin/main
 ```
 
-Analysis and Improvement ship only the upstream trees they use. Refresh those
-copies from Development when updating pins. Keep the following references
-identical so each plugin works when installed on its own.
+Without `--base`, the command checks only file and directory equality. A missing,
+extra or different file fails the check. Refresh each reported destination
+from its source, including deletions. Bump both manifests for every changed
+plugin, including consumers, refresh each Codex cachebuster and validate each
+plugin as described in [AGENTS.md](../../AGENTS.md). Stage new files before
+checking release versions against the base.
 
-```bash
-for path in plugins/{analysis,improvement}/references/upstream/*; do
-  diff -r "plugins/development/references/upstream/${path##*/}" "$path" || exit 1
-done
-diff -r plugins/review/skills/council plugins/analysis/references/architecture/council
-diff plugins/{development/skills/adaptive-implementation,analysis/skills/adaptive-refinement}/references/planning-council.md
-diff -r plugins/improvement/skills/lifecycle-retro plugins/development/references/lifecycle-retro
-for file in handover.md publication.md; do
-  diff "plugins/improvement/skills/lifecycle-retro/references/$file" "plugins/analysis/references/lifecycle-retro/$file" || exit 1
-done
-```
+Prefer discovering optional shared skills through the host. Bundle only
+guidance needed for standalone behavior. Keep Core separate.
 
 Check the [workflow scenarios](scenarios.md) and [standalone retro examples](../engineering-retro/examples.md) for behavioral changes. In particular, check scope alignment, publication boundaries, integrated review, and independence before exchanging rationale. Run the repository's version and plugin validators. Consumers install through their native marketplace.
 

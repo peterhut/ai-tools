@@ -118,25 +118,38 @@ dotnet run --project tests/SpotifyPlaylistManager.Tests
 ## Plugin marketplaces
 
 [Codex](.agents/plugins/marketplace.json) and [GitHub Copilot CLI](.github/plugin/marketplace.json)
-publish the same seven plugins. Choose a role for the contribution you want to make.
-For example, someone investigating an incident can use Analysis to clarify the
-problem and Review to examine an earlier design decision.
+publish the same seven plugins. Choose the contribution you want to make and
+add the shared capabilities you need. A person can switch roles, even within
+one incident.
 
-| Plugin | Skills | When to install |
+### Role-oriented plugins
+
+| Plugin | Skills | Contribution |
 | --- | --- | --- |
 | [analysis](#analysis) | `adaptive-refinement` | Clarify a need and hand off agreed requirements |
 | [development](#development) | `adaptive-implementation` | Design, implement, verify and deliver a change |
 | [review](#review) | `assess-maintainability`, `why-review`, `council` | Independently assess a codebase or change |
-| [core](#core) | `work-item-context` | Share decisions and handoffs across roles and sessions |
-| [knowledge](#knowledge) | `scout`, `research`, `curate` | Investigate a question or maintain team knowledge in any domain |
-| [improvement](#improvement) | `lifecycle-retro` | Learn from a handover or completed work |
-| [visualisation](#visualisation) | `architecture-views` | Explore the structure of a system or change |
+| Operations (planned) | No package yet | Verify releases, diagnose incidents and confirm recovery |
 
-Analysis, Development and Review are role plugins. The remaining four plugins
-provide shared capabilities. Separate packages let a team install Knowledge
-alone or add Review to an existing workflow. Keeping the old packages and
-documenting roles would have required fewer installs for a full workflow.
-The split adds manifests and bundled references to maintain.
+### Shared capabilities
+
+| Plugin | Skill | Who uses it and when |
+| --- | --- | --- |
+| [core](#core) | `work-item-context` | All roles resume tracked work and share decisions across sessions |
+| [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
+| [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
+| [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
+| [improvement](#improvement) | `lifecycle-retro` | Any role reflects at a handover or reviews completed work |
+| [visualisation](#visualisation) | `architecture-views` | Analysis, Development, Review and Operations inspect structure and changes |
+
+Install Improvement independently to run a micro-retro at any handover or
+a retrospective across a whole feature. The team can revisit a lesson after
+trying it. [#43](https://github.com/peterhut/ai-tools/issues/43) proposes
+factory retrospectives across work items and evaluation of the resulting changes.
+
+Separate packages let a team install Knowledge alone or add Review to an
+existing workflow. The split adds installation steps for a full workflow and
+more manifests and bundled references to maintain.
 
 ### Install plugins
 
@@ -162,9 +175,66 @@ copilot plugin install core@ai-tools
 Start a new session after installation. Install Core separately for tracked work.
 You also need tracker access and permission for any writes.
 
-If upgrading, remove `architecture` and `engineering-workflow` and install the
-plugins you need from the table. Refresh Core and install Knowledge for Scout,
-Research and Curate. Update saved prompts to use the new plugin names.
+### Upgrade from the four-plugin marketplace
+
+This is a clean break. There are no aliases. Update saved prompts using the
+table and keep the host prefix (`$` for Codex or `/` for Copilot).
+
+| Previous invocation | Replacement |
+| --- | --- |
+| `engineering-workflow:adaptive-refinement` | `analysis:adaptive-refinement` |
+| `engineering-workflow:adaptive-implementation` | `development:adaptive-implementation` |
+| `engineering-workflow:lifecycle-retro` | `improvement:lifecycle-retro` |
+| `architecture:assess-maintainability` | `review:assess-maintainability` |
+| `architecture:why-review` | `review:why-review` |
+| `architecture:council` | `review:council` |
+| `core:scout` | `knowledge:scout` |
+| `core:research` | `knowledge:research` |
+| `core:curate` | `knowledge:curate` |
+
+For a local marketplace, remove the installed packages while the old checkout
+is still available. Skip packages you never installed. Copilot requires removing
+even unchanged Visualisation before you can unregister the marketplace.
+Then run the second block for your host from the **updated repository root**.
+The examples restore the full set. Omit any packages you no longer need.
+
+#### Codex upgrade
+
+```sh
+for plugin in architecture engineering-workflow core visualisation; do
+  codex plugin remove "$plugin@ai-tools"
+done
+codex plugin marketplace remove ai-tools
+```
+
+```sh
+codex plugin marketplace add .
+for plugin in analysis development review core knowledge improvement visualisation; do
+  codex plugin add "$plugin@ai-tools"
+done
+codex plugin list --marketplace ai-tools
+```
+
+#### Copilot CLI upgrade
+
+```sh
+for plugin in architecture engineering-workflow core visualisation; do
+  copilot plugin uninstall "$plugin@ai-tools"
+done
+copilot plugin marketplace remove ai-tools
+```
+
+```sh
+copilot plugin marketplace add .
+for plugin in analysis development review core knowledge improvement visualisation; do
+  copilot plugin install "$plugin@ai-tools"
+done
+copilot plugin list
+```
+
+Start a fresh session. Check the skill picker for the replacements and confirm
+that `architecture` and `engineering-workflow` are gone. The names
+`core:work-item-context` and `visualisation:architecture-views` stay the same.
 
 ### Working across roles
 
@@ -190,8 +260,10 @@ Research and Curate. Update saved prompts to use the new plugin names.
    status under the applicable permissions. This is not a tested incident or
    recovery procedure.
 
-This is a reasoned walkthrough of existing guidance, not a live end-to-end host
-test. Deliver has integrated verification and PR handoff but no dedicated
+[Installed-host smoke tests](docs/plugin-smoke-tests.md) cover standalone use,
+fixture-based handoff, fresh-session review and upgrades on both hosts.
+The full lifecycle walkthrough remains untested. Deliver has integrated
+verification and PR handoff but no dedicated
 release-readiness or deployment verification skill. Operate lacks dedicated
 incident triage, recovery and post-release checks. The existing
 [workflow scenarios](docs/knowledge-and-exploration/workflow-evaluation.md)
@@ -213,8 +285,6 @@ and [retro examples](docs/engineering-retro/examples.md) cover narrower cases.
   bundled references. Dedicated impact analysis and authoring skills remain
   future work. Lifecycle Retro accepts conversation and work-item evidence,
   but its guidance focuses on engineering and skill improvement.
-- [#43](https://github.com/peterhut/ai-tools/issues/43) owns the proposed manual
-  cross-work-item factory retro and later evaluation of improvements.
 
 ### `knowledge`
 
@@ -240,6 +310,16 @@ evidence and distinguishes factual errors from changes in applicability.
 See the [Curate evaluation](docs/knowledge-and-exploration/curate-evaluation.md).
 
 ### `core`
+
+Core supports coordination and continuity across roles and sessions.
+Today it ships only `work-item-context`, which owns tracker-specific state.
+
+[Planned work in #50](https://github.com/peterhut/ai-tools/issues/50) would
+extract Development’s existing coordination logic into an optional Core skill,
+`coordinate`. Within the human mandate it would arrange and adapt delegation,
+manage dependencies, track progress and evidence, and handle recovery and
+escalation. It should work with or without a tracker. Each calling workflow
+keeps control of its domain steps and review. No orchestrator is required.
 
 Use [`work-item-context`](plugins/core/skills/work-item-context/SKILL.md) for work
 tied to a GitHub issue or Azure DevOps work item. It loads current scope and
