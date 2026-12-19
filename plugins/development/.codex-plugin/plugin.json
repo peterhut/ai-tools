@@ -1,0 +1,25 @@
+{
+  "name": "development",
+  "description": "Plan and implement changes, review the integrated result and run a feature retrospective.",
+  "version": "0.8.0+codex.20261219111637",
+  "author": {
+    "name": "Peter Hut",
+    "url": "https://github.com/peterhut"
+  },
+  "repository": "https://github.com/peterhut/ai-tools",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Development",
+    "shortDescription": "Implement and verify engineering changes",
+    "longDescription": "Plan and implement changes, review the integrated result and run a feature retrospective.",
+    "developerName": "Peter Hut",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Analyze"
+    ],
+    "defaultPrompt": [
+      "Use $development:adaptive-implementation to implement this change."
+    ],
+    "websiteURL": "https://github.com/peterhut/ai-tools"
+  }
+}

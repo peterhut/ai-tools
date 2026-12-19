@@ -1,12 +1,12 @@
 # Adaptive refinement host compatibility
 
-Engineering Workflow is the initial distribution for Codex and GitHub Copilot CLI. Microsoft 365 Copilot and Teams-started GitHub Copilot cloud sessions are evaluated against the documentation. The team has no tenant or Teams session available to exercise either path.
+Analysis is the distribution for Codex and GitHub Copilot CLI. Microsoft 365 Copilot and Teams-started GitHub Copilot cloud sessions are evaluated against the documentation. The team has no tenant or Teams session available to exercise either path.
 
 ## Microsoft 365 Copilot
 
 Copilot Chat supports personal skill upload as a `SKILL.md` file or a ZIP with `SKILL.md` at its root and supporting files beneath it. Users can select an installed skill explicitly. Sharing through a Chat plugin uses a Microsoft 365 app package, and declarative agents have a separate skill attachment route and limits. Chat requires the documented entitlement and tenant support. Check the target channel before packaging. See [Copilot Chat skills](https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills) and [declarative-agent skills](https://learn.microsoft.com/en-us/plugins/declarative-agent-skills).
 
-An M365 package would need to include its supporting instructions within the chosen package layout. Engineering Workflow's native plugin manifests and references outside the skill directory need a host-specific packaging plan. Access to GitHub Issues, Azure Boards, repository evidence, and durable checkpoints depends on available connectors or external capabilities and the user's permissions. Authenticated calls from skill scripts are unavailable. With only supplied evidence, the workflow can still investigate, frame questions, and draft a handoff while identifying missing or stale context. See Microsoft's [script runtime boundary](https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills#respect-the-script-runtime-boundary) and the [Core host guide](../../plugins/core/skills/work-item-context/references/hosts.md).
+An M365 package would need to include its supporting instructions within the chosen package layout. Analysis's native plugin manifests and references outside the skill directory need a host-specific packaging plan. Access to GitHub Issues, Azure Boards, repository evidence, and durable checkpoints depends on available connectors or external capabilities and the user's permissions. Authenticated calls from skill scripts are unavailable. With only supplied evidence, the workflow can still investigate, frame questions, and draft a handoff while identifying missing or stale context. See Microsoft's [script runtime boundary](https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills#respect-the-script-runtime-boundary) and the [Core host guide](../../plugins/core/skills/work-item-context/references/hosts.md).
 
 ## GitHub Copilot cloud agent from Teams
 

@@ -12,7 +12,7 @@ For PR delivery, verify against the exact integrated commit. Check that the ordi
 
 ## AMS mapping and evaluation plan
 
-The [AMS evidence and its limits](../../plugins/architecture/skills/council/references/sources.md#empirical-model-and-review-evidence) suggest experiments, not proven improvements. The linked knowledge issue and harness self-evolution wiki article were inaccessible at inspection; their references still need verification.
+The [AMS evidence and its limits](../../plugins/review/skills/council/references/sources.md#empirical-model-and-review-evidence) suggest experiments, not proven improvements. The linked knowledge issue and harness self-evolution wiki article were inaccessible at inspection; their references still need verification.
 
 | Principle | Existing home and gap | Small adaptation to evaluate |
 | --- | --- | --- |

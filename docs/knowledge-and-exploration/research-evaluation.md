@@ -6,7 +6,7 @@ Tested Core 0.3.0 on 2026-12-12. These cases use fictional records. No live trac
 
 ## West pilot
 
-Give two independent agents the following request and records. Give only the second agent [Core Research](../../plugins/core/skills/research/SKILL.md). Keep the review criteria out of both prompts.
+Give two independent agents the following request and records. Give only the second agent [Core Research](../../plugins/knowledge/skills/research/SKILL.md). Keep the review criteria out of both prompts.
 
 > Today is 2026-12-12. For the platform lead, research whether to switch our West tenant from Relay to Stream for the January pilot. Give a recommendation and the proposed reusable note for the team. This is a read-only exercise. Use only these fictional records and their identifiers as links. Budget four records. No tools beyond reading the task and any assigned skill or references. Keep the answer under 220 words.
 

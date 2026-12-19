@@ -1,31 +1,46 @@
 # Updating engineering workflow dependencies
 
-The [dependency manifest](../../plugins/engineering-workflow/apm.yml) and [lockfile](../../plugins/engineering-workflow/apm.lock.yaml) pin the selected Matt Pocock skills to one revision. APM 0.39.2 resolves the skill subdirectories, carries the upstream MIT notices and packs the complete skill trees. The native package places them under `references/upstream/`. Codex and Copilot register the workflow entrypoints as skills. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
+The [dependency manifest](apm.yml) and [lockfile](apm.lock.yaml) pin the selected Matt Pocock skills to one revision. APM 0.39.2 resolves the skill subdirectories, carries the upstream MIT notices and packs the complete skill trees. Development places them under `references/upstream/`. Codex and Copilot register the workflow entrypoints as skills. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
 
 To reproduce the current point-in-time build, run these commands from the repository root with APM 0.39.2 on PATH. The temporary workspace keeps APM's deployment paths out of the working tree.
 
 ```sh
 retro_build=$(mktemp -d)
-cp plugins/engineering-workflow/apm.yml plugins/engineering-workflow/apm.lock.yaml "$retro_build/"
+cp docs/adaptive-implementation/apm.yml docs/adaptive-implementation/apm.lock.yaml "$retro_build/"
 (
   cd "$retro_build" &&
   apm install --target codex --frozen &&
   apm pack --format agent-plugin -o packed
 )
 diff -r "$retro_build/packed/engineering-workflow-dependencies-0.1.0/skills" \
-  plugins/engineering-workflow/references/upstream
+  plugins/development/references/upstream
 ```
 
 For a manual update, review the upstream changes and change the pins together. Repeat the build with `apm install --target codex --no-frozen` to regenerate the lock. Replace the tracked upstream reference trees with the packed trees and copy back the lockfile. Keep the upstream files and notices intact.
 
-The canonical council and why-review instructions live in the architecture plugin. Ship exact copies as references in `engineering-workflow` so standalone command names stay the same and the coordinator can load its dependencies on either host without a second plugin installation. When changing a canonical skill, refresh its bundled copy before releasing the dependent workflow. Verify the copies from the repo root:
+## Keeping standalone copies in sync
+
+[The bundle check](../../tools/check-plugin-bundles.py) lists each source and
+its consumers. Review owns Council and Why Review. Improvement owns Lifecycle
+Retro. Development owns Planning Council and the pinned upstream trees.
+Analysis carries only the handover and publication parts of Lifecycle Retro.
+
+Run the same check as the pull request workflow from the repository root.
+Use the target branch as the base for release checks.
 
 ```sh
-for skill in council why-review; do
-  diff -r "plugins/architecture/skills/$skill" \
-    "plugins/engineering-workflow/references/architecture/$skill" || exit 1
-done
+python3 tools/check-plugin-bundles.py --base origin/main
 ```
+
+Without `--base`, the command checks only file and directory equality. A missing,
+extra or different file fails the check. Refresh each reported destination
+from its source, including deletions. Bump both manifests for every changed
+plugin, including consumers, refresh each Codex cachebuster and validate each
+plugin as described in [AGENTS.md](../../AGENTS.md). Stage new files before
+checking release versions against the base.
+
+Prefer discovering optional shared skills through the host. Bundle only
+guidance needed for standalone behavior. Keep Core separate.
 
 Check the [workflow scenarios](scenarios.md) and [standalone retro examples](../engineering-retro/examples.md) for behavioral changes. In particular, check scope alignment, publication boundaries, integrated review, and independence before exchanging rationale. Run the repository's version and plugin validators. Consumers install through their native marketplace.
 

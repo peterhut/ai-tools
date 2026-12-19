@@ -1,6 +1,6 @@
 # Scout evaluation for [#45](https://github.com/peterhut/ai-tools/issues/45)
 
-Tested [Core Scout](../../plugins/core/skills/scout/SKILL.md) on 2026-12-12 with independent readers and fictional evidence. The Azure service and dates below are invented for this exercise. The [horizon scanning reference](https://github.com/radarist/structured-analytic-skills/blob/main/skills/horizon-scanning/SKILL.md) informed the distinction between an observation, an emerging issue and its implications for each unit.
+Tested [Core Scout](../../plugins/knowledge/skills/scout/SKILL.md) on 2026-12-12 with independent readers and fictional evidence. The Azure service and dates below are invented for this exercise. The [horizon scanning reference](https://github.com/radarist/structured-analytic-skills/blob/main/skills/horizon-scanning/SKILL.md) informed the distinction between an observation, an emerging issue and its implications for each unit.
 
 ## Inputs to replay
 

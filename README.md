@@ -7,10 +7,7 @@ This repository currently contains:
 - `AgentAwake`, a Windows utility that keeps the computer awake while Codex or OpenCode is active.
 - `SpotifyPlaylistManager`, a C# CLI for Linux and Windows that exports playlists, adds reviewed CSV selections, and reports track variations.
 - A repo-local plugin marketplace for both Codex and the GitHub Copilot CLI.
-- The `visualisation` plugin, whose first skill is `architecture-views`.
-- The `architecture` plugin, with `assess-maintainability`, `why-review`, and `council`.
-- The `engineering-workflow` plugin, with `adaptive-refinement`, `adaptive-implementation`, and `lifecycle-retro`.
-- The `core` plugin, with horizon scanning, decision research, knowledge curation and shared work item context for GitHub and Azure DevOps.
+- [Seven plugins](#plugin-marketplaces) for analysis, development, review and shared work.
 
 ## Repository layout
 
@@ -18,15 +15,14 @@ This repository currently contains:
 .
 ├── .agents/plugins/marketplace.json       # Repo-local Codex marketplace
 ├── .github/plugin/marketplace.json         # Repo-local Copilot CLI marketplace
-├── plugins/visualisation/                  # Marketplace plugin package
-│   ├── .codex-plugin/plugin.json           # Codex plugin manifest
-│   ├── plugin.json                         # Copilot CLI plugin manifest
-│   └── skills/architecture-views/          # Skill, scripts, references, and HTML asset
-├── plugins/architecture/                   # Architecture assessment plugin
-│   ├── skills/assess-maintainability/      # Maintainability and history guidance
-│   ├── skills/why-review/                  # Decision discovery and rationale questions
-│   ├── skills/council/                     # Tradeoff review and primary references
-│   └── explicit-skills/council/            # Copilot/Cursor invocation wrapper
+├── plugins/
+│   ├── analysis/                           # Refine proposed changes
+│   ├── development/                        # Implement and verify changes
+│   ├── review/                             # Assess decisions and tradeoffs
+│   ├── core/                               # Share work item context
+│   ├── knowledge/                          # Scout, research and curate
+│   ├── improvement/                        # Run retrospectives
+│   └── visualisation/                      # Explore architecture
 ├── tools/AgentAwake.cs                     # File-based .NET utility
 ├── tools/SpotifyPlaylistManager/           # Cross-platform .NET 10 CLI
 └── README.md
@@ -119,34 +115,211 @@ dotnet run --project tools/SpotifyPlaylistManager -- help
 dotnet run --project tests/SpotifyPlaylistManager.Tests
 ```
 
-## Codex plugin marketplace
+## Plugin marketplaces
 
-The repository marketplace is defined in
-[`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json). It currently
-publishes four plugins:
+[Codex](.agents/plugins/marketplace.json) and [GitHub Copilot CLI](.github/plugin/marketplace.json)
+publish the same seven plugins. Choose the contribution you want to make and
+add the shared capabilities you need. A person can switch roles, even within
+one incident.
 
-### `core`
+### Role-oriented plugins
 
-Use [`scout`](plugins/core/skills/scout/SKILL.md) to spot developments that
-matter to a team, domain or enterprise. Ask `$core:scout` in Codex or
-`/core:scout` in Copilot for a one-off scan or supply the unit's recurring
+| Plugin | Skills | Contribution |
+| --- | --- | --- |
+| [analysis](#analysis) | `adaptive-refinement` | Clarify a need and hand off agreed requirements |
+| [development](#development) | `adaptive-implementation` | Design, implement, verify and deliver a change |
+| [review](#review) | `assess-maintainability`, `why-review`, `council` | Independently assess a codebase or change |
+| Operations (planned) | No package yet | Verify releases, diagnose incidents and confirm recovery |
+
+### Shared capabilities
+
+| Plugin | Skill | Who uses it and when |
+| --- | --- | --- |
+| [core](#core) | `work-item-context` | All roles resume tracked work and share decisions across sessions |
+| [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
+| [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
+| [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
+| [improvement](#improvement) | `lifecycle-retro` | Any role reflects at a handover or reviews completed work |
+| [visualisation](#visualisation) | `architecture-views` | Analysis, Development, Review and Operations inspect structure and changes |
+
+Install Improvement independently to run a micro-retro at any handover or
+a retrospective across a whole feature. The team can revisit a lesson after
+trying it. [#43](https://github.com/peterhut/ai-tools/issues/43) proposes
+factory retrospectives across work items and evaluation of the resulting changes.
+
+Separate packages let a team install Knowledge alone or add Review to an
+existing workflow. The split adds installation steps for a full workflow and
+more manifests and bundled references to maintain.
+
+### Install plugins
+
+From the repository root, add the marketplace and install the plugins you need.
+For example, to refine and implement a tracked change, run these commands in Codex.
+
+```sh
+codex plugin marketplace add .
+codex plugin add analysis@ai-tools
+codex plugin add development@ai-tools
+codex plugin add core@ai-tools
+```
+
+For Copilot CLI, run the equivalent commands.
+
+```sh
+copilot plugin marketplace add .
+copilot plugin install analysis@ai-tools
+copilot plugin install development@ai-tools
+copilot plugin install core@ai-tools
+```
+
+Start a new session after installation. Install Core separately for tracked work.
+You also need tracker access and permission for any writes.
+
+### Upgrade from the four-plugin marketplace
+
+This is a clean break. There are no aliases. Update saved prompts using the
+table and keep the host prefix (`$` for Codex or `/` for Copilot).
+
+| Previous invocation | Replacement |
+| --- | --- |
+| `engineering-workflow:adaptive-refinement` | `analysis:adaptive-refinement` |
+| `engineering-workflow:adaptive-implementation` | `development:adaptive-implementation` |
+| `engineering-workflow:lifecycle-retro` | `improvement:lifecycle-retro` |
+| `architecture:assess-maintainability` | `review:assess-maintainability` |
+| `architecture:why-review` | `review:why-review` |
+| `architecture:council` | `review:council` |
+| `core:scout` | `knowledge:scout` |
+| `core:research` | `knowledge:research` |
+| `core:curate` | `knowledge:curate` |
+
+For a local marketplace, remove the installed packages while the old checkout
+is still available. Skip packages you never installed. Copilot requires removing
+even unchanged Visualisation before you can unregister the marketplace.
+Then run the second block for your host from the **updated repository root**.
+The examples restore the full set. Omit any packages you no longer need.
+
+#### Codex upgrade
+
+```sh
+for plugin in architecture engineering-workflow core visualisation; do
+  codex plugin remove "$plugin@ai-tools"
+done
+codex plugin marketplace remove ai-tools
+```
+
+```sh
+codex plugin marketplace add .
+for plugin in analysis development review core knowledge improvement visualisation; do
+  codex plugin add "$plugin@ai-tools"
+done
+codex plugin list --marketplace ai-tools
+```
+
+#### Copilot CLI upgrade
+
+```sh
+for plugin in architecture engineering-workflow core visualisation; do
+  copilot plugin uninstall "$plugin@ai-tools"
+done
+copilot plugin marketplace remove ai-tools
+```
+
+```sh
+copilot plugin marketplace add .
+for plugin in analysis development review core knowledge improvement visualisation; do
+  copilot plugin install "$plugin@ai-tools"
+done
+copilot plugin list
+```
+
+Start a fresh session. Check the skill picker for the replacements and confirm
+that `architecture` and `engineering-workflow` are gone. The names
+`core:work-item-context` and `visualisation:architecture-views` stay the same.
+
+### Working across roles
+
+#### Walkthrough and gaps
+
+1. **Analysis:** use `$analysis:adaptive-refinement` in Codex or
+   `/analysis:adaptive-refinement` in Copilot. With a governing item,
+   `work-item-context` loads scope and decisions; record authorized agreed intent,
+   acceptance criteria and open decisions. Research and visualisation can help
+   investigate, but do not decide for the owner.
+2. **Development to PR:** use adaptive implementation to align with those
+   decisions, design and slice as needed, implement, verify and review the
+   integrated change. Link evidence and a handoff to the item when authorized;
+   deliver the agreed PR and run the feature retro.
+3. **Independent Review:** in a fresh session, recover scope and decisions from
+   the item and PR, independently inspect the change before the implementer's
+   rationale, then use `why-review` for consequential unexplained choices or
+   `council` for tradeoffs when warranted. Disclose missing evidence rather than
+   treating the prior session's account as independent verification.
+4. **Operate:** for an incident, Analysis can reconstruct symptoms, decisions
+   and unresolved questions with work-item context and Research; visualisation
+   can help inspect the affected structure. Hand off evidence and recovery
+   status under the applicable permissions. This is not a tested incident or
+   recovery procedure.
+
+[Installed-host smoke tests](docs/plugin-smoke-tests.md) cover standalone use,
+fixture-based handoff, fresh-session review and upgrades on both hosts.
+The full lifecycle walkthrough remains untested. Deliver has integrated
+verification and PR handoff but no dedicated
+release-readiness or deployment verification skill. Operate lacks dedicated
+incident triage, recovery and post-release checks. The existing
+[workflow scenarios](docs/knowledge-and-exploration/workflow-evaluation.md)
+and [retro examples](docs/engineering-retro/examples.md) cover narrower cases.
+
+#### Dependencies
+
+- Analysis bundles planning council and handover guidance. Development bundles
+  review and retrospective guidance. Install Review or Improvement to invoke
+  those skills independently. See [dependency maintenance](docs/adaptive-implementation/dependencies.md).
+- For tracked work, workflows look for Core's `work-item-context`. When it is
+  missing, disclose the gap and work from available evidence. One-off Scout
+  and standalone Research need no tracker. Knowledge includes the Capture
+  reference for recording reusable findings.
+- Council needs independent reviewer contexts. Parallel implementation needs
+  isolated checkouts. If Research or Visualisation is unavailable, use accessible
+  sources or describe the structure in prose and state the evidence gaps.
+- Domain modeling, technical design, slicing and skill-authoring guidance are
+  bundled references. Dedicated impact analysis and authoring skills remain
+  future work. Lifecycle Retro accepts conversation and work-item evidence,
+  but its guidance focuses on engineering and skill improvement.
+
+### `knowledge`
+
+Use [`scout`](plugins/knowledge/skills/scout/SKILL.md) to spot developments that
+matter to a team, domain or enterprise. Ask `$knowledge:scout` in Codex or
+`/knowledge:scout` in Copilot for a one-off scan or supply the unit's recurring
 work item to compare against previous findings. The caller schedules runs
 and decides which questions to pursue.
 See the [Scout evaluation](docs/knowledge-and-exploration/scout-evaluation.md).
 
-Use [`research`](plugins/core/skills/research/SKILL.md) to weigh existing evidence
-for a decision. For example, ask `$core:research` in Codex or `/core:research` in
+Use [`research`](plugins/knowledge/skills/research/SKILL.md) to weigh existing evidence
+for a decision. For example, ask `$knowledge:research` in Codex or `/knowledge:research` in
 Copilot whether a service entering preview changes a previous recommendation.
 Research can work standalone or with a tracked question. It proposes tests when
-evidence runs out and uses [Capture](plugins/core/references/capture.md) for
+evidence runs out and uses [Capture](plugins/knowledge/references/capture.md) for
 checkpoints and reusable reports. Publishing requires explicit authorization.
 See the [Research evaluation](docs/knowledge-and-exploration/research-evaluation.md).
 
-Use [`curate`](plugins/core/skills/curate/SKILL.md) to review a finding or a
-collection. For example, ask `$core:curate` in Codex or `/core:curate` in Copilot
+Use [`curate`](plugins/knowledge/skills/curate/SKILL.md) to review a finding or a
+collection. For example, ask `$knowledge:curate` in Codex or `/knowledge:curate` in Copilot
 to check which guidance a new release affects. Curate preserves the original
 evidence and distinguishes factual errors from changes in applicability.
 See the [Curate evaluation](docs/knowledge-and-exploration/curate-evaluation.md).
+
+### `core`
+
+Core supports coordination and continuity across roles and sessions.
+Today it ships only `work-item-context`, which owns tracker-specific state.
+
+[Planned work in #50](https://github.com/peterhut/ai-tools/issues/50) would
+extract Development’s existing coordination logic into an optional Core skill,
+`coordinate`. Within the human mandate it would arrange and adapt delegation,
+manage dependencies, track progress and evidence, and handle recovery and
+escalation. It should work with or without a tracker. Each calling workflow
+keeps control of its domain steps and review. No orchestrator is required.
 
 Use [`work-item-context`](plugins/core/skills/work-item-context/SKILL.md) for work
 tied to a GitHub issue or Azure DevOps work item. It loads current scope and
@@ -156,7 +329,7 @@ workflow state and requirements conflict.
 
 Install with `codex plugin add core@ai-tools` or
 `copilot plugin install core@ai-tools` after adding this marketplace, then start a
-new session. Core skills support automatic discovery. Invoke work item context with
+new session. Core supports automatic discovery. Invoke work item context with
 `$core:work-item-context` in Codex or `/core:work-item-context` in Copilot.
 Repository setup uses `docs/agents/issue-tracker.md`; see the
 [configuration examples](plugins/core/skills/work-item-context/references/configuration.md).
@@ -169,33 +342,37 @@ and can continue standalone. See the [design](docs/work-item-context/design.md),
 [host limitations](plugins/core/skills/work-item-context/references/hosts.md),
 including the documented M365 import path and its connector requirements.
 
-### `engineering-workflow`
+### `analysis`
 
-Invoke [`adaptive-refinement`](plugins/engineering-workflow/skills/adaptive-refinement/SKILL.md)
+Invoke [`adaptive-refinement`](plugins/analysis/skills/adaptive-refinement/SKILL.md)
 to investigate a proposed change, clarify decisions with the responsible people,
 or resume refinement across roles. Use it with a GitHub or Azure Boards work item
 or directly from a conversation. It can hand off agreed requirements to developer
 design while recording decisions that still need attention.
 
-Use `$engineering-workflow:adaptive-refinement` in Codex or
-`/engineering-workflow:adaptive-refinement` in Copilot.
+Use `$analysis:adaptive-refinement` in Codex or
+`/analysis:adaptive-refinement` in Copilot.
 See the [design](docs/adaptive-refinement/design.md),
 [validation scenarios](docs/adaptive-refinement/scenarios.md), and
 [Microsoft 365 and Teams assessment](docs/adaptive-refinement/host-compatibility.md).
 
-Invoke [`adaptive-implementation`](plugins/engineering-workflow/skills/adaptive-implementation/SKILL.md)
+### `development`
+
+Invoke [`adaptive-implementation`](plugins/development/skills/adaptive-implementation/SKILL.md)
 to align and deliver an engineering change from an idea, issue, or existing spec.
 The coordinator scales design and implementation independently, reviews the
 integrated change, and runs one feature retrospective. Confirm PR or local
 delivery during alignment. The planning council needs independent reviewer
 contexts, and parallel implementation needs isolated checkouts.
 
-Use `$engineering-workflow:adaptive-implementation` in Codex or
-`/engineering-workflow:adaptive-implementation` in Copilot.
+Use `$development:adaptive-implementation` in Codex or
+`/development:adaptive-implementation` in Copilot.
 See the [workflow scenarios](docs/adaptive-implementation/scenarios.md) and
 [dependency instructions](docs/adaptive-implementation/dependencies.md).
 
-Invoke [`lifecycle-retro`](plugins/engineering-workflow/skills/lifecycle-retro/SKILL.md)
+### `improvement`
+
+Invoke [`lifecycle-retro`](plugins/improvement/skills/lifecycle-retro/SKILL.md)
 at a meaningful handover to capture useful process observations, or to review
 completed work and propose improvements. Adaptive refinement and adaptive
 implementation use the handover mode where useful. A feature retrospective can
@@ -206,20 +383,20 @@ Scoped comment permission lets the workflow record findings and links. Applying
 a lesson or filing an issue requires an explicit request for that action.
 
 After adding the marketplace, install with
-`codex plugin add engineering-workflow@ai-tools` or
-`copilot plugin install engineering-workflow@ai-tools`. Start a new session.
-Use `$engineering-workflow:lifecycle-retro` in Codex or
-`/engineering-workflow:lifecycle-retro` in Copilot.
+`codex plugin add improvement@ai-tools` or
+`copilot plugin install improvement@ai-tools`. Start a new session.
+Use `$improvement:lifecycle-retro` in Codex or
+`/improvement:lifecycle-retro` in Copilot.
 See the [examples and pilot results](docs/engineering-retro/examples.md).
 The ADRs explain [lesson promotion](docs/adr/0002-separate-retrospectives-from-lesson-promotion.md)
 and [upstream packaging](docs/adr/0003-bundle-retrospective-dependencies-as-references.md).
 
-### `architecture`
+### `review`
 
-The plugin at [`plugins/architecture`](plugins/architecture) packages
-[`assess-maintainability`](plugins/architecture/skills/assess-maintainability/SKILL.md),
-[`why-review`](plugins/architecture/skills/why-review/SKILL.md), and
-[`council`](plugins/architecture/skills/council/SKILL.md).
+The plugin at [`plugins/review`](plugins/review) packages
+[`assess-maintainability`](plugins/review/skills/assess-maintainability/SKILL.md),
+[`why-review`](plugins/review/skills/why-review/SKILL.md), and
+[`council`](plugins/review/skills/council/SKILL.md).
 
 `assess-maintainability` investigates architectural maintainability using a supplied PR, Git range, or
 subsystem question. Without a range it surveys the latest 50 first-parent commits,
@@ -252,7 +429,7 @@ Example requests:
 - `Use $why-review on this branch against main, using the linked issue as requirements.`
 - `Use $why-review on my working-tree changes to ask which assumptions need justification.`
 
-Its [research reference](plugins/architecture/skills/why-review/references/research.md)
+Its [research reference](plugins/review/skills/why-review/references/research.md)
 connects the workflow to existing rationale and review skills, code-review research,
 and the limits of reconstructing intent. Review output stays in the conversation;
 it does not automatically create documentation or post PR comments.
@@ -276,18 +453,17 @@ Example council requests:
 - `Use $council to evaluate this working-tree change, focusing on recovery and simplicity.`
 - `Use $council with a fresh moderator to review this PR.`
 
-The [primary-source guide](plugins/architecture/skills/council/references/sources.md)
+The [primary-source guide](plugins/review/skills/council/references/sources.md)
 explains the ATAM foundation, Matt Pocock and pstack precedents, model studies, and
 moderation/reporting sources. These foundations do not validate the complete AI
-workflow; see the [design](docs/council/design.md) and
-[validation record](docs/council/validation.md) for the actual scope and limits.
+workflow.
 
-Install from the repo-local marketplace with `codex plugin add architecture@ai-tools`
-or `copilot plugin install architecture@ai-tools` after adding the marketplace as
+Install from the repo-local marketplace with `codex plugin add review@ai-tools`
+or `copilot plugin install review@ai-tools` after adding the marketplace as
 described below. In Copilot, invoke council explicitly as `/council` (or select its
 namespaced entry in the skill picker). Codex uses the skill's `allow_implicit_invocation: false`
 policy; the Copilot manifest searches the
-[explicit-invocation wrapper](plugins/architecture/explicit-skills/council/SKILL.md)
+[explicit-invocation wrapper](plugins/review/explicit-skills/council/SKILL.md)
 first, before the canonical skills. The wrapper loads the same instructions and
 references inside the plugin. This avoids duplicating the workflow while satisfying
 the different metadata contracts. The wrapper can also be made available in a
@@ -301,22 +477,20 @@ Assessment output stays in the conversation unless a saved artifact is requested
 
 The skill uses information hiding and evolutionary coupling as its research
 foundation, with CodeScene-inspired hotspot and trend interpretation. Its
-[signal guide](plugins/architecture/skills/assess-maintainability/references/signals.md)
+[signal guide](plugins/review/skills/assess-maintainability/references/signals.md)
 separates activity, structural concerns, and evidence of worsening. Available
 CodeScene results are optional inputs; the skill does not invent Code Health scores.
 
-A PowerShell 7 [history collector](plugins/architecture/skills/assess-maintainability/scripts/Get-MaintainabilityHistory.ps1)
+A PowerShell 7 [history collector](plugins/review/skills/assess-maintainability/scripts/Get-MaintainabilityHistory.ps1)
 produces JSON with change frequency, co-change counts, directional proportions,
-and declared filters. See the [history guide](plugins/architecture/skills/assess-maintainability/references/history.md)
+and declared filters. See the [history guide](plugins/review/skills/assess-maintainability/references/history.md)
 for invocation and limitations. Run its dependency-free integration checks with:
 
 ```powershell
-pwsh -NoProfile -File plugins/architecture/skills/assess-maintainability/scripts/Test-MaintainabilityHistory.ps1
+pwsh -NoProfile -File plugins/review/skills/assess-maintainability/scripts/Test-MaintainabilityHistory.ps1
 ```
 
-The plugin is experimental. See the [design and research](docs/architecture-review/design.md)
-and [Photonic pilot](docs/architecture-review/photonic-pilot.md) for evidence and
-evaluation limits. Maintainer adjudication is required before claiming usefulness.
+The assessment is experimental. Maintainer adjudication is required before claiming usefulness.
 
 ### `visualisation`
 

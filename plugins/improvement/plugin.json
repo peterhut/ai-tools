@@ -1,0 +1,13 @@
+{
+  "name": "improvement",
+  "description": "Review handovers and completed work, identify lessons and propose evidence-backed improvements.",
+  "version": "0.8.0",
+  "author": {
+    "name": "Peter Hut",
+    "url": "https://github.com/peterhut"
+  },
+  "repository": "https://github.com/peterhut/ai-tools",
+  "skills": [
+    "explicit-skills/"
+  ]
+}
