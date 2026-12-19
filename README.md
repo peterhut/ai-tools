@@ -125,6 +125,144 @@ The repository marketplace is defined in
 [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json). It currently
 publishes four plugins:
 
+### Roles and shared capabilities
+
+Roles describe a contribution, not a lifecycle phase or a person: the same
+participant can switch roles, and Analysis can recur during an incident in
+Operate. The table maps the **current** skills to their proposed homes; these
+homes are a design direction, not installable packages unless noted.
+
+| Proposed home | Current skills and package | Typical users |
+| --- | --- | --- |
+| Role: `analysis` | `adaptive-refinement` in `engineering-workflow` | Analysis; also Development and Operations when clarifying a need |
+| Role: `development` | `adaptive-implementation` in `engineering-workflow` | Development, with Review for independent assessment |
+| Role: `review` | `council`, `why-review`, `assess-maintainability` in `architecture` | Review; Analysis and Development can request an assessment |
+| Shared: `core` | `work-item-context` in `core` | All roles, for continuity |
+| Shared: `knowledge` | `scout`, `research`, `curate` in `core` | All roles and non-engineering teams |
+| Shared: `improvement` | `lifecycle-retro` in `engineering-workflow` | All roles, at handovers and after work |
+| Shared: `visualisation` (available today) | `architecture-views` in `visualisation` | Analysis, Development, Review and Operations |
+
+Domain modeling, technical design, slicing and skill-authoring guidance already
+exist as bundled references within `engineering-workflow`, not standalone
+marketplace skills. Impact analysis, a dedicated authoring skill, cross-work-item
+factory retrospectives and improvement evaluation are future capabilities, not
+available plugins. Decision records and handovers are existing practices, not
+separate Core skills. `operations` is also future: release verification, incident
+diagnosis and recovery checks have no dedicated plugin here.
+
+**Decision: document the categories first; migrate packages separately.** Today
+both [Codex](.agents/plugins/marketplace.json) and
+[Copilot CLI](.github/plugin/marketplace.json) list `core`, `architecture`,
+`engineering-workflow` and `visualisation`, not the proposed role packages.
+Codex exposes package descriptions through plugin manifests; Copilot's listing
+describes their current contents. Documentation makes roles discoverable without
+breaking installs or duplicating skills, but users still install broader packages
+and cannot choose only knowledge or improvement. Splitting would improve focused
+discovery and reuse, at the cost of more installs, dual-host manifests, reference
+maintenance, duplicate-name conflicts and a compatibility period. Test real
+host discovery and installation effort before committing to that cost.
+
+For example, after adding this repository marketplace from its root, a tracked
+feature can use these **existing** packages (omit optional ones):
+
+```sh
+codex plugin marketplace add .
+codex plugin add engineering-workflow@ai-tools
+codex plugin add core@ai-tools
+codex plugin add architecture@ai-tools
+codex plugin add visualisation@ai-tools
+```
+
+```sh
+copilot plugin marketplace add .
+copilot plugin install engineering-workflow@ai-tools
+copilot plugin install core@ai-tools
+copilot plugin install architecture@ai-tools
+copilot plugin install visualisation@ai-tools
+```
+
+Start a new session after installation. Core is separately installed for
+tracked continuity, not automatically installed by Engineering Workflow.
+Architecture is optional for standalone review, and visualisation is optional;
+Engineering Workflow already bundles its review references. Install Core alone
+for knowledge work, or Engineering Workflow alone for a standalone retro.
+These commands do not configure tracker access or grant permission to write.
+
+#### Walkthrough and gaps
+
+1. **Analysis:** use `$engineering-workflow:adaptive-refinement` in Codex or
+   `/engineering-workflow:adaptive-refinement` in Copilot. With a governing item,
+   `work-item-context` loads scope and decisions; record authorized agreed intent,
+   acceptance criteria and open decisions. Research and visualisation can help
+   investigate, but do not decide for the owner.
+2. **Development to PR:** use adaptive implementation to align with those
+   decisions, design and slice as needed, implement, verify and review the
+   integrated change. Link evidence and a handoff to the item when authorized;
+   deliver the agreed PR and run the feature retro.
+3. **Independent Review:** in a fresh session, recover scope and decisions from
+   the item and PR, independently inspect the change before the implementer's
+   rationale, then use `why-review` for consequential unexplained choices or
+   `council` for tradeoffs when warranted. Disclose missing evidence rather than
+   treating the prior session's account as independent verification.
+4. **Operate:** for an incident, Analysis can reconstruct symptoms, decisions
+   and unresolved questions with work-item context and Research; visualisation
+   can help inspect the affected structure. Hand off evidence and recovery
+   status under the applicable permissions. This is not a tested incident or
+   recovery procedure.
+
+This is a reasoned walkthrough of existing guidance, not a live end-to-end host
+test. Deliver has integrated verification and PR handoff but no dedicated
+release-readiness or deployment verification skill. Operate lacks dedicated
+incident triage, recovery and post-release checks. The existing
+[workflow scenarios](docs/knowledge-and-exploration/workflow-evaluation.md)
+and [retro examples](docs/engineering-retro/examples.md) cover narrower cases.
+
+#### Dependencies and migration compatibility
+
+- Workflows use the separately installed `work-item-context` for tracked work.
+  If unavailable, refinement and implementation disclose the gap and proceed
+  with accessible evidence in standalone mode; do not imply tracker continuity
+  or automatic installation. The same disclosure applies to tracked retros.
+- Engineering Workflow's council, why-review and upstream guidance are bundled
+  references, not separately installed skills. Council itself requires separate
+  reviewer contexts; parallel implementation requires isolated checkouts.
+  Visualisation can return evidence-backed prose when rendering dependencies
+  fail. If optional Research or visualisation is unavailable, investigate with
+  accessible sources or prose, identify gaps and do not claim its output.
+- Knowledge skills address a team, domain or enterprise and can be used without
+  engineering workflows; one-off Scout and standalone Research need no tracker.
+  Recurring Scout and tracked Research use work-item context; preserve those links
+  and the shared Capture reference if knowledge moves out of Core. Curate uses
+  existing knowledge and permissions. `lifecycle-retro` accepts conversation or
+  work-item evidence, but its bundled engineering and skill-improvement guidance
+  limits any claim of general non-engineering applicability; pilot a general
+  improvement package separately.
+- [#43](https://github.com/peterhut/ai-tools/issues/43) owns the proposed manual
+  cross-work-item factory retro and later evaluation of improvements. Coordinate
+  evidence, ownership and any generalization there; do not present proposals or
+  adopted guidance as validated outcomes or add a separate backlog here.
+
+For separately tracked migrations, keep `architecture` as the compatibility
+entry for the proposed Review skills, and `engineering-workflow` for Analysis,
+Development and the retro; keep the existing `core` knowledge invocations
+working while introducing `knowledge`. Retain `visualisation` and narrow Core
+to continuity only after a supported transition. Keep one canonical skill
+implementation; a compatibility wrapper or other host-supported alias must
+resolve its references and preserve old names without ambiguous duplicate
+discovery. Validate that mechanism on both hosts before removing anything;
+if no reliable alias exists, retain the old package until a migration path is
+agreed, rather than promising transparent renames. Publish a deprecation window
+and replacement instructions before removal.
+
+Migration acceptance must check both marketplace listings, both plugin manifests,
+Codex cache refresh and new-session discovery, Copilot explicit wrappers and skill
+picker, existing and replacement invocation names, relative references, standalone
+and missing-shared-skill paths, and an independent fresh-session handoff. Preserve
+the bundled council/why-review copies until a replacement dependency mechanism is
+verified; see the [dependency maintenance instructions](docs/adaptive-implementation/dependencies.md).
+Track the Review, workflow, knowledge and improvement migrations separately
+from this evaluation; no package move or compatibility alias is implemented here.
+
 ### `core`
 
 Use [`scout`](plugins/core/skills/scout/SKILL.md) to spot developments that
