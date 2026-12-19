@@ -1,7 +1,7 @@
 {
   "name": "core",
-  "description": "Recover scope, decisions and handoffs from GitHub or Azure DevOps and record authorized updates.",
-  "version": "0.6.0",
+  "description": "Coordinate dependent work and recover scope, evidence and handoffs from GitHub or Azure DevOps.",
+  "version": "0.7.0",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"

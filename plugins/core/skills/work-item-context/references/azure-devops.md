@@ -4,9 +4,11 @@ Resolve the organization URL, project, work item ID, and work item type. Azure B
 
 ## Read and refresh
 
-REST `GET https://dev.azure.com/{organization}/{project}/_apis/wit/workitems/{id}?$expand=relations&api-version=7.1` exposes fields, revision (`rev`), and relations. Read `System.Title`, `System.Description`, `Microsoft.VSTS.Common.AcceptanceCriteria` when present, `System.State`, `System.AssignedTo`, and relevant relations. Follow the parent relation to the Feature and pertinent artifact/spec links; disclose inaccessible parents. Field availability depends on the process and work item type. If a field is absent, establish the project's actual scope/acceptance location rather than creating a custom field. See [work item reads](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/work-items/get-work-item?view=azure-devops-rest-7.1).
+REST `GET https://dev.azure.com/{organization}/{project}/_apis/wit/workitems/{id}?$expand=relations&api-version=7.1` exposes fields, revision (`rev`), and relations. Read `System.Title`, `System.Description`, `Microsoft.VSTS.Common.AcceptanceCriteria` when present, `System.State`, `System.AssignedTo`, and relevant relations. Follow relevant parent relations and pertinent artifact/spec links; disclose inaccessible parents. Field availability depends on the process and work item type. If a field is absent, establish the project's actual scope/acceptance location rather than creating a custom field. See [work item reads](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/work-items/get-work-item?view=azure-devops-rest-7.1).
 
 Comments are separate: `GET .../_apis/wit/workItems/{id}/comments?api-version=7.1-preview.4` supports `$top`, `continuationToken`, and `order`. Follow continuation tokens when relevant history needs more pages. There is no documented `since` filter on this endpoint; use ordering and comment IDs/versions to locate relevant changes. Retain decision provenance and account for edits/deletions when evidence is inconsistent. See [comment reads](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/comments/get-comments?view=azure-devops-rest-7.1).
+
+For Scrum, follow the actual hierarchy in either direction as needed. An Epic frames strategic outcomes and dependencies, a Feature integrates consumer capability across PBIs, a PBI or Bug can span analysis, development and review, and a Task can bound execution. Respect local Bug placement. Check Predecessor and Successor links separately. Any level can delegate further when useful.
 
 ## Workflow mapping
 

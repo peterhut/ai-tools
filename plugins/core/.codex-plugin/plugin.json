@@ -1,7 +1,7 @@
 {
   "name": "core",
-  "description": "Recover scope, decisions and handoffs from GitHub or Azure DevOps and record authorized updates.",
-  "version": "0.6.0+codex.20261219111637",
+  "description": "Coordinate dependent work and recover scope, evidence and handoffs from GitHub or Azure DevOps.",
+  "version": "0.7.0+codex.20261219114408",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -10,8 +10,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Core",
-    "shortDescription": "Share work item context across sessions",
-    "longDescription": "Recover scope, decisions and handoffs from GitHub or Azure DevOps and record authorized updates.",
+    "shortDescription": "Coordinate work and share context across sessions",
+    "longDescription": "Coordinate dependent work and recover scope, evidence and handoffs from GitHub or Azure DevOps.",
     "developerName": "Peter Hut",
     "category": "Developer Tools",
     "capabilities": [

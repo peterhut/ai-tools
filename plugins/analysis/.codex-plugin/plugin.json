@@ -1,7 +1,7 @@
 {
   "name": "analysis",
   "description": "Investigate proposed changes, agree on requirements and hand off open design decisions.",
-  "version": "0.8.0+codex.20261219111807",
+  "version": "0.8.1+codex.20261219114408",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
