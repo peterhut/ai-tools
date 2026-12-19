@@ -1,0 +1,25 @@
+{
+  "name": "improvement",
+  "description": "Review handovers and completed work, identify lessons and propose evidence-backed improvements.",
+  "version": "0.8.0+codex.20261219111638",
+  "author": {
+    "name": "Peter Hut",
+    "url": "https://github.com/peterhut"
+  },
+  "repository": "https://github.com/peterhut/ai-tools",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Improvement",
+    "shortDescription": "Learn from handovers and completed work",
+    "longDescription": "Review handovers and completed work, identify lessons and propose evidence-backed improvements.",
+    "developerName": "Peter Hut",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Analyze"
+    ],
+    "defaultPrompt": [
+      "Use $improvement:lifecycle-retro on the completed work in this conversation."
+    ],
+    "websiteURL": "https://github.com/peterhut/ai-tools"
+  }
+}

@@ -5,28 +5,43 @@
   },
   "plugins": [
     {
+      "name": "analysis",
+      "source": "plugins/analysis",
+      "description": "Investigate proposed changes, agree on requirements and hand off open design decisions."
+    },
+    {
+      "name": "development",
+      "source": "plugins/development",
+      "description": "Plan and implement changes, review the integrated result and run a feature retrospective."
+    },
+    {
+      "name": "review",
+      "source": "plugins/review",
+      "description": "Assess maintainability, surface unexplained implementation decisions, and evaluate design tradeoffs with an ATAM-inspired council."
+    },
+    {
       "name": "core",
       "source": "plugins/core",
-      "description": "Scout, research and curate knowledge, and share work item context across people and agent sessions."
+      "description": "Recover scope, decisions and handoffs from GitHub or Azure DevOps and record authorized updates."
+    },
+    {
+      "name": "knowledge",
+      "source": "plugins/knowledge",
+      "description": "Spot relevant developments, weigh evidence for a decision and maintain reusable team knowledge."
+    },
+    {
+      "name": "improvement",
+      "source": "plugins/improvement",
+      "description": "Review handovers and completed work, identify lessons and propose evidence-backed improvements."
     },
     {
       "name": "visualisation",
       "source": "plugins/visualisation",
       "description": "Explore and visualize a codebase's current architecture or the context of a branch, pull request, or working-tree change."
-    },
-    {
-      "name": "architecture",
-      "source": "plugins/architecture",
-      "description": "Assess maintainability, surface unexplained decisions, and review design tradeoffs."
-    },
-    {
-      "name": "engineering-workflow",
-      "source": "plugins/engineering-workflow",
-      "description": "Refine proposed changes, coordinate implementation, and learn from completed coding-agent work."
     }
   ],
   "metadata": {
     "description": "Small tools and plugins for working with coding agents.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   }
 }

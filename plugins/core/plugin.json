@@ -1,11 +1,13 @@
 {
   "name": "core",
-  "description": "Scout developments, research decisions, curate knowledge and share work item context.",
-  "version": "0.5.1",
+  "description": "Recover scope, decisions and handoffs from GitHub or Azure DevOps and record authorized updates.",
+  "version": "0.6.0",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
   },
   "repository": "https://github.com/peterhut/ai-tools",
-  "skills": ["skills/"]
+  "skills": [
+    "skills/"
+  ]
 }

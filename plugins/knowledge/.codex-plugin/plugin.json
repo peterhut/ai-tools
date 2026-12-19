@@ -1,0 +1,27 @@
+{
+  "name": "knowledge",
+  "description": "Spot relevant developments, weigh evidence for a decision and maintain reusable team knowledge.",
+  "version": "0.6.0+codex.20261219111807",
+  "author": {
+    "name": "Peter Hut",
+    "url": "https://github.com/peterhut"
+  },
+  "repository": "https://github.com/peterhut/ai-tools",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Knowledge",
+    "shortDescription": "Scout, research and curate shared knowledge",
+    "longDescription": "Spot relevant developments, weigh evidence for a decision and maintain reusable team knowledge.",
+    "developerName": "Peter Hut",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Analyze"
+    ],
+    "defaultPrompt": [
+      "Use $knowledge:research to check whether the evidence supports switching.",
+      "Use $knowledge:curate to review this finding against our existing guidance.",
+      "Use $knowledge:scout to identify developments that affect our team."
+    ],
+    "websiteURL": "https://github.com/peterhut/ai-tools"
+  }
+}

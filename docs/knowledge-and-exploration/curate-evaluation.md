@@ -1,6 +1,6 @@
 # Curate evaluation for [#42](https://github.com/peterhut/ai-tools/issues/42)
 
-Tested [Core Curate](../../plugins/core/skills/curate/SKILL.md) on 2026-12-12 in two isolated copies of a fictional Platform collection. The test uses consumer vocabulary from [KCS Search Early, Search Often](https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/030/030/030/010) and traces disputed claims back to specific evidence, following [wiki-researcher](https://github.com/microsoft/skills/blob/main/.github/plugins/deep-wiki/skills/wiki-researcher/SKILL.md).
+Tested [Core Curate](../../plugins/knowledge/skills/curate/SKILL.md) on 2026-12-12 in two isolated copies of a fictional Platform collection. The test uses consumer vocabulary from [KCS Search Early, Search Often](https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/030/030/030/010) and traces disputed claims back to specific evidence, following [wiki-researcher](https://github.com/microsoft/skills/blob/main/.github/plugins/deep-wiki/skills/wiki-researcher/SKILL.md).
 
 ## Reproduce the review
 

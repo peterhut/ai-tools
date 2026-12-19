@@ -1,0 +1,25 @@
+{
+  "name": "analysis",
+  "description": "Investigate proposed changes, agree on requirements and hand off open design decisions.",
+  "version": "0.8.0+codex.20261219111807",
+  "author": {
+    "name": "Peter Hut",
+    "url": "https://github.com/peterhut"
+  },
+  "repository": "https://github.com/peterhut/ai-tools",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Analysis",
+    "shortDescription": "Clarify requirements and open decisions",
+    "longDescription": "Investigate proposed changes, agree on requirements and hand off open design decisions.",
+    "developerName": "Peter Hut",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Analyze"
+    ],
+    "defaultPrompt": [
+      "Use $analysis:adaptive-refinement to refine this change and identify the next decision."
+    ],
+    "websiteURL": "https://github.com/peterhut/ai-tools"
+  }
+}
