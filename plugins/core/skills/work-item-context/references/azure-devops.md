@@ -4,9 +4,11 @@ Resolve the organization URL, project, work item ID, and work item type. Azure B
 
 ## Read and refresh
 
-REST `GET https://dev.azure.com/{organization}/{project}/_apis/wit/workitems/{id}?$expand=relations&api-version=7.1` exposes fields, revision (`rev`), and relations. Read `System.Title`, `System.Description`, `Microsoft.VSTS.Common.AcceptanceCriteria` when present, `System.State`, `System.AssignedTo`, and relevant relations. Follow the parent relation to the Feature and pertinent artifact/spec links; disclose inaccessible parents. Field availability depends on the process and work item type. If a field is absent, establish the project's actual scope/acceptance location rather than creating a custom field. See [work item reads](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/work-items/get-work-item?view=azure-devops-rest-7.1).
+REST `GET https://dev.azure.com/{organization}/{project}/_apis/wit/workitems/{id}?$expand=relations&api-version=7.1` exposes fields, revision (`rev`), and relations. Read `System.Title`, `System.Description`, `Microsoft.VSTS.Common.AcceptanceCriteria` when present, `System.State`, `System.AssignedTo`, and relevant relations. Follow relevant parent relations and pertinent artifact/spec links; disclose inaccessible parents. Field availability depends on the process and work item type. If a field is absent, establish the project's actual scope/acceptance location rather than creating a custom field. See [work item reads](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/work-items/get-work-item?view=azure-devops-rest-7.1).
 
 Comments are separate: `GET .../_apis/wit/workItems/{id}/comments?api-version=7.1-preview.4` supports `$top`, `continuationToken`, and `order`. Follow continuation tokens when relevant history needs more pages. There is no documented `since` filter on this endpoint; use ordering and comment IDs/versions to locate relevant changes. Retain decision provenance and account for edits/deletions when evidence is inconsistent. See [comment reads](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/comments/get-comments?view=azure-devops-rest-7.1).
+
+For Scrum, follow the actual hierarchy in either direction as needed. An Epic frames strategic outcomes and dependencies, a Feature integrates consumer capability across PBIs, a PBI or Bug can span analysis, development and review, and a Task can bound execution. Respect local Bug placement. Check Predecessor and Successor links separately. Any level can delegate further when useful.
 
 ## Workflow mapping
 
@@ -30,6 +32,10 @@ Preserve unrelated description/acceptance content and HTML formatting. A failed 
 Post checkpoints using `POST .../_apis/wit/workItems/{id}/comments?format=markdown&api-version=7.1-preview.4` with a `text` body. Comments and field patches are separate operations, not one transaction. If one succeeds and the other fails, report what is durable and what remains pending. Check for an already-created comment after an uncertain response before retrying. See [comment creation](https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/comments/add-work-item-comment?view=azure-devops-rest-7.1).
 
 The REST documentation identifies `vso.work` for reads and `vso.work_write` for writes. Effective access also depends on project/area permissions, identity, and process rules; credentials with a scope do not themselves authorize the user-requested action. Use the host's supported authentication flow. If the available tool cannot express revision protection, prefer another available authenticated operation that can; otherwise disclose the lost protection before a best-effort write under the shared skill's rules. Report read-only access and provide proposed field/comment text when writes are unavailable.
+
+## Child creation
+
+Resolve the permitted child type and required fields from the actual process, including Bug placement. Verify the parent relation and team visibility through the intended area, iteration and board or query. An Epic may need a Feature and a Feature may need a PBI. Use the Task example below only for a confirmed Task. If the mapping is unclear, propose the child and keep working with existing links.
 
 ## Refinement tasks
 

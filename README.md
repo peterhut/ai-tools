@@ -19,7 +19,7 @@ This repository currently contains:
 │   ├── analysis/                           # Refine proposed changes
 │   ├── development/                        # Implement and verify changes
 │   ├── review/                             # Assess decisions and tradeoffs
-│   ├── core/                               # Share work item context
+│   ├── core/                               # Coordinate work and share context
 │   ├── knowledge/                          # Scout, research and curate
 │   ├── improvement/                        # Run retrospectives
 │   └── visualisation/                      # Explore architecture
@@ -135,7 +135,7 @@ one incident.
 
 | Plugin | Skill | Who uses it and when |
 | --- | --- | --- |
-| [core](#core) | `work-item-context` | All roles resume tracked work and share decisions across sessions |
+| [core](#core) | `coordinate`, `work-item-context` | Arrange dependent work and resume across roles and sessions |
 | [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
 | [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
 | [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
@@ -312,14 +312,13 @@ See the [Curate evaluation](docs/knowledge-and-exploration/curate-evaluation.md)
 ### `core`
 
 Core supports coordination and continuity across roles and sessions.
-Today it ships only `work-item-context`, which owns tracker-specific state.
-
-[Planned work in #50](https://github.com/peterhut/ai-tools/issues/50) would
-extract Development’s existing coordination logic into an optional Core skill,
-`coordinate`. Within the human mandate it would arrange and adapt delegation,
-manage dependencies, track progress and evidence, and handle recovery and
-escalation. It should work with or without a tracker. Each calling workflow
-keeps control of its domain steps and review. No orchestrator is required.
+Use [`coordinate`](plugins/core/skills/coordinate/SKILL.md) to arrange dependent
+work, adapt delegation, check evidence or recover an interrupted handoff.
+Invoke `$core:coordinate` in Codex or `/core:coordinate` in Copilot, with or
+without a tracker. Adaptive implementation uses it for slices and recovery.
+Adaptive refinement pilots it for investigations across owners or items.
+Both keep their own decisions and review steps and can run without Core.
+See the [coordination scenarios and comparison](docs/coordinate/scenarios.md).
 
 Use [`work-item-context`](plugins/core/skills/work-item-context/SKILL.md) for work
 tied to a GitHub issue or Azure DevOps work item. It loads current scope and

@@ -8,6 +8,8 @@ For REST, `GET /repos/{owner}/{repo}/issues/{number}` supplies body, state, labe
 
 Read comments through `/repos/{owner}/{repo}/issues/{number}/comments`. This endpoint returns ascending IDs, accepts `since` for updated comments and page/per-page parameters (up to 100), and does not provide a descending-sort parameter. A first page is not the newest discussion. Use pagination, direct links, and available search to find relevant decisions. A refresh since the last read does not replace the initial decision context. Preserve comment URLs and distinguish edited/superseded proposals from agreement. See [issue operations](https://docs.github.com/en/rest/issues/issues) and [comment operations](https://docs.github.com/en/rest/issues/comments).
 
+Use existing parent and sub-issue links where exposed. Check both blocking and blocked-by relationships for relevant dependencies. A standalone issue needs no parent. Report missing relation access and use verified explicit links where available.
+
 ## Workflow mapping
 
 Discover configured labels and available native issue statuses before a transition. [Native statuses](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses) are in public preview and may be unavailable; [planning statuses](https://docs.github.com/en/rest/repos/planning-statuses) can enumerate them. Projects are optional. A tool may expose only open/closed state even when the provider supports more.
