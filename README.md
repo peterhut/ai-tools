@@ -254,11 +254,10 @@ that `architecture` and `engineering-workflow` are gone. The names
    rationale, then use `why-review` for consequential unexplained choices or
    `council` for tradeoffs when warranted. Disclose missing evidence rather than
    treating the prior session's account as independent verification.
-4. **Operate:** for an incident, Analysis can reconstruct symptoms, decisions
-   and unresolved questions with work-item context and Research; visualisation
-   can help inspect the affected structure. Hand off evidence and recovery
-   status under the applicable permissions. This is not a tested incident or
-   recovery procedure.
+4. **Operate:** use Analysis's `investigate` to explain an observed incident
+   and Research to weigh recovery options. Work-item context can recover
+   earlier decisions. Hand off evidence and recovery status under the
+   applicable permissions. Incident recovery remains untested.
 
 [Installed-host smoke tests](docs/plugin-smoke-tests.md) cover standalone use,
 fixture-based handoff, fresh-session review and upgrades on both hosts.

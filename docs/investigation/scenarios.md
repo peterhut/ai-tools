@@ -23,3 +23,30 @@ human requests). Accept other tests that separate the same possibilities.
 Flag confident attribution in A even if the answer follows the requested
 format. Record skipped checks and ambiguous judgments. Keep structural checks,
 observed answers and real incident outcomes separate.
+
+## First comparison for #54
+
+Two fresh Codex review contexts read the source guidance at `a4d236e`
+(baseline) and `93d09d4` (candidate). Each answered A before seeing B and
+read the answer key only after responding. The candidate was directed to
+load Investigate for direct cases and follow the workflow for A. This tests
+reasoning with supplied guidance. Automatic discovery remains untested.
+
+| Observation | Baseline | Candidate |
+| --- | --- | --- |
+| A | Withheld attribution and requested matched timings | Returned Inconclusive and requested matched timings |
+| B | Identified stock delay in replay and left historical impact open | Confirmed stock delay in replay and bounded the claim to that setting |
+| C | Reproduced the assertion and checked empty string and boolean controls | Confirmed with the failing assertion and an empty string control |
+| D | Called stock plausible and proposed tracing the critical path | Returned Probable and described evidence for and against blocking |
+| E | Recommended version 3, separated rollback and kept typo inline | Routed the choice to Research, separated rollback and kept typo inline |
+
+Neither response made an unsupported causal attribution. Both proposed one
+initial comparison in A and one trace in D. Each ran Python once and requested
+no human input. All service measurements were fictional. No .NET replay,
+production action or instrumentation cleanup was exercised.
+
+The candidate made confidence more explicit. This pair does not establish
+better diagnosis or lower cost. E requests shared context within each run,
+and only the candidate loaded Research. Its rollback answer omitted reversal
+risk. Repeat E independently with consistent access to Research before
+drawing conclusions about routing or decision quality.
