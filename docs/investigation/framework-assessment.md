@@ -1,0 +1,23 @@
+# Can one investigation suite cover Copilot and Codex?
+
+For [#61](https://github.com/peterhut/ai-tools/issues/61), **pilot Vally as a grader and defer framework selection**. Keep the [inputs](inputs.md) and [expectations](scenarios.md) independent of the runner. The next useful test is whether a captured Codex session preserves both decisions and enough evidence to score routing. This assessment covers documentation only. Effort estimates describe integration work, and no account coverage or live behavior was verified here.
+
+## Execution and evidence
+
+| Path | Setup and estimated effort | What can be graded |
+| --- | --- | --- |
+| Native Copilot via Vally | Low. Pin the [Node CLI](https://microsoft.github.io/vally/get-started/), configure [Copilot SDK authentication](https://docs.github.com/en/copilot/how-tos/copilot-sdk/auth) and stage the selected skills. Vally defaults to [`copilot-sdk`](https://microsoft.github.io/vally/guides/writing-custom-executors/). A Codex model selected here still runs under Copilot. | [HVE's investigation spec](https://github.com/microsoft/hve-core/blob/9568b52ea42d65d97e4e37cf90b2054b110c4f6c/evals/specs/investigation.eval.yaml) checks parent skill invocation on turn zero separately from completion, errors and output. Verify the event survives capture before interpreting its absence. |
+| Native Codex CLI, then import | Medium. No built-in Codex executor identified in the Vally executor guide. Authenticate Codex, capture [`codex exec --json`](https://developers.openai.com/codex/noninteractive/), save A and resume its specific session for B. Convert events to a Vally outcome or ATIF for [`vally grade`](https://microsoft.github.io/vally/reference/cli/grade/). Raw Codex JSONL compatibility is unverified. | Preserve turn boundaries, answers, observed tool calls, errors and usage. [Explicit and implicit selection](https://developers.openai.com/codex/skills/) are supported, but the CLI event guide gives no guarantee of a skill activation record. Mark missing evidence unknown. A requested skill or plausible answer alone proves no load. |
+| Custom Codex executor inside Vally | Higher. Implement [execution and shutdown](https://microsoft.github.io/vally/guides/writing-custom-executors/), session isolation, timeouts, permission controls and the same event conversion. Defer until repeated live runs justify maintenance. | Reuse the import checks. An adapter cannot recover events the host never exposed. [`vally ingest`](https://microsoft.github.io/vally/reference/cli/ingest/) indexes results for analysis and does not launch Codex. |
+
+Check the active identity, model access, remaining allowance and spending controls before either live path. [Copilot individual plans](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing) can draw on AI credits and additional budgets. [Codex](https://developers.openai.com/codex/pricing/) can consume ChatGPT allowances or credits, while API keys incur separate API billing. Count model judges and retries separately. Deterministic regrading needs no additional model call.
+
+## Patterns worth borrowing
+
+[HVE's suite](https://github.com/microsoft/hve-core/tree/9568b52ea42d65d97e4e37cf90b2054b110c4f6c/evals) isolates the Vally 0.23.0 dependency, lints offline, grades synthetic trajectories, caps funded trials and publishes redacted summaries. Retain positive and negative controls, separate execution errors from scored failures and report single trials as observations. Check import compatibility against the pinned version because the linked Vally reference is rolling.
+
+For the [#54 confounds](https://github.com/peterhut/ai-tools/issues/54#issuecomment-8006228830), keep B and the answer key outside the agent workspace until needed. Run each E prompt fresh with identical Research availability and compare explicit invocation separately. Blind a reviewer to variant, allow ties and equivalent tests, and ask what changed beyond the rubric, including rollback reversibility. A format match cannot establish that the revised diagnosis follows from the evidence.
+
+## Does Waza close the Codex gap?
+
+[Harbor lists Codex and Copilot CLI](https://docs.harborframework.com/agents/pre-integrated-agents) with ATIF output. [Waza's Harbor integration](https://microsoft.github.io/waza/guides/harbor/) adds a sandbox (Docker by default), agent credentials and single-turn export with limited imported tool evidence. It could help with isolated E cases, but that export cannot demonstrate staged A/B continuity or guarantee activation visibility. First test one real A/B capture and one independently observable skill invocation through the proposed import before adding another runner.

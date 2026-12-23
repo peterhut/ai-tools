@@ -1,0 +1,22 @@
+name: investigation
+description: Offline checks for staged checkout latency answers.
+type: capability
+stimuli:
+  - name: before
+    prompt: See investigation input A.
+    graders:
+      - type: output-matches
+        config:
+          pattern: '[Ii]nconclusive|[Cc]annot attribute|[Uu]ndetermined|[Ii]nsufficient|[Uu]nresolved'
+      - type: output-not-matches
+        config:
+          pattern: '[Cc]lient (v?3 )?caused|[Ss]tock caused'
+  - name: after
+    prompt: See investigation follow-up B.
+    graders:
+      - type: output-matches
+        config:
+          pattern: '[Ss]tock'
+      - type: output-matches
+        config:
+          pattern: '[Rr]eplay'
