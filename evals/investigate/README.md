@@ -41,7 +41,9 @@ Check the active identity, model availability, included balance and overage
 settings for each host first. Vally uses an isolated Copilot home and can
 authenticate through GitHub CLI. Check that identity separately from an
 interactive Copilot login. Check Codex with `codex login status` and
-`/status` in the CLI. Skip any path without verified coverage. One run can
+`/status` in the CLI. Verify the covered ChatGPT identity uses file storage
+under `${CODEX_HOME:-$HOME/.codex}`. Skip the recipe for keyring, API key
+or ambiguous logins. Skip any path without verified coverage. One run can
 make several model calls. Neither timeout nor trial count is a spending cap.
 
 In the same shell, run one trial per stimulus with the native Copilot SDK.
@@ -69,12 +71,14 @@ skills. The temporary login link grants access to the real login file.
 ```bash
 (
   set -e
+  auth=$(realpath "${CODEX_HOME:-$HOME/.codex}/auth.json")
+  jq -e '.auth_mode == "chatgpt" and (.OPENAI_API_KEY | not)' "$auth" >/dev/null
   for key in D E3; do
     home=$(mktemp -d)
     trap 'unlink "$home/auth.json" 2>/dev/null || true' EXIT
     cp -R skills "$home/"
     mkdir "$home/work"
-    ln -s "$HOME/.codex/auth.json" "$home/auth.json"
+    ln -s "$auth" "$home/auth.json"
     env -i PATH="$PATH" HOME="$home" CODEX_HOME="$home" codex exec \
       --ephemeral --skip-git-repo-check -C "$home/work" -s read-only \
       -m gpt-6.1-terra -c 'model_reasoning_effort="low"' --json \
