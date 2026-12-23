@@ -16,7 +16,7 @@ This repository currently contains:
 ├── .agents/plugins/marketplace.json       # Repo-local Codex marketplace
 ├── .github/plugin/marketplace.json         # Repo-local Copilot CLI marketplace
 ├── plugins/
-│   ├── analysis/                           # Refine proposed changes
+│   ├── analysis/                           # Refine changes and diagnose failures
 │   ├── development/                        # Implement and verify changes
 │   ├── review/                             # Assess decisions and tradeoffs
 │   ├── core/                               # Coordinate work and share context
@@ -126,7 +126,7 @@ one incident.
 
 | Plugin | Skills | Contribution |
 | --- | --- | --- |
-| [analysis](#analysis) | `adaptive-refinement` | Clarify a need and hand off agreed requirements |
+| [analysis](#analysis) | `adaptive-refinement`, `investigate` | Clarify requirements or explain unexpected behaviour |
 | [development](#development) | `adaptive-implementation` | Design, implement, verify and deliver a change |
 | [review](#review) | `assess-maintainability`, `why-review`, `council` | Independently assess a codebase or change |
 | Operations (planned) | No package yet | Verify releases, diagnose incidents and confirm recovery |
@@ -254,11 +254,10 @@ that `architecture` and `engineering-workflow` are gone. The names
    rationale, then use `why-review` for consequential unexplained choices or
    `council` for tradeoffs when warranted. Disclose missing evidence rather than
    treating the prior session's account as independent verification.
-4. **Operate:** for an incident, Analysis can reconstruct symptoms, decisions
-   and unresolved questions with work-item context and Research; visualisation
-   can help inspect the affected structure. Hand off evidence and recovery
-   status under the applicable permissions. This is not a tested incident or
-   recovery procedure.
+4. **Operate:** use Analysis's `investigate` to explain an observed incident
+   and Research to weigh recovery options. Work-item context can recover
+   earlier decisions. Hand off evidence and recovery status under the
+   applicable permissions. Incident recovery remains untested.
 
 [Installed-host smoke tests](docs/plugin-smoke-tests.md) cover standalone use,
 fixture-based handoff, fresh-session review and upgrades on both hosts.
@@ -355,6 +354,12 @@ See the [design](docs/adaptive-refinement/design.md),
 [validation scenarios](docs/adaptive-refinement/scenarios.md), and
 [Microsoft 365 and Teams assessment](docs/adaptive-refinement/host-compatibility.md).
 
+Use [`investigate`](plugins/analysis/skills/investigate/SKILL.md) to explain
+a failure, from a local bug to an incident. Invoke `$analysis:investigate`
+in Codex or `/analysis:investigate` in Copilot. For a choice between options,
+use read-only [research](plugins/knowledge/skills/research/SKILL.md).
+See the [investigation replay cases](docs/investigation/scenarios.md).
+
 ### `development`
 
 Invoke [`adaptive-implementation`](plugins/development/skills/adaptive-implementation/SKILL.md)
@@ -364,6 +369,8 @@ integrated change, and runs one feature retrospective. Confirm PR or local
 delivery during alignment. The planning council needs independent reviewer
 contexts, and parallel implementation needs isolated checkouts.
 
+Install Analysis alongside Development for investigation of unexplained
+failures. Without it, the workflow discloses the gap and uses bounded checks.
 Use `$development:adaptive-implementation` in Codex or
 `/development:adaptive-implementation` in Copilot.
 See the [workflow scenarios](docs/adaptive-implementation/scenarios.md) and

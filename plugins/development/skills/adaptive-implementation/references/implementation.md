@@ -15,3 +15,21 @@ For tracked work with the shared context skill available, refresh relevant requi
 Use commits needed to carry integrated work between isolated checkouts within agreed scope. Protect unrelated user edits, and keep source worktrees intact. Remove coordinator-owned temporary checkouts only after their work is safely integrated or accounted for.
 
 Correct a slice that departs from an already settled requirement. Reopen the choice with the user only if correcting it would change a material premise or the aligned scope.
+
+## Investigation during delivery
+
+At any stage, invoke the separately installed Analysis skill `investigate`
+for the triggers in the main workflow. Pass the discrepancy, environment,
+prior attempts and results, evidence, budget and authorized checks. Keep
+obvious typos and simple compiler errors inline. If the skill is unavailable,
+say so and use a bounded local check within existing permissions. Compare
+predictions against observations and state what remains unknown.
+
+Resume with the evidence and one outcome. For **Confirmed**, verify the
+mechanism applies here before implementing an in-scope fix. For **Probable**
+(a supported lead with material uncertainty) or **Inconclusive** (no
+distinguishing evidence), use the next discriminating check or report the
+gap before proceeding with dependent work. Continue unaffected work.
+Keep decisions such as rollback separate from diagnosis. The finding grants
+no remediation, deployment or incident closure authority. Reverify any fix
+against the original symptom and the agreed acceptance checks.

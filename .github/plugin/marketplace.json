@@ -7,7 +7,7 @@
     {
       "name": "analysis",
       "source": "plugins/analysis",
-      "description": "Investigate proposed changes, agree on requirements and hand off open design decisions."
+      "description": "Refine proposed changes, agree on requirements and diagnose unexpected behaviour."
     },
     {
       "name": "development",
