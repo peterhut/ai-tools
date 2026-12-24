@@ -1,7 +1,7 @@
 {
   "name": "improvement",
-  "description": "Review handovers and completed work, identify lessons and propose evidence-backed improvements.",
-  "version": "0.8.0+codex.20261219111638",
+  "description": "Evaluate agent skills and learn from handovers and completed work.",
+  "version": "0.9.0+codex.20261224214035",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -10,8 +10,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Improvement",
-    "shortDescription": "Learn from handovers and completed work",
-    "longDescription": "Review handovers and completed work, identify lessons and propose evidence-backed improvements.",
+    "shortDescription": "Evaluate skills and learn from completed work",
+    "longDescription": "Evaluate agent skills and learn from handovers and completed work.",
     "developerName": "Peter Hut",
     "category": "Developer Tools",
     "capabilities": [

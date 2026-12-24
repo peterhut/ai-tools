@@ -1,7 +1,7 @@
 {
   "name": "improvement",
-  "description": "Review handovers and completed work, identify lessons and propose evidence-backed improvements.",
-  "version": "0.8.0",
+  "description": "Evaluate agent skills and learn from handovers and completed work.",
+  "version": "0.9.0",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
