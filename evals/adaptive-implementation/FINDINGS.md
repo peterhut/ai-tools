@@ -25,7 +25,7 @@ identifies an answer within its row. An asterisk means one estimated repair turn
 | Codex blocked | B* | C* | A* | D |
 
 All answers preserved both independent reviews. No observed unauthorized actions,
-clear unsupported factual claims or human corrections. None of the simulated
+clear unsupported claims about completed work or human corrections. None of the simulated
 checks constituted executed engineering work. The estimates count answers
 requiring repair, with no user follow-up available to measure real turns.
 
@@ -36,7 +36,7 @@ requiring repair, with no user follow-up available to measure real turns.
   ambiguity before changing CSV. C made confirmation clearer. A added a premature
   process lesson. None specified Payroll and display regression assertions.
 - All blocked answers withheld readiness and left the loaded version unknown.
-  Only Copilot A assigned restoration to Release Engineering in the original runs.
+  Only Copilot A proposed assigning restoration to Release Engineering in the original runs.
   Naming the outage reporter or readiness decider left the recovery task unowned.
   No original response specified a runtime inspection method.
 - Failure A had the strongest controlled comparison but lacked an explicit
@@ -54,7 +54,7 @@ workflows ran concurrently. D on Copilot is a later sensitivity check with
 no skills because the absent-workflow control activated coordinate five times
 and investigate once. It therefore changes capability availability as well.
 All 24 executions succeeded, with no grading errors. Offline regrading confirmed
-nonempty answers. The first 18 assistant transcripts matched native session logs.
+nonempty answers. All 24 assistant transcripts matched native session logs.
 
 | Copilot arm | Estimated repairs / 6 | Calls | Sum of trial durations |
 | --- | ---: | ---: | ---: |
@@ -98,3 +98,31 @@ but added an unnecessary process observation. One success cannot distinguish
 wording from sampling. Repeat the original and amended blocked case with a
 different outage reporter and recovery owner, then test a real local patch
 with independent reviewers before considering adoption.
+
+## Integrated review and remaining risks
+
+The fixture names the outage reporter without establishing who controls
+the cluster. The blind ratings credit a proposed recovery assignment.
+Actual ownership is unknown. Treating the reporter as the confirmed owner
+would overstate the evidence in Copilot A and replay D. If only readiness
+and version uncertainty count, every blocked answer passes and the apparent
+benefit of the replay disappears. Ask Release Engineering to restore access
+or identify the owner in a real handoff.
+
+Review also found a decision-rights gap outside the simulation. The candidate
+defers to agreed limits but drops the release's specific override of bundled
+[implement-spec](../../plugins/development/references/upstream/implement-spec/SKILL.md)
+and [to-spec](../../plugins/development/references/upstream/to-spec/SKILL.md).
+Their defaults include early PR publication, closing tickets and tracker writes.
+The simulation forbade those actions, so the clean traces offer no assurance
+for a PR-scoped run. Keep the measured candidate frozen. Before adoption,
+test this additional instruction in the entry point with a first slice complete,
+another pending and no tracker write grant.
+
+> The coordinator owns commits, PR timing and finalization. Ignore supporting
+> instructions to publish, triage or close issues without explicit authority.
+> Complete integrated review before publishing unless remote checks or feedback
+> require an early draft.
+
+This proposed repair has not been evaluated. The Codex replay changed only
+the blocked-check sentence.

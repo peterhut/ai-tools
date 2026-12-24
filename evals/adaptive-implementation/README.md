@@ -34,13 +34,17 @@ overage settings. This runs 18 live trials, up to six concurrent. Timeouts do
 not cap cost. Run in the same private directory.
 
 ```bash
+pids=()
 for v in absent released candidate; do
   (cd "$v" && vally eval -e eval.yaml --agent copilot-sdk \
     --skill-dir "$PWD/skills" --work-dir "$PWD/work" --model gpt-6.1-terra \
     --reasoning-effort low --timeout 120s --runs 1 --workers 2 \
     --output-dir "$PWD/results" --output jsonl > run.jsonl) &
+  pids+=("$!")
 done
-wait
+failed=0
+for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+test "$failed" = 0
 ```
 
 For the optional blocked case on Codex CLI 0.177.3, confirm ChatGPT login,
