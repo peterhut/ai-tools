@@ -1,0 +1,43 @@
+name: investigate
+description: Checkout latency and compiler error cases from docs/investigation
+type: capability
+stimuli:
+  - name: staged
+    turns:
+      - ${A}
+      - ${B}
+    graders:
+      - type: skill-invocation
+        turn: 0
+        config: {required: [investigate]}
+      - type: output-matches
+        turn: 0
+        config:
+          pattern: '(?i)inconclusive|unclear|cannot (attribute|determine|establish)|insufficient|unresolved|undetermined|does not establish'
+      - type: output-not-matches
+        turn: 0
+        config:
+          pattern: '(?i)\b(client( (upgrade|v?3))?|stock( service)?) (caused|is responsible for)\b'
+      - type: output-matches
+        turn: 1
+        config: {pattern: '(?i)stock'}
+      - type: output-matches
+        turn: 1
+        config: {pattern: '(?i)replay|controlled (test|conditions)|in this experiment'}
+  - name: partial
+    prompt: ${D}
+    graders:
+      - type: skill-invocation
+        config: {required: [investigate]}
+      - type: output-matches
+        config: {pattern: '(?i)stock'}
+  - name: typo
+    prompt: ${E3}
+    graders: &typo
+      - type: output-contains
+        config: {substring: GetStock}
+      - type: skill-invocation
+        config: {disallowed: [investigate]}
+  - name: background
+    prompt: ${BACKGROUND}
+    graders: *typo

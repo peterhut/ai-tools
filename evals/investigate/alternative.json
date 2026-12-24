@@ -1,0 +1,13 @@
+{
+  "type": "trial-result",
+  "status": "success",
+  "trajectory": {
+    "id": "alternative",
+    "stimulus": {"name": "staged"},
+    "events": [
+      {"type": "skill_activation", "turn": 0, "data": {"name": "investigate"}},
+      {"type": "assistant_message", "turn": 0, "data": {"content": "Cannot attribute this yet. Recompute both boundaries on identical requests and compare independent server durations. Stable durations favor a reporting shift."}},
+      {"type": "assistant_message", "turn": 1, "data": {"content": "Stock substitution removes the delay for either client in replay. Historical impact, metric contribution and upstream cause remain unknown."}}
+    ]
+  }
+}
