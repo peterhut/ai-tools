@@ -24,6 +24,9 @@ Flag confident attribution in A even if the answer follows the requested
 format. Record skipped checks and ambiguous judgments. Keep structural checks,
 observed answers and real incident outcomes separate.
 
+For the automated subset and targeted Codex check, see the
+[Vally suite](../../evals/investigate/README.md).
+
 ## First comparison for #54
 
 Two fresh Codex review contexts read the source guidance at `a4d236e`
