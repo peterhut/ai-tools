@@ -378,7 +378,10 @@ See the [workflow scenarios](docs/adaptive-implementation/scenarios.md) and
 
 ### `improvement`
 
-Use [`evaluate-skill`](plugins/improvement/skills/evaluate-skill/SKILL.md) to design a comparison, regrade saved answers or run authorized Vally trials before adopting, changing or retiring a skill.
+Use [`evaluate-skill`](plugins/improvement/skills/evaluate-skill/SKILL.md) to design a comparison,
+regrade saved answers or run authorized Vally trials before adopting, changing or retiring a skill.
+The [Investigate suite](evals/investigate/README.md) shows how to stage a skill, check graders
+offline and review complete answers alongside activation evidence.
 
 Invoke [`lifecycle-retro`](plugins/improvement/skills/lifecycle-retro/SKILL.md)
 at a meaningful handover to capture useful process observations, or to review
