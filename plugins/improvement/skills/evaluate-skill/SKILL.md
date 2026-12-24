@@ -19,7 +19,8 @@ Reuse the target repository's scenarios and setup. For an important gap, propose
 
 Use GitHub Copilot via Vally by default. Check the installed command's `--help` for flags. Confirm account, allowance, model, tools and execution limits before live runs or model grading.
 
-- `vally lint -e eval.yaml` checks the spec. Use `vally eval -e eval.yaml --agent copilot-sdk --output jsonl > run.jsonl` from the prepared workspace with the intended skills staged and repository run limits applied.
+- `vally lint -e eval.yaml` checks the spec.
+- For skills staged under `skills/`, run `vally eval -e eval.yaml --agent copilot-sdk --skill-dir "$PWD/skills" --output jsonl > run.jsonl` with the repository's run limits. Omit `--skill-dir` if `agent_environment.skills` already declares all intended skills.
 - Recheck saved trials with `vally grade -e eval.yaml --output jsonl < run.jsonl`. Deterministic graders can run offline. Check execution status before interpreting failed assertions.
 - Use `vally experiment` for controlled variants or `vally compare` for compatible runs. Compare absent, released and candidate guidance where relevant. Match inputs, tools, authority, model and host settings. Use Codex selectively to probe portability.
 
