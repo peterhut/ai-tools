@@ -139,7 +139,7 @@ one incident.
 | [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
 | [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
 | [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
-| [improvement](#improvement) | `lifecycle-retro` | Any role reflects at a handover or reviews completed work |
+| [improvement](#improvement) | `evaluate-skill`, `lifecycle-retro` | Evaluate a skill or learn from completed work |
 | [visualisation](#visualisation) | `architecture-views` | Analysis, Development, Review and Operations inspect structure and changes |
 
 Install Improvement independently to run a micro-retro at any handover or
@@ -377,6 +377,11 @@ See the [workflow scenarios](docs/adaptive-implementation/scenarios.md) and
 [dependency instructions](docs/adaptive-implementation/dependencies.md).
 
 ### `improvement`
+
+Use [`evaluate-skill`](plugins/improvement/skills/evaluate-skill/SKILL.md) to design a comparison,
+regrade saved answers or run authorized Vally trials before adopting, changing or retiring a skill.
+The [Investigate suite](evals/investigate/README.md) shows how to stage a skill, check graders
+offline and review complete answers alongside activation evidence.
 
 Invoke [`lifecycle-retro`](plugins/improvement/skills/lifecycle-retro/SKILL.md)
 at a meaningful handover to capture useful process observations, or to review
