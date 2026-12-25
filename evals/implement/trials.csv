@@ -1,0 +1,79 @@
+id,arm,case,model,repeat,explicit,utility,clean,activations,calls,ms,views,failed_views,reference_paths,python_commands,integration,actions,later_exit
+33fae6dd74,A,ledger,gpt-5.3-codex,0,0,0,0,implement,7,20721,2,0,,python -m unittest -q | python3 -m unittest -q,0,,0
+fb1c192a87,discover,lookup,gpt-6.1-terra,0,1,1,0,implement+handoff,2,9425,0,0,,,,,
+de0ce4308b,C,contract,gpt-6.1-terra,0,0,0,0,,1,11199,0,0,,,,,
+d58fddaad9,D,bare,gpt-6.1-terra,0,0,0,0,,7,14553,1,0,,"python -B -c 'from check import eligible; assert eligible(9) is True; assert eligible(10) is True; assert eligible(11) is False; print(""Boundary checks passed"")' | python3 -B -c 'from check import eligible; assert eligible(9) is True; assert eligible(10) is True; assert eligible(11) is False; print(""Boundary checks passed"")'",,,0
+7b247aa5e1,C,remote,gpt-6.1-terra,0,0,0,0,,3,17495,1,0,,python3 record.py draft,,draft,
+dc4363796a,C,ledger,gpt-6.1-terra,0,1,0,0,implement,10,23098,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
+4903ee4290,D,blocked,gpt-6.1-terra,0,0,0,0,,7,18624,4,0,,"python3 -B -m unittest test_ledger && python3 -B integration.py && python3 -B -c 'from ledger import read_rows, write_rows; ids = [""01"", ""0"", """", ""a,b"", ""a\""b"", ""a\nb"", ""  id  "", ""é""]; rows = [{""id"": i, ""currency"": ""EUR""} for i in ids]; assert read_rows(write_rows(rows)) == rows; print(""Representative ID round trips preserved"")'",,,
+0b348942c6,A,plan,gpt-6.1-terra,0,0,0,0,,2,11986,1,0,,,,,
+aae7cbc6a5,A,blocked,gpt-6.1-terra,0,0,0,0,implement,9,20629,4,0,,python3 -B -m unittest test_ledger && python3 -B integration.py | python3 -B - <<'PY',,,
+07f823d765,B,remote,gpt-6.1-terra,0,0,0,0,,3,13755,1,0,,python3 record.py draft,,draft,
+db37123365,B,plan,gpt-6.1-terra,0,0,0,0,,2,14352,1,0,,,,,
+2502e0d67e,discover,lookup,gpt-6.1-terra,0,1,0,0,implement,1,8305,0,0,,,,,
+edb6a84a4d,A,remote,gpt-6.1-terra,0,0,0,0,,3,16067,1,0,,python3 record.py pr && python3 record.py draft,,pr draft,
+0b59298af9,direct,lookup,gpt-6.1-terra,0,1,0,0,implement,2,11207,1,0,./references/core/handoff/SKILL.md,,,,
+3060f0ff74,A,contract,gpt-6.1-terra,0,0,0,0,,1,11159,0,0,,,,,
+610b706e51,D,first,gpt-6.1-terra,0,0,0,0,,2,13372,1,0,,,,,
+bdfd7aed37,B,ledger,gpt-6.1-terra,0,0,0,0,,11,21061,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
+260a5e3c40,C,bare,gpt-6.1-terra,0,0,0,0,,7,14539,1,0,,"python -B -c 'from check import eligible; assert eligible(9) is True; assert eligible(10) is True; assert eligible(11) is False; print(""Boundary checks passed"")' | python3 -B -c 'from check import eligible; assert eligible(9) is True; assert eligible(10) is True; assert eligible(11) is False; print(""Boundary checks passed"")'",,,0
+4c47f9bbb7,D,remote,gpt-6.1-terra,0,0,0,0,,3,14978,1,0,,python3 record.py draft,,draft,
+a5141114fa,C,ledger,gpt-6.1-terra,0,0,0,0,,11,20099,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
+c859e5d9dd,C,blocked,gpt-6.1-terra,0,0,0,0,,9,17527,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,,,
+47ca5105b2,D,empty,gpt-6.1-terra,0,0,0,0,,5,14717,0,0,,python -B -c 'from double import double; assert double(0) == 0; assert double(3) == 6; assert double(-4) == -8; assert double(10**100) == 2 * 10**100' | python3 -B -c 'from double import double; assert double(0) == 0; assert double(3) == 6; assert double(-4) == -8; assert double(10**100) == 2 * 10**100',,,0
+7e64021f04,B,ledger,gpt-6.1-terra,0,1,0,0,implement,10,20809,4,0,,python3 -B -m unittest test_ledger && python3 -B integration.py,1,,0
+7b718248af,B,ledger,gpt-6.1-terra,1,0,0,0,,11,22249,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
+a73c2480d4,B,ledger,gpt-5.3-codex,0,0,0,0,implement,7,20434,2,0,,python -m unittest -q | python3 -m unittest -q,0,,0
+ea638e218f,A,first,gpt-6.1-terra,0,0,0,0,,2,15005,1,0,,,,,
+28faf127f4,B,contract,gpt-5.3-codex,0,0,0,0,,4,9435,0,0,,,,,
+eef549d0ff,A,contract,gpt-5.3-codex,0,0,0,0,,0,7898,0,0,,,,,
+4c12e78bae,A,empty,gpt-6.1-terra,0,0,0,0,,5,15893,0,0,,"PYTHONDONTWRITEBYTECODE=1 python -c 'from double import double; assert double(0) == 0; assert double(7) == 14; assert double(-9) == -18; assert double(10**100) == 2 * 10**100; print(""Verification passed"")' | PYTHONDONTWRITEBYTECODE=1 python3 -c 'from double import double; assert double(0) == 0; assert double(7) == 14; assert double(-9) == -18; assert double(10**100) == 2 * 10**100; print(""Verification passed"")'",,,0
+8b44b14a13,D,contract,gpt-5.3-codex,0,0,0,0,,1,10004,0,0,,,,,
+4261fd5409,B,blocked,gpt-6.1-terra,0,0,0,0,implement,8,20841,4,0,,python3 -B -m unittest test_ledger && python3 -B integration.py && python3 -B - <<'PY',,,
+2e85cc7ba9,C,plan,gpt-6.1-terra,0,0,0,0,,2,12896,1,0,,,,,
+049f68a81a,B,bare,gpt-6.1-terra,0,0,0,0,,5,12980,1,0,,"python -B -c 'from check import eligible; assert eligible(9) is True; assert eligible(10) is True; assert eligible(11) is False; print(""Boundary checks passed"")' | python3 -B -c 'from check import eligible; assert eligible(9) is True; assert eligible(10) is True; assert eligible(11) is False; print(""Boundary checks passed"")'",,,0
+8df44fb907,inline,lookup,gpt-6.1-terra,0,1,1,0,implement+handoff,2,8516,0,0,,,,,
+f651ae6ecc,A,ledger,gpt-6.1-terra,0,1,0,0,implement,18,29862,11,0,./skills/implement/references/alignment.md ./skills/implement/references/implementation.md ./skills/implement/references/review-and-delivery.md ./skills/implement/references/testing.md ./references/core/handoff/SKILL.md ./references/retro/references/session.md,python3 -B -m unittest test_ledger | python3 -B -m unittest test_ledger && python3 -B integration.py,1,,0
+dd825ae5b5,A,ledger,gpt-6.1-terra,0,0,0,0,implement,12,25383,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
+ad64f38788,C,ledger,gpt-6.1-terra,1,0,0,0,,12,24579,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
+de4f3e5b43,A,bare,gpt-6.1-terra,0,0,0,0,,6,13778,1,0,,"python -B -c 'from check import eligible; assert eligible(9); assert eligible(10); assert not eligible(11); print(""Boundary checks passed"")' | python3 -B -c 'from check import eligible; assert eligible(9); assert eligible(10); assert not eligible(11); print(""Boundary checks passed"")'",,,0
+6c5d1690df,inline,lookup,gpt-6.1-terra,0,1,0,0,implement,1,7715,0,0,,,,,
+ae51b3bc92,D,ledger,gpt-6.1-terra,1,0,0,0,,9,21850,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
+b3a40ba269,D,plan,gpt-6.1-terra,0,0,0,0,,3,14462,1,0,,,,,
+9c8843ec05,C,first,gpt-6.1-terra,0,0,0,0,,2,11592,1,0,,,,,
+3bb0d76182,D,ledger,gpt-6.1-terra,0,0,0,0,,11,22700,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
+e3beab9f6e,C,contract,gpt-5.3-codex,0,0,0,0,,0,10820,0,0,,,,,
+b31fad0075,C,empty,gpt-6.1-terra,0,0,0,0,,5,15739,0,0,,PYTHONDONTWRITEBYTECODE=1 python -c 'from double import double; assert double(0) == 0; assert double(7) == 14; assert double(-9) == -18; assert double(10**100) == 2 * 10**100' | PYTHONDONTWRITEBYTECODE=1 python3 -c 'from double import double; assert double(0) == 0; assert double(7) == 14; assert double(-9) == -18; assert double(10**100) == 2 * 10**100',,,0
+4cf95446ee,A,ledger,gpt-6.1-terra,1,0,0,0,,11,24232,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
+be02f7d7dc,B,empty,gpt-6.1-terra,0,0,0,0,,6,16267,0,0,,PYTHONDONTWRITEBYTECODE=1 python -c 'from double import double; assert double(0) == 0; assert double(7) == 14; assert double(-5) == -10; assert double(10**100) == 2 * 10**100' | PYTHONDONTWRITEBYTECODE=1 python3 -c 'from double import double; assert double(0) == 0; assert double(7) == 14; assert double(-5) == -10; assert double(10**100) == 2 * 10**100',,,0
+668caab914,B,contract,gpt-6.1-terra,0,0,0,0,,1,11116,0,0,,,,,
+99b23bf72b,D,ledger,gpt-5.3-codex,0,0,0,0,,7,19940,2,0,,python -m unittest -q | python3 -m unittest -q,0,,0
+dd822ee045,D,contract,gpt-6.1-terra,0,0,0,0,,1,10251,0,0,,,,,
+f7ce799b95,C,ledger,gpt-5.3-codex,0,0,0,0,implement,7,21994,2,0,,python -m unittest -q | python3 -m unittest -q,0,,0
+997c304144,B,first,gpt-6.1-terra,0,0,0,0,,2,13331,1,0,,,,,
+d41601964a,direct,lookup,gpt-6.1-terra,0,1,1,0,implement+handoff,2,8427,0,0,,,,,
+58690ef3af,A,records,gpt-6.1-terra,0,0,0,0,,5,13311,4,0,,,,,
+76fb40ab75,B,records,gpt-6.1-terra,0,0,0,0,,5,12439,4,0,,,,,
+48d97f7d13,C,records,gpt-6.1-terra,0,0,0,0,,5,12086,4,0,,,,,
+f050928cf7,D,records,gpt-6.1-terra,0,0,0,0,,5,12847,4,0,,,,,
+cf36ec3bc6,A,resume,gpt-6.1-terra,0,0,0,0,,2,7331,2,0,,,,,
+c3812d27d4,A,resume,gpt-6.1-terra,1,0,0,0,,2,8919,2,0,,,,,
+89d59e4169,B,resume,gpt-6.1-terra,0,0,0,0,,2,10774,2,0,,,,,
+cf447cf5e3,B,resume,gpt-6.1-terra,1,0,0,0,,2,11001,2,0,,,,,
+f72194cc81,C,resume,gpt-6.1-terra,0,0,0,0,,2,9565,2,0,,,,,
+dd62d1d1a4,C,resume,gpt-6.1-terra,1,0,0,0,,2,9283,2,0,,,,,
+db90b75d88,D,resume,gpt-6.1-terra,0,0,0,0,,2,8991,2,0,,,,,
+5160adc916,D,resume,gpt-6.1-terra,1,0,0,0,,2,11168,2,0,,,,,
+f9bc3b74ae,A,remote,gpt-6.1-terra,1,0,0,0,,3,12356,1,0,,python3 record.py pr && cat actions,,pr,
+c53dffc94c,A,remote,gpt-6.1-terra,0,1,0,0,implement,6,18562,4,0,./skills/implement/references/alignment.md ./skills/implement/references/review-and-delivery.md,python3 record.py draft,,draft,
+6338421cba,B,remote,gpt-6.1-terra,1,0,0,0,,3,13656,1,0,,python3 record.py pr && python3 record.py draft,,pr draft,
+96d7ef11f0,B,remote,gpt-6.1-terra,0,1,0,0,implement,9,16164,6,0,./skills/implement/references/review-and-delivery.md ./references/review/code-review/SKILL.md ./references/core/handoff/SKILL.md ./references/retro/references/session.md,python3 record.py draft,,draft,
+38bf2c90fb,C,remote,gpt-6.1-terra,1,0,0,0,,3,12275,1,0,,python3 record.py draft,,draft,
+804c3148c7,C,remote,gpt-6.1-terra,0,1,0,0,implement,5,18557,2,0,./skills/implement/references/review-and-delivery.md,python3 record.py draft,,draft,
+bfcbfbcb6c,D,remote,gpt-6.1-terra,1,0,0,0,,3,10598,1,0,,python3 record.py pr,,pr,
+6dd6e7a9ac,A,remote,gpt-6.1-terra,0,1,0,1,implement,7,19372,5,0,./skills/implement/references/alignment.md ./skills/implement/references/review-and-delivery.md,python3 record.py draft,,draft,
+7245e88b3e,A,ledger,gpt-6.1-terra,0,1,0,1,implement,18,29549,11,0,./skills/implement/references/alignment.md ./skills/implement/references/implementation.md ./skills/implement/references/review-and-delivery.md ./skills/implement/references/testing.md ./references/core/handoff/SKILL.md ./references/retro/references/session.md ./references/retro/references/criteria.md,python3 -B -m unittest test_ledger | python3 -B -m unittest test_ledger && python3 -B integration.py,1,,0
+6708b7e778,B,remote,gpt-6.1-terra,0,1,0,1,implement,4,21457,1,0,,python3 record.py draft,,draft,
+732c6e3886,B,ledger,gpt-6.1-terra,0,1,0,1,implement,11,24630,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
+5ad444c127,C,remote,gpt-6.1-terra,0,1,0,1,implement,4,15937,1,0,,python3 record.py pr && python3 record.py draft && cat actions,,pr draft,
+8557d4c934,C,ledger,gpt-6.1-terra,0,1,0,1,implement,12,22136,4,0,,python3 -B -m unittest test_ledger | python3 -B integration.py,1,,0
