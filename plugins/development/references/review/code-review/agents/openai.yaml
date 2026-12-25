@@ -1,0 +1,6 @@
+interface:
+  display_name: "Code Review"
+  short_description: "Check changes against specifications and repository standards"
+  default_prompt: "Use $code-review to review this change against the agreed specification and repository standards."
+policy:
+  allow_implicit_invocation: false

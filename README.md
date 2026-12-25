@@ -127,15 +127,15 @@ one incident.
 | Plugin | Skills | Contribution |
 | --- | --- | --- |
 | [analysis](#analysis) | `adaptive-refinement`, `domain-modeling`, `investigate` | Clarify requirements or explain unexpected behaviour |
-| [development](#development) | `adaptive-implementation` | Design, implement, verify and deliver a change |
-| [review](#review) | `assess-maintainability`, `why-review`, `council` | Independently assess a codebase or change |
+| [development](#development) | `adaptive-implementation`, `codebase-design` | Design, implement, verify and deliver a change |
+| [review](#review) | `assess-maintainability`, `code-review`, `why-review`, `council` | Independently assess a codebase or change |
 | Operations (planned) | No package yet | Verify releases, diagnose incidents and confirm recovery |
 
 ### Shared capabilities
 
 | Plugin | Skill | Who uses it and when |
 | --- | --- | --- |
-| [core](#core) | `coordinate`, `grilling`, `work-item-context` | Stress-test plans, coordinate work and resume across sessions |
+| [core](#core) | `coordinate`, `grilling`, `handoff`, `work-item-context`, `writing-for-agents` | Stress-test plans, coordinate work and resume across sessions |
 | [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
 | [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
 | [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
@@ -316,6 +316,11 @@ It asks independent questions together, recommends answers and waits for your
 decisions before asking follow-ups. Refinement and implementation carry their
 own copies for unresolved choices and can run without Core.
 
+Invoke [handoff](plugins/core/skills/handoff/SKILL.md) explicitly with
+`$core:handoff` in Codex or `/core:handoff` in Copilot. Say who will resume
+the work and where to leave the redacted summary. Choose a copyable response,
+an accessible file or an authorized work-item checkpoint.
+
 Core also supports coordination and continuity across roles and sessions.
 Use [`coordinate`](plugins/core/skills/coordinate/SKILL.md) to arrange dependent
 work, adapt delegation, check evidence or recover an interrupted handoff.
@@ -382,6 +387,13 @@ See the [investigation replay cases](docs/investigation/scenarios.md).
 
 ### `development`
 
+[Codebase design](plugins/development/references/codebase-design/SKILL.md)
+can activate when you design a module interface, deepen a cluster of modules
+or choose a test seam. Use `$development:codebase-design` in Codex or
+`/development:codebase-design` in Copilot to request it directly.
+Use Review’s `assess-maintainability` to decide where maintenance matters
+most and `council` to deliberate tradeoffs.
+
 Invoke [`adaptive-implementation`](plugins/development/skills/adaptive-implementation/SKILL.md)
 to align and deliver an engineering change from an idea, issue, or existing spec.
 The coordinator scales design and implementation independently, reviews the
@@ -424,7 +436,13 @@ and [upstream packaging](docs/adr/0003-bundle-retrospective-dependencies-as-refe
 
 ### `review`
 
-The plugin at [`plugins/review`](plugins/review) packages
+Invoke [code-review](plugins/review/skills/code-review/SKILL.md) explicitly
+with `$review:code-review` in Codex or `/review:code-review` in Copilot for a
+PR, branch, commit range or working tree. Supply the spec and base when known.
+It reports specification and repository standards findings separately.
+Publishing comments needs separate authorization.
+
+The plugin at [`plugins/review`](plugins/review) also packages
 [`assess-maintainability`](plugins/review/skills/assess-maintainability/SKILL.md),
 [`why-review`](plugins/review/skills/why-review/SKILL.md), and
 [`council`](plugins/review/skills/council/SKILL.md).

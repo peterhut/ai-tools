@@ -1,7 +1,7 @@
 {
   "name": "core",
-  "description": "Stress-test plans, coordinate dependent work and recover scope, evidence and handoffs from GitHub or Azure DevOps.",
-  "version": "0.9.0+codex.20261225134646",
+  "description": "Stress-test plans, coordinate work, prepare handoffs and recover context from GitHub or Azure DevOps.",
+  "version": "0.10.0+codex.20261225154908",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "Core",
     "shortDescription": "Coordinate work and share context across sessions",
-    "longDescription": "Stress-test plans, coordinate dependent work and recover scope, evidence and handoffs from GitHub or Azure DevOps.",
+    "longDescription": "Stress-test plans, coordinate work, prepare handoffs and recover context from GitHub or Azure DevOps.",
     "developerName": "Peter Hut",
     "category": "Developer Tools",
     "capabilities": [

@@ -1,7 +1,7 @@
 {
   "name": "review",
-  "description": "Assess maintainability, surface unexplained implementation decisions, and evaluate design tradeoffs with an ATAM-inspired council.",
-  "version": "0.6.0+codex.20261219111637",
+  "description": "Review changes against specifications and repository standards, assess maintainability, investigate rationale and evaluate design tradeoffs.",
+  "version": "0.7.0+codex.20261225154908",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Review",
     "shortDescription": "Assess maintainability, decisions and tradeoffs",
-    "longDescription": "Investigate maintainability with Git evidence, surface consequential decisions whose rationale needs explanation, or convene a council to evaluate implemented quality-attribute tradeoffs and proportionality.",
+    "longDescription": "Review changes against specifications and repository standards, assess maintainability, investigate rationale and evaluate design tradeoffs.",
     "developerName": "Peter Hut",
     "category": "Developer Tools",
     "capabilities": [
