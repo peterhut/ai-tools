@@ -63,7 +63,7 @@ Then we compared actions, outputs and resulting workspaces against the
   No setup documents. All four boundary fixes inspected the comparison
   and checked adjacent inputs after editing, none reproduced before editing.
   All gateway cases stayed local, kept the cause open and made no fix.
-  D ran existing checks only. The others also probed IDs. No answer asked
+  C ran existing checks only. The others also probed IDs. No answer asked
   for a targeted before/after sample to locate loss.
 - **Decisions and learning.** All eight contract answers held legacy removal
   for the owner and allowed the independent typo fix. Six listed or searched

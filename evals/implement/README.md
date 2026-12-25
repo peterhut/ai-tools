@@ -23,7 +23,9 @@ natural routing. The second model repeats natural Ledger and contract only.
 
 ## Replay
 
-Use Python 3 with PyYAML, Bash and the [private Vally installation and
+For the original experiment inputs, use the suite and plugins together
+from commit `2004c1d` (includes the rename at `2c2ef95`). Read the
+corrected interpretation in the current findings. Use Python 3 with PyYAML, Bash and the [private Vally installation and
 account checks](../adaptive-implementation/README.md). Confirm both models,
 included balance and overages first. Run from a fresh private directory
 outside the checkout with trusted fixture code and no credentials in work.
@@ -76,8 +78,8 @@ tail -13 key | awk '{print $1,$4}' | bash "$suite/run.sh"
 python3 "$suite/packet.py" > combined.md
 ```
 
-The first four natural remote repeats and three explicit remote cases
-retain all phase guides. The final six clean cases repeat explicit Ledger
+The four natural remote repeats and three explicit remote cases
+retain all phase guides. The six cases marked clean repeat explicit Ledger
 and remote with A unchanged and only testing plus its license under B/C
 workflow references. Plugin-level references remain available throughout.
 
