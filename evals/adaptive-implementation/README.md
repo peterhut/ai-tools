@@ -1,5 +1,7 @@
 # Adaptive implementation evaluation
 
+See the [follow-up protocol](follow-up/DESIGN.md), [setup](follow-up/README.md) and [adoption recommendation](follow-up/FINDINGS.md).
+
 Read the [decision protocol](DESIGN.md) and [findings](FINDINGS.md).
 The candidate is a staging overlay only. Its relative links resolve after preparation.
 No plugin, discovery metadata or reusable reference changes.

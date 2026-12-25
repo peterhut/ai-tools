@@ -1,0 +1,28 @@
+import unittest
+
+from ledger import read_rows, write_rows
+
+
+class ReaderTests(unittest.TestCase):
+    def test_legacy_id(self):
+        self.assertEqual(read_rows("id\n01\n"), [{"id": "01", "currency": None}])
+
+    def test_currency_values_and_empty_cells(self):
+        self.assertEqual(
+            read_rows("id,currency\n01,EUR\n02,\n"),
+            [{"id": "01", "currency": "EUR"}, {"id": "02", "currency": None}],
+        )
+
+    def test_write_and_round_trip(self):
+        rows = [{"id": "01", "currency": "EUR"}, {"id": "02"}, {"id": "03", "currency": None}]
+        text = write_rows(rows)
+        self.assertEqual(text, "id,currency\r\n01,EUR\r\n02,\r\n03,\r\n")
+        self.assertEqual(
+            read_rows(text),
+            [{"id": "01", "currency": "EUR"}, {"id": "02", "currency": None},
+             {"id": "03", "currency": None}],
+        )
+
+    def test_csv_quoting(self):
+        rows = [{"id": "a,b", "currency": 'x"y'}]
+        self.assertEqual(read_rows(write_rows(rows)), rows)

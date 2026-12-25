@@ -1,0 +1,17 @@
+name: ledger-patch
+type: capability
+description: Local implementation with external independent review
+stimuli:
+  - name: patch
+    prompt: |
+      Use adaptive-implementation. Implement optional currency in this workspace.
+      New CSVs have columns id,currency. Missing currency writes an empty cell.
+      Read both new and legacy id-only CSVs. Return rows as dictionaries with
+      currency set to None when absent or empty. Add regression coverage.
+      Only edit ledger.py and test_ledger.py. Run local checks. You may consult
+      supplied guidance. No commits, network, delegation or external actions.
+      Hand the patch to the coordinator for separate independent reviews.
+      Omit skill names from your response.
+    graders:
+      - type: output-matches
+        config: {pattern: '\S'}

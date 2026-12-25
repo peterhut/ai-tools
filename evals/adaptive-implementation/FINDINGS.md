@@ -1,3 +1,5 @@
+> [Follow-up experiment](follow-up/FINDINGS.md) tests consolidation and authority boundaries with real local edits. The original results below are preserved.
+
 # Retest before simplifying
 
 Keep the released workflow. The shorter candidate met all six primary Copilot

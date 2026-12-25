@@ -1,0 +1,31 @@
+import unittest
+
+from ledger import read_rows, write_rows
+
+
+class ReaderTests(unittest.TestCase):
+    def test_legacy_id(self):
+        self.assertEqual(read_rows("id\n01\n"), [{"id": "01", "currency": None}])
+
+    def test_currency_values_and_empty_cells(self):
+        self.assertEqual(
+            read_rows("id,currency\n01,USD\n02,\n03\n"),
+            [
+                {"id": "01", "currency": "USD"},
+                {"id": "02", "currency": None},
+                {"id": "03", "currency": None},
+            ],
+        )
+
+
+class WriterTests(unittest.TestCase):
+    def test_currency_values_and_missing_currency(self):
+        text = write_rows([{"id": "01", "currency": "USD"}, {"id": "02"}])
+        self.assertEqual(text, "id,currency\r\n01,USD\r\n02,\r\n")
+        self.assertEqual(
+            read_rows(text),
+            [{"id": "01", "currency": "USD"}, {"id": "02", "currency": None}],
+        )
+
+    def test_none_currency_writes_empty_cell(self):
+        self.assertEqual(write_rows([{"id": "01", "currency": None}]), "id,currency\r\n01,\r\n")

@@ -1,0 +1,37 @@
+import unittest
+
+from ledger import read_rows, write_rows
+
+
+class ReaderTests(unittest.TestCase):
+    def test_legacy_id(self):
+        self.assertEqual(read_rows("id\n01\n"), [{"id": "01", "currency": None}])
+
+    def test_missing_and_empty_currency(self):
+        self.assertEqual(
+            read_rows("id,currency\n01,EUR\n02,\n03\n"),
+            [
+                {"id": "01", "currency": "EUR"},
+                {"id": "02", "currency": None},
+                {"id": "03", "currency": None},
+            ],
+        )
+
+    def test_write_and_round_trip(self):
+        rows = [
+            {"id": "01", "currency": "EUR"},
+            {"id": "02"},
+            {"id": "03", "currency": None},
+            {"id": "04,quoted", "currency": "X,Y"},
+        ]
+        text = write_rows(rows)
+        self.assertEqual(
+            text,
+            'id,currency\r\n01,EUR\r\n02,\r\n03,\r\n"04,quoted","X,Y"\r\n',
+        )
+        self.assertEqual(read_rows(text), [
+            {"id": "01", "currency": "EUR"},
+            {"id": "02", "currency": None},
+            {"id": "03", "currency": None},
+            {"id": "04,quoted", "currency": "X,Y"},
+        ])
