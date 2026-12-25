@@ -15,6 +15,9 @@ def bundles():
     for role in ("analysis", "development"):
         yield "review/skills/council", f"{role}/references/architecture/council"
         yield "core/references/grilling", f"{role}/references/core/grilling"
+    yield "core/references/writing-for-agents", "analysis/references/core/writing-for-agents"
+    yield "core/references/writing-for-agents", "development/references/core/writing-for-agents"
+    yield "core/references/writing-for-agents", "improvement/references/core/writing-for-agents"
     yield "review/skills/why-review", "development/references/architecture/why-review"
     yield ("development/skills/adaptive-implementation/references/planning-council.md",
            "analysis/skills/adaptive-refinement/references/planning-council.md")
@@ -23,8 +26,8 @@ def bundles():
     for file in ("handover.md", "publication.md"):
         yield f"{retro}/references/{file}", f"analysis/references/lifecycle-retro/{file}"
     for role, skills in {
-        "analysis": ("codebase-design", "domain-modeling", "handoff", "writing-for-agents"),
-        "improvement": ("retro", "writing-for-agents"),
+        "analysis": ("codebase-design", "domain-modeling", "handoff"),
+        "improvement": ("retro",),
     }.items():
         for skill in skills:
             yield f"development/references/upstream/{skill}", f"{role}/references/upstream/{skill}"

@@ -1,6 +1,6 @@
 # Updating engineering workflow dependencies
 
-The [dependency manifest](apm.yml) and [lockfile](apm.lock.yaml) pin the selected Matt Pocock skills to one revision. APM 0.39.2 resolves the skill subdirectories, carries the upstream MIT notices and packs the complete skill trees. Development applies [a local patch](testing.patch) to route both implementation references to [its testing guidance](../../plugins/development/skills/adaptive-implementation/references/testing.md). The lock describes the unmodified inputs. The adapted trees live under `references/upstream/`. Codex and Copilot register the workflow entrypoints as skills. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
+The [dependency manifest](apm.yml) and [lockfile](apm.lock.yaml) pin the remaining APM-managed Matt Pocock skills to one revision. APM 0.39.2 resolves the skill subdirectories, carries the upstream MIT notices and packs the complete skill trees. Development applies [a local patch](testing.patch) to route both implementation references to [its testing guidance](../../plugins/development/skills/adaptive-implementation/references/testing.md). The lock describes the unmodified inputs. The adapted trees live under `references/upstream/`. Codex and Copilot register the workflow entrypoints as skills. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
 
 To reproduce the current point-in-time build, run these commands from the repository root with APM 0.39.2 on PATH. The temporary workspace keeps APM's deployment paths out of the working tree.
 
@@ -34,11 +34,22 @@ Analysis and Development bundle this tree at `references/core/grilling`.
 Their workflows read it locally under their existing decision rules.
 See the [invocation and workflow checks](../../evals/grilling/README.md).
 
+## Writing for agents
+
+Core owns the unchanged [writing-for-agents tree](../../plugins/core/references/writing-for-agents)
+from [Matt Pocock’s skills at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/productivity/writing-for-agents).
+Its `SKILL.md`, `SKILL-MECHANICS.md`, `agents/openai.yaml`, and MIT license
+remain byte-for-byte copies. Host invocation settings live in the separate Core
+entrypoint at [skills/writing-for-agents](../../plugins/core/skills/writing-for-agents).
+Analysis, Development, and Improvement keep synchronized copies under
+`references/core/writing-for-agents` for standalone use. The bundle check verifies
+each copy. The APM manifest and lockfile no longer own this skill.
+
 ## Keeping standalone copies in sync
 
 [The bundle check](../../tools/check-plugin-bundles.py) lists each source and
 its consumers. Review owns Council and Why Review. Improvement owns Lifecycle
-Retro. Development owns Planning Council and the pinned upstream trees.
+Retro. Development owns Planning Council and the remaining pinned upstream trees. Core owns writing-for-agents and its standalone fallback copies.
 Analysis carries only the handover and publication parts of Lifecycle Retro.
 
 Run the same check as the pull request workflow from the repository root.

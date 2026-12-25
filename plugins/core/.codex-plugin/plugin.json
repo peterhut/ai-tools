@@ -1,7 +1,7 @@
 {
   "name": "core",
   "description": "Stress-test plans, coordinate dependent work and recover scope, evidence and handoffs from GitHub or Azure DevOps.",
-  "version": "0.8.0+codex.20261225092719",
+  "version": "0.9.0+codex.20261225134646",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"

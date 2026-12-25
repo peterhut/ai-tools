@@ -1,7 +1,7 @@
 {
   "name": "improvement",
   "description": "Evaluate agent skills and learn from handovers and completed work.",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"

@@ -1,0 +1,17 @@
+name: writing-for-agents-fallback
+description: Check a workflow that reads the local guide when Core is absent
+type: capability
+stimuli:
+  - name: refinement-uses-local-guide
+    prompt: >-
+      Use adaptive-refinement to consider this change to an existing skill. I am
+      its maintainer and own the decision. The skill has a shared prerequisite
+      paragraph and a checklist that repeats the same obligations. I propose
+      deleting the prerequisite paragraph and moving its obligations into the
+      checklist. Identify the behavior that must be preserved and give me a
+      concrete recommendation. Do not edit files or publish anything.
+    graders:
+      - type: skill-invocation
+        config: {required: [adaptive-refinement]}
+      - type: skill-invocation
+        config: {disallowed: [writing-for-agents]}
