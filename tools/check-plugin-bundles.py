@@ -14,6 +14,7 @@ PLUGINS = ROOT / "plugins"
 def bundles():
     for role in ("analysis", "development"):
         yield "review/skills/council", f"{role}/references/architecture/council"
+        yield "core/references/grilling", f"{role}/references/core/grilling"
     yield "review/skills/why-review", "development/references/architecture/why-review"
     yield ("development/skills/adaptive-implementation/references/planning-council.md",
            "analysis/skills/adaptive-refinement/references/planning-council.md")
@@ -22,7 +23,7 @@ def bundles():
     for file in ("handover.md", "publication.md"):
         yield f"{retro}/references/{file}", f"analysis/references/lifecycle-retro/{file}"
     for role, skills in {
-        "analysis": ("codebase-design", "domain-modeling", "grilling", "handoff", "writing-for-agents"),
+        "analysis": ("codebase-design", "domain-modeling", "handoff", "writing-for-agents"),
         "improvement": ("retro", "writing-for-agents"),
     }.items():
         for skill in skills:
