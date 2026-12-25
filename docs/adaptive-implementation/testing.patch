@@ -1,0 +1,14 @@
+diff --git a/implement-spec/SKILL.md b/implement-spec/SKILL.md
+index 73d36c2..644cebc 100644
+--- a/implement-spec/SKILL.md
++++ b/implement-spec/SKILL.md
+@@ -31 +31 @@ Communication to and from subagents should be sparse. Communicate primarily thro
+-   - calls the Skill tool with `tdd` to build the ticket;
++   - uses the [testing guidance](../../../skills/adaptive-implementation/references/testing.md) to verify the ticket;
+diff --git a/implement/SKILL.md b/implement/SKILL.md
+index bd49e47..33c67b6 100644
+--- a/implement/SKILL.md
++++ b/implement/SKILL.md
+@@ -11 +11 @@ If the user passes a ticket reference, fetch it from the issue tracker and state
+-Call the Skill tool with "tdd" where possible, at pre-agreed seams.
++Use the [testing guidance](../../../skills/adaptive-implementation/references/testing.md) at agreed seams.

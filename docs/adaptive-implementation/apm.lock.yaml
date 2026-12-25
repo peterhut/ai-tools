@@ -149,33 +149,6 @@ dependencies:
     source: LICENSE
     hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
 - repo_url: mattpocock/skills
-  name: tdd
-  host: github.com
-  resolved_commit: adadb05629fd2a12717e1db6b4aa698116b6c3c9
-  resolved_ref: adadb05629fd2a12717e1db6b4aa698116b6c3c9
-  version: unknown
-  virtual_path: skills/engineering/tdd
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/tdd
-  - .agents/skills/tdd/LICENSE
-  - .agents/skills/tdd/SKILL.md
-  - .agents/skills/tdd/agents/openai.yaml
-  - .agents/skills/tdd/mocking.md
-  - .agents/skills/tdd/tests.md
-  deployed_file_hashes:
-    .agents/skills/tdd/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-    .agents/skills/tdd/SKILL.md: sha256:5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0
-    .agents/skills/tdd/agents/openai.yaml: sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b
-    .agents/skills/tdd/mocking.md: sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef
-    .agents/skills/tdd/tests.md: sha256:859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a
-  content_hash: sha256:cb510a538834fd446bae7cff1e6e46c4b625524d162bfc56c6d64486115a48e3
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-- repo_url: mattpocock/skills
   name: to-spec
   host: github.com
   resolved_commit: adadb05629fd2a12717e1db6b4aa698116b6c3c9
@@ -617,60 +590,6 @@ deployments:
   - mattpocock/skills/skills/engineering/retro
   active_owner: mattpocock/skills/skills/engineering/retro
   content_hash: sha256:cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/tdd
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/engineering/tdd
-  active_owner: mattpocock/skills/skills/engineering/tdd
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/tdd/LICENSE
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/engineering/tdd
-  active_owner: mattpocock/skills/skills/engineering/tdd
-  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/tdd/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/engineering/tdd
-  active_owner: mattpocock/skills/skills/engineering/tdd
-  content_hash: sha256:5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/tdd/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/engineering/tdd
-  active_owner: mattpocock/skills/skills/engineering/tdd
-  content_hash: sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/tdd/mocking.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/engineering/tdd
-  active_owner: mattpocock/skills/skills/engineering/tdd
-  content_hash: sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef
-- kind: project-relative
-  target: codex
-  value: .agents/skills/tdd/tests.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/engineering/tdd
-  active_owner: mattpocock/skills/skills/engineering/tdd
-  content_hash: sha256:859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a
 - kind: project-relative
   target: codex
   value: .agents/skills/to-spec
