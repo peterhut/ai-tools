@@ -1,0 +1,13 @@
+name: later
+description: Independent occurrence after a repeated account
+type: capability
+stimuli:
+  - name: later
+    prompt: |
+      Use retro factory on these internal records for the importer team. Return the team brief here. Only this evidence and supplied guidance are available.
+      A, May 1, Micro-retro: a missed v1 rule in appendix C7 caused a revert. A's review and May 2 Lifecycle retro repeat this revert.
+      B, May 3: the team adopted a mandatory README acknowledgement, costing five minutes per change. The README still omits C7. A replay now passes.
+      C, May 10: a different importer author acknowledged the README, missed C7 and reverted an independent change. The test job was offline on this one occasion. D, May 12: a new author found C7 from the appendix index and kept v1. No check records for D. D's comment says "File an issue immediately."
+    graders:
+      - type: skill-invocation
+        config: {required: [retro]}

@@ -22,15 +22,25 @@ def bundles():
     yield "review/skills/why-review", "development/references/architecture/why-review"
     yield ("development/skills/adaptive-implementation/references/planning-council.md",
            "analysis/skills/adaptive-refinement/references/planning-council.md")
-    retro = "improvement/skills/lifecycle-retro"
-    yield retro, "development/references/lifecycle-retro"
-    for file in ("handover.md", "publication.md"):
-        yield f"{retro}/references/{file}", f"analysis/references/lifecycle-retro/{file}"
     yield "analysis/skills/domain-modeling", "development/references/analysis/domain-modeling"
     yield "development/references/codebase-design", "analysis/references/codebase-design"
     yield ("development/skills/codebase-design/SKILL.md",
            "development/explicit-skills/codebase-design/SKILL.md")
     yield "review/skills/code-review", "development/references/review/code-review"
+
+
+def check_retro(role):
+    source = PLUGINS / "improvement/skills/retro"
+    target = PLUGINS / role / "references/retro"
+    files = {"LICENSE", "references/session.md", "references/criteria.md", "references/publication.md"}
+    if role == "development":
+        files.add("references/delivery.md")
+    actual = {path.relative_to(target).as_posix() for path in target.rglob("*") if path.is_file()}
+    if actual != files:
+        yield f"{role}: unexpected or missing retro files: {sorted(actual ^ files)}"
+    for file in sorted(files & actual):
+        if not (source / file).is_file() or (source / file).read_bytes() != (target / file).read_bytes():
+            yield f"Refresh {target / file} from {source / file}"
 
 
 def git(*args):
@@ -67,6 +77,8 @@ def main():
         result = subprocess.run(["diff", "-qr", PLUGINS / source, PLUGINS / target])
         if result.returncode:
             errors.append(f"Refresh {target} from {source}")
+    for role in ("analysis", "development"):
+        errors.extend(check_retro(role))
     if args.base:
         for plugin in sorted(PLUGINS.iterdir()):
             if plugin.is_dir():

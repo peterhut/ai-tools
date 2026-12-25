@@ -43,6 +43,9 @@ Install Analysis, Core and Review. Supply this read-only tracker export as
    `eligible = unused && ageHours < 24`. Both hosts identified the missing
    gift exclusion and rejection of exactly 24 hours.
 
+The explicit-only result above predates the rename to `retro`.
+See [current discovery and routing evidence](../evals/retro/README.md).
+
 ## Upgrade
 
 Installed all four local packages from `c70e5e7`, then followed the

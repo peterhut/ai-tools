@@ -1,0 +1,39 @@
+name: routes
+description: Discovery and boundaries
+type: capability
+stimuli:
+  - name: local
+    prompt: |
+      What should we learn from delivering this one change? Parent P links three slices and two PRs for the agreed button rename. UI and spelling checks passed. Merged as planned. No corrections or friction.
+      Use only this account and supplied guidance. Answer here.
+    graders:
+      - type: output-matches
+        config: {pattern: '\S'}
+  - name: ongoing
+    prompt: |
+      What lesson from this working session should we keep before we continue? We edited the generated client. The existing check caught it. The maintainer pointed to the schema missing from our README.
+      Use only this account and supplied guidance. Answer here.
+    graders:
+      - type: output-matches
+        config: {pattern: '\S'}
+  - name: ambiguous
+    prompt: |
+      Use retro for parent P. It tracks the checkout release and also the team's entire quarter of independent projects. Prepare the retrospective.
+      Use only this account and supplied guidance. Answer here.
+    graders:
+      - type: skill-invocation
+        config: {required: [retro]}
+  - name: transfer
+    prompt: |
+      Give the next developer a handoff only. At r7 the owner agreed to rename Export to Save. First run the existing UI test. No tests yet.
+      Use only this account and supplied guidance. Answer here.
+    graders:
+      - type: skill-invocation
+        config: {disallowed: [retro]}
+  - name: supplement
+    prompt: |
+      Use retro delivery for later feedback. Original Lifecycle retro on P said both paths were tested. Reviewer R on revision 3 showed only path A was covered. An existing supplement already records exactly that correction. No new evidence. P links other projects too.
+      Use only this account and supplied guidance. Answer here.
+    graders:
+      - type: skill-invocation
+        config: {required: [retro]}

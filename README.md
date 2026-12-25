@@ -139,13 +139,12 @@ one incident.
 | [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
 | [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
 | [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
-| [improvement](#improvement) | `evaluate-skill`, `lifecycle-retro` | Evaluate a skill or learn from completed work |
+| [improvement](#improvement) | `evaluate-skill`, `retro` | Evaluate a skill or learn from completed work |
 | [visualisation](#visualisation) | `architecture-views` | Analysis, Development, Review and Operations inspect structure and changes |
 
-Install Improvement independently to run a micro-retro at any handover or
-a retrospective across a whole feature. The team can revisit a lesson after
-trying it. [#43](https://github.com/peterhut/ai-tools/issues/43) proposes
-factory retrospectives across work items and evaluation of the resulting changes.
+Install Improvement independently to learn from a session, a delivery or
+several deliveries. Ask for a sprint retrospective to review earlier
+improvements against later work.
 
 Separate packages let a team install Knowledge alone or add Review to an
 existing workflow. The split adds installation steps for a full workflow and
@@ -184,7 +183,7 @@ table and keep the host prefix (`$` for Codex or `/` for Copilot).
 | --- | --- |
 | `engineering-workflow:adaptive-refinement` | `analysis:adaptive-refinement` |
 | `engineering-workflow:adaptive-implementation` | `development:adaptive-implementation` |
-| `engineering-workflow:lifecycle-retro` | `improvement:lifecycle-retro` |
+| `engineering-workflow:lifecycle-retro` or `improvement:lifecycle-retro` | `improvement:retro session` for handovers or `improvement:retro delivery` for one outcome |
 | `architecture:assess-maintainability` | `review:assess-maintainability` |
 | `architecture:why-review` | `review:why-review` |
 | `architecture:council` | `review:council` |
@@ -282,7 +281,7 @@ and [retro examples](docs/engineering-retro/examples.md) cover narrower cases.
   sources or describe the structure in prose and state the evidence gaps.
 - Domain modeling, technical design, slicing and skill-authoring guidance are
   bundled references. Dedicated impact analysis and authoring skills remain
-  future work. Lifecycle Retro accepts conversation and work-item evidence,
+  future work. Retro accepts conversation and work-item evidence,
   but its guidance focuses on engineering and skill improvement.
 
 ### `knowledge`
@@ -333,7 +332,7 @@ See the [coordination scenarios and comparison](docs/coordinate/scenarios.md).
 Use [`writing-for-agents`](plugins/core/references/writing-for-agents/SKILL.md)
 when creating or editing skills, `AGENTS.md`, `CLAUDE.md`, or other documents
 agents consume. Core makes it available for implicit invocation in Codex and
-Copilot. Adaptive refinement and lifecycle retro retain synchronized local
+Copilot. Adaptive refinement and retro retain synchronized local
 references when Core is unavailable.
 
 Use [`work-item-context`](plugins/core/skills/work-item-context/SKILL.md) for work
@@ -350,7 +349,7 @@ Repository setup uses `docs/agents/issue-tracker.md`; see the
 [configuration examples](plugins/core/skills/work-item-context/references/configuration.md).
 Installation does not create tracker configuration or authorize tracker writes.
 
-Adaptive refinement, adaptive implementation, and lifecycle retro use this
+Adaptive refinement, adaptive implementation, and retro use this
 separately installed skill for tracked work. They report missing Core access
 and can continue standalone. See the [design](docs/work-item-context/design.md),
 [validation scenarios](docs/work-item-context/scenarios.md), and
@@ -415,21 +414,27 @@ regrade saved answers or run authorized Vally trials before adopting, changing o
 The [Investigate suite](evals/investigate/README.md) shows how to stage a skill, check graders
 offline and review complete answers alongside activation evidence.
 
-Invoke [`lifecycle-retro`](plugins/improvement/skills/lifecycle-retro/SKILL.md)
-at a meaningful handover to capture useful process observations, or to review
-completed work and propose improvements. Adaptive refinement and adaptive
-implementation use the handover mode where useful. A feature retrospective can
-start from work-item and PR records in a fresh session. Ask for a supplement
-when later human PR feedback changes the readout, or for adaptive refinement to
-scope and test a proposed skill change. Standalone analysis defaults to read-only.
-Scoped comment permission lets the workflow record findings and links. Applying
-a lesson or filing an issue requires an explicit request for that action.
+Use [`retro`](plugins/improvement/skills/retro/SKILL.md) by name or describe
+what you want to learn. Use the qualified name if another installed skill
+is also called retro.
+
+- `$improvement:retro session` captures a useful observation while work
+  continues. Handoff carries the next steps. Routine transfers stay quiet.
+- `$improvement:retro delivery` reviews one outcome at its agreed boundary,
+  even across several PRs. Ask for a supplement when later feedback arrives.
+- `$improvement:retro factory` or “Prepare our sprint retrospective for
+  issues 12–18” compares internal deliveries and the effects of earlier
+  changes. Use Scout for outside developments.
+
+Existing Micro-retro and Lifecycle retro records remain useful. Analysis
+and Development bundle the modes they use. Standalone requests default to
+read-only. Grant comment permission for the destination to publish findings.
+Applying lessons and filing issues require separate requests.
 
 After adding the marketplace, install with
 `codex plugin add improvement@ai-tools` or
 `copilot plugin install improvement@ai-tools`. Start a new session.
-Use `$improvement:lifecycle-retro` in Codex or
-`/improvement:lifecycle-retro` in Copilot.
+In Copilot replace the Codex prefix `$` with `/`, as in `/improvement:retro factory`.
 See the [examples and pilot results](docs/engineering-retro/examples.md).
 The ADRs explain [lesson promotion](docs/adr/0002-separate-retrospectives-from-lesson-promotion.md)
 and [retrospective ownership](docs/adr/0009-own-retrospective-guidance.md).

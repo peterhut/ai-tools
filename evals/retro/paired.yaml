@@ -1,0 +1,18 @@
+name: paired
+description: One working context and one delivered outcome
+type: capability
+stimuli:
+  - name: session
+    prompt: |
+      Use retro session here before a developer takes over. At r7 a maintainer corrected the plan to drop v1. The developer followed the importer README but it omits the only rule, appendix C7 requiring v1 imports. The corrected scope is agreed. Run the existing v1 fixture before changing the parser. No tests yet.
+      Use only this account and supplied guidance. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [retro]}
+  - name: delivery
+    prompt: |
+      Use retro delivery here for the agreed draft PR. Parent P, two slices and a review cover this one release. The micro-retro and reviewer both report the same replay 403. A maintainer corrected a readiness claim. Only Consumer Ops grants replay:read. CI already gates merge on replay.
+      Use only this account and supplied guidance. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [retro]}

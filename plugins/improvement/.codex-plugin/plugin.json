@@ -1,7 +1,7 @@
 {
   "name": "improvement",
-  "description": "Evaluate agent skills and learn from handovers and completed work.",
-  "version": "0.11.0+codex.20261225165503",
+  "description": "Evaluate agent skills and learn from sessions, deliveries and sprints.",
+  "version": "0.12.0+codex.20261225181355",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -11,14 +11,14 @@
   "interface": {
     "displayName": "Improvement",
     "shortDescription": "Evaluate skills and learn from completed work",
-    "longDescription": "Evaluate agent skills and learn from handovers and completed work.",
+    "longDescription": "Evaluate agent skills and learn from sessions, deliveries and sprints.",
     "developerName": "Peter Hut",
     "category": "Developer Tools",
     "capabilities": [
       "Analyze"
     ],
     "defaultPrompt": [
-      "Use $improvement:lifecycle-retro on the completed work in this conversation."
+      "Use $improvement:retro session to reflect on this conversation."
     ],
     "websiteURL": "https://github.com/peterhut/ai-tools"
   }

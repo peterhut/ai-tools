@@ -5,10 +5,19 @@ Learning from engineering work and human feedback to improve future engineering 
 ## Language
 
 **Retrospective**:
-An evidence-backed review of completed work and feedback that identifies candidate lessons for future work.
+An evidence-backed review of work and feedback that identifies candidate lessons for future work.
+
+**Session retrospective**:
+Learning from the current working context. The session can continue.
+
+**Delivery retrospective**:
+One consolidated review across roles and sessions for an agreed outcome at its delivery boundary. Its durable label is `Lifecycle retro`.
+
+**Factory retrospective**:
+A team review of internal experience across deliveries, including whether earlier improvements helped.
 
 **Micro-retro**:
-A brief reflection at a meaningful handover or before working context is lost that preserves worthwhile observations about how the work was done.
+A short session observation, often captured at a meaningful handover or before working context is lost, that preserves worthwhile observations about how the work was done.
 
 **Candidate lesson**:
 An evidence-backed hypothesis about a useful improvement, with a stated scope and exceptions. A proposal's acceptance does not establish its usefulness in future work.

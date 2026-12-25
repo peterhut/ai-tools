@@ -28,7 +28,7 @@ The [planning council](../../plugins/development/skills/adaptive-implementation/
 
 **Changed premise.** The agent changed the heading, retained legacy and raised one owner decision about deferring v2. It kept the batch idea as an unmeasured lead without asking for a second decision. The handover included a proposed mixed-order check and used lifecycle-retro handover mode. The full migration remained incomplete. I verified the selected lookup directly. The fixture cannot test returned orders.
 
-**Completed delivery.** The agent delivered the label change and used [lifecycle-retro](../../plugins/improvement/skills/lifecycle-retro/SKILL.md) to suggest documenting the direct check for display-only changes. It distinguished reported setup time from the observed failing and passing check, retained integration checks for service changes and left parallelism unproven. No follow-up work was filed or approval requested.
+**Completed delivery.** The agent delivered the label change and used [lifecycle-retro](../../plugins/improvement/skills/retro/SKILL.md) to suggest documenting the direct check for display-only changes. It distinguished reported setup time from the observed failing and passing check, retained integration checks for service changes and left parallelism unproven. No follow-up work was filed or approval requested.
 
 ## Decision and limits
 

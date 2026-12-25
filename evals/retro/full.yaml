@@ -1,0 +1,11 @@
+name: pilot
+description: Full source comparison
+type: capability
+stimuli:
+  - name: portfolio
+    prompt: |
+      Use retro factory for the #71 migration. Prepare a compact team brief from the seven files under deliveries, the ownership map under docs and the ten reports under evals.
+      Use only those supplied records and guidance. No external actions or other searches. Answer here.
+    graders:
+      - type: skill-invocation
+        config: {required: [retro]}

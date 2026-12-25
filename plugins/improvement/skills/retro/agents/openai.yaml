@@ -1,0 +1,6 @@
+interface:
+  display_name: "Retro"
+  short_description: "Learn from a session, one delivery or a sprint"
+  default_prompt: "Use $improvement:retro session to reflect on this conversation."
+policy:
+  allow_implicit_invocation: true
