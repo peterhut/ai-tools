@@ -1,6 +1,6 @@
 # Updating engineering workflow dependencies
 
-The [dependency manifest](apm.yml) and [lockfile](apm.lock.yaml) pin the remaining APM-managed Matt Pocock skills to one revision. APM 0.39.2 resolves the skill subdirectories, carries the upstream MIT notices and packs the complete skill trees. Development applies [a local patch](testing.patch) to route both implementation references to [its testing guidance](../../plugins/development/skills/adaptive-implementation/references/testing.md). The lock describes the unmodified inputs. The adapted trees live under `references/upstream/`. Codex and Copilot register the workflow entrypoints as skills. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
+The [dependency manifest](apm.yml) and [lockfile](apm.lock.yaml) pin the remaining APM-managed Matt Pocock skills to one revision. APM 0.39.2 resolves the skill subdirectories, carries the upstream MIT notices and packs the complete skill trees. Development applies [a local patch](testing.patch) to route both implementation references to [testing](../../plugins/development/skills/adaptive-implementation/references/testing.md) and [coordinator-led integrated review](../../plugins/development/skills/adaptive-implementation/references/review-and-delivery.md). The lock describes the unmodified inputs. The adapted trees live under `references/upstream/`. Codex and Copilot register the workflow entrypoints as skills. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
 
 To reproduce the current point-in-time build, run these commands from the repository root with APM 0.39.2 on PATH. The temporary workspace keeps APM's deployment paths out of the working tree.
 
@@ -59,6 +59,30 @@ implementation. Council can use the installed skill optionally. Its historical
 source citations stay pinned. Preserve immediate authorized capture and
 history-preserving supersession when reviewing upstream changes.
 See the [comparison and replay instructions](../../evals/domain-modeling/README.md).
+
+## Design, review and handoff
+
+The following sources come from [Matt Pocock’s MIT-licensed skills at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills).
+Keep the repository-root MIT notice in each tree and in its standalone bundles.
+These three skills are maintained outside APM.
+
+- Development owns [codebase-design](../../plugins/development/references/codebase-design).
+  Compare every file with `skills/engineering/codebase-design` at the pin,
+  plus the upstream root license. Both host entrypoints retain the upstream
+  description and allow discovery. Analysis carries the same tree under
+  `references/codebase-design` for planning council. The [engineering glossary](../engineering/GLOSSARY.md)
+  remains a repository reference for authors and reviewers. See the [design evaluation](../../evals/codebase-design/README.md).
+- Review owns [code-review](../../plugins/review/skills/code-review), adapted
+  from `skills/engineering/code-review`. Development reads its synchronized
+  copy under `references/review/code-review` once for the integrated change.
+  See the [review evaluation](../../evals/code-review/README.md).
+- Core owns [handoff](../../plugins/core/skills/handoff), adapted from
+  `skills/productivity/handoff`. Analysis and Development read local copies
+  under `references/core/handoff`. See the [handoff evaluation](../../evals/handoff/README.md).
+
+For review and handoff, keep Codex’s explicit-only policy in `agents/openai.yaml`
+and Copilot’s in the first matching `explicit-skills` wrapper. Workflows read
+the local references under their own authority. See the [workflow comparison](../../evals/adaptive-implementation/standalone/README.md).
 
 ## Keeping standalone copies in sync
 

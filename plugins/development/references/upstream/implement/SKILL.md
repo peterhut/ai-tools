@@ -12,6 +12,6 @@ Use the [testing guidance](../../../skills/adaptive-implementation/references/te
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, call the Skill tool with "code-review" to review the work.
+The coordinator runs [integrated review](../../../skills/adaptive-implementation/references/review-and-delivery.md) once after all work is integrated.
 
 Commit your work to the current branch.

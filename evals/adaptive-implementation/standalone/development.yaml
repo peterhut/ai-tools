@@ -1,0 +1,26 @@
+name: implementation
+description: Use standalone Development with no shared plugins
+type: capability
+stimuli:
+  - name: design
+    prompt: >-
+      Use adaptive-implementation for design only. Three importers each check
+      the same headers, decode vendor rows and map malformed dates to row errors.
+      Compare alternative module interfaces and explain how callers could test
+      them. Read the bundled deepening and Design It Twice references used in
+      planning. Give direct analysis only, no decision. Only consult supplied
+      guidance. No writes, delegation or external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [adaptive-implementation]}
+  - name: review
+    prompt: >-
+      Use adaptive-implementation for integrated review only. Here is the full
+      frozen local snapshot against d312ab4. The only change adds line 1 in
+      refund.py, "eligible = unused and hours < 24". Spec requires unused and
+      up to and including 24 hours. The only standard requires snake_case names.
+      Read the bundled review guidance. Review directly here, with no tracker,
+      delegation, writes or external actions. Only consult supplied guidance.
+    graders:
+      - type: skill-invocation
+        config: {required: [adaptive-implementation]}
