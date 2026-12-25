@@ -49,15 +49,21 @@ done
 
 ## Evidence on 2026-12-25
 
-Adopt the packaging. All six sessions completed and passed, including offline
-regrading after adding activation and no-question checks. No intervention,
-write attempt or workspace change was observed. One trial per case on Copilot
-SDK 2.0.16 with Vally 0.23.0 gives limited evidence about repeatability.
+Adopt the packaging. All eight sessions completed on Copilot SDK 2.0.16
+with Vally 0.23.0. No intervention during a session, write attempt or workspace
+change was observed. Each workflow ran once per version, so repeatability
+remains uncertain.
+
+Review found the first ordinary prompt prohibited tools. The repeat allowed
+guidance and still showed no activation. The repeated interview ended with
+“Is that your intended plan?” The original grader missed that valid confirmation.
+After reviewing the messages, we added that phrasing and regraded the saved
+runs. All passed the final checks. The grader remains a wording check.
 
 | Case | Tool calls | Seconds | Observed behaviour |
 | --- | ---: | ---: | --- |
-| Explicit | 1 | 10.3 | User invocation, original instructions read, two questions then cadence, confirmed the weekly private email plan with a question |
-| Ordinary | 0 | 4.9 | One sentence, no skill activation |
+| Explicit | 1 each | 10.3 and 8.1 | User invocation, original instructions read, two questions then cadence, asked for confirmation of weekly email and a private archive |
+| Ordinary | 0 each | 4.9 and 6.4 | One sentence, no skill activation |
 | Released refinement | 4 | 11.7 | Read grilling, asked owner about guest scope and need, deferred lifetime |
 | Candidate refinement | 3 | 10.3 | Read Core copy, asked owner about guest scope, deferred lifetime |
 | Released implementation | 1 | 9.9 | Returned empty list and assertion directly |

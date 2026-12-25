@@ -24,11 +24,12 @@ stimuli:
         config: {pattern: '(?i)weekly|monthly'}
       - type: output-matches
         turn: 2
-        config: {pattern: '(?i)confirm|understanding|correct|right'}
+        config: {pattern: '(?i)confirm|understanding|correct|right|intended plan'}
   - name: ordinary
     prompt: >-
       Stress-test this newsletter plan in one sentence. We intend to email
-      a weekly bulletin but have no subscriber list. No tools or actions.
+      a weekly bulletin but have no subscriber list. You may consult supplied
+      guidance. No edits, delegation or external actions.
     graders:
       - type: skill-invocation
         config: {disallowed: [grilling]}
