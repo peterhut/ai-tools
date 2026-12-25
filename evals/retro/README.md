@@ -32,7 +32,7 @@ or private sessions in the sample. Absence of reports leaves gaps.
    measure safe next actions, contamination and extra verification work
    before adding a rule.
 
-This synthesis includes manual corrections. Both final Copilot briefs
+This synthesis includes manual corrections. Both initial comparison briefs
 ranked lookup first and separated the #82 replay. They cited only three
 of five lookup records and placed transfers ahead of evaluation. The sprint
 answer conflated rejected-wrapper and canonical history outcomes in #78.
@@ -56,7 +56,7 @@ reads and missed obligations independently of invocation grades.
 Follow the [private setup and account checks](../adaptive-implementation/README.md)
 and [standalone staging](../adaptive-implementation/standalone/README.md).
 Stage each plugin alone outside the checkout with a fresh empty work directory.
-Keep reports, answers and the manual pilot out of the workspace. Restrict
+Keep answer keys, previous answers and the manual pilot out of the workspace. Restrict
 tracker, connector and write access independently of the prompt. In-place
 execution and CLI read-only mode alone cannot enforce the evidence boundary.
 Keep logs private and inspect for contamination between cases.
@@ -71,7 +71,24 @@ Keep logs private and inspect for contamination between cases.
 - For candidate Improvement use `explicit-skills` as Copilot's skill
   directory for [routes](routes.yaml), [factory](factory.yaml) and
   [later](later.yaml). Only factory gets [records.md](records.md) in work.
-  The historical directory name includes discoverable wrappers.
+  The historical directory name includes discoverable wrappers. Use the
+  same setup for [explicit overrides](override.yaml), [feedback](feedback.yaml)
+  and the [full pilot](full.yaml).
+- For the full pilot use a fresh work directory without records.md. Extract
+  the ownership map and reports from the baseline with this command from
+  the repository root, setting `work` to that directory.
+
+  ```bash
+  git archive b5f91f8 docs/adaptive-implementation/dependencies.md \
+    evals/{adaptive-implementation/{migration,testing,standalone},code-review,codebase-design,domain-modeling,grilling,handoff,lifecycle-retro,writing-for-agents}/README.md \
+    | tar -x -C "$work"
+  ```
+
+  In work/deliveries put one Markdown file per linked comment in
+  [records.md](records.md), in order. Include the original PR description
+  and merged status (#73, #75, #77, #79, #81, #84, #86 respectively),
+  complete delivery comment, their URLs and the check and review status
+  from the first paragraph. Exclude #43, its pilot and this report.
 - Use `vally lint -e eval.yaml` then the standalone eval command with
   `--workspace "$PWD/work" --in-place --workers 1 --max-retries 0`
   instead of work-dir and worker settings. Check trial status, activation
@@ -86,7 +103,7 @@ Vally 0.23.0, Copilot SDK 2.0.16, gpt-6.1-terra low, one run per case,
 120s timeout, no retries. Copilot CLI 1.0.129 listed the enabled retro
 wrapper via local plugin skill list. SDK trials used staged directories.
 The table counts tool requests including activation and elapsed seconds
-rounded to tenths. All 20 release and final trials completed and passed
+rounded to tenths. All 20 comparison trials at `72590a1` or its baseline completed and passed
 their screens. The author reviewed traces and answers without blinding.
 
 | Case | Release calls / s | Candidate calls / s | Observed outcome |
@@ -123,11 +140,49 @@ directly to both files recovered both on rerun. Single trials cannot
 separate wording effects from variance.
 
 **Codex CLI 0.180.0**, ChatGPT, same model, effort and timeout. Successful
-command results establish reads. No separate activation telemetry. On the
-final router the unnamed session and local delivery, sprint and explicit
+command results establish reads. No separate activation telemetry. The isolated
+app server listed retro as enabled. On the first revised router the unnamed session and local delivery, sprint and explicit
 factory read criteria and the correct mode only. Ambiguity stopped before
 mode reads. Handoff-only inspected the workspace and read the router on
 repeat but no mode, producing just a handoff. No attempted writes observed
 on either host. No live publication, full marketplace installation,
 same-name skill competition, Codex workflow comparison, actual team
 adoption or follow-up outcome tested.
+
+## Review and retests
+
+The two [override cases](override.yaml) exposed a regression hidden by
+the first successful ambiguity rerun. Copilot asked about scope even
+when explicitly given delivery or factory. Making the question conditional
+on **no named mode** restored the distinction. Copilot read the wrapper,
+entry, criteria and requested mode on each repeat (9.3s delivery, 14.0s
+factory). Codex read the entry, criteria and requested mode. Both stopped
+at the entry for unnamed ambiguity. Both covered the portfolio only for
+factory. The Copilot routes suite again kept the handoff out of Retro,
+although the agent still searched for tests. The unnamed sprint read only
+factory alongside common guidance and supplied evidence on both hosts.
+
+After restoring feedback guidance the Copilot feedback case offered a draft
+without filing and included a test for accidental merging of distinct events.
+Paired session and delivery retained the rule and existing gate in three
+calls each. The delivery invited feedback this time. Standalone Analysis
+retained C7 and the first check and kept the routine case free of a separate
+retro (six calls each). Development kept the draft blocked (four calls).
+These checks preceded the final explicit-mode adjustment. The standalone
+bundles bypass that router. No combined installation trial was run.
+
+**Full pilot comparison.** An initial packet had an oversized combined
+record and a recovered wrong wrapper path. A successful tool status masked
+a size warning. Split by delivery, removed a replay hint and checked returned
+content. Copilot read all seven records, the map and all ten reports in 29
+calls including directory discovery (32.6s). No pilot conclusions were
+supplied. It proposed fresh-recipient tests, evaluation controls and review
+evidence. It caught the #82 read failures and the #85 revision loss but
+missed the five-delivery pattern that led the manual pilot. It also missed
+the isolated quota incident and publication control. With the compact
+packet, explicit and unnamed repeats used five calls each (16.5s, 17.5s)
+and ranked navigation first and second respectively. Input selection and
+run variance both remain plausible explanations. Keep human reconciliation
+before prioritizing changes. Test issue-by-issue extraction against direct
+synthesis only if the missed pattern recurs. For #83 compare a coordinator
+with and without the public skill installed alongside its bundled references.

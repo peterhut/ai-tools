@@ -12,7 +12,7 @@ Trace what each role knew at the time. Compare then-current requirements and dec
 
 Corroborate micro-retro observations against the work and its outcome. Group supporting records by observation so repeated accounts of one event count once. If sources disagree, keep their provenance and note what would reconcile them. Apply the ordinary evidence and overlap thresholds and return one prioritized lifecycle readout across the roles and slices reviewed. Reuse an adequate result already published for this delivery. Use the [publication guide](publication.md) to publish or link the result under scoped permission so a later curator can find it.
 
-Include the smallest useful proposal, destination and evaluation, or briefly explain why nothing qualifies. For a skill change offer a handoff to adaptive-refinement with evidence, exceptions and open decisions. End the readout with an optional feedback invitation.
+Include the smallest useful proposal, destination and evaluation, or briefly explain why nothing qualifies. End the readout with an optional feedback invitation.
 
 ## Incorporate later human PR feedback
 

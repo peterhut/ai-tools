@@ -35,7 +35,7 @@ def check_retro(role):
     files = {"LICENSE", "references/session.md", "references/criteria.md", "references/publication.md"}
     if role == "development":
         files.add("references/delivery.md")
-    actual = {str(path.relative_to(target)) for path in target.rglob("*") if path.is_file()}
+    actual = {path.relative_to(target).as_posix() for path in target.rglob("*") if path.is_file()}
     if actual != files:
         yield f"{role}: unexpected or missing retro files: {sorted(actual ^ files)}"
     for file in sorted(files & actual):

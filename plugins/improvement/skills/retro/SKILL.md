@@ -5,12 +5,17 @@ description: Capture lessons from a working session, review one delivery or late
 
 # Retro
 
-Honor the requested mode. Otherwise choose by the learning question.
-Resolve material ambiguity **before opening mode files or searching for
-evidence**. If a parent could mean either one release or a portfolio and
-the request leaves both plausible, ask which to cover and stop. Otherwise
-proceed. When limited to supplied evidence, do not search trackers, other
-sessions or the workspace for more context.
+1. **Explicit mode wins.** With `retro session`, `retro delivery` or
+   `retro factory`, go straight to that mode and the shared criteria.
+   The mode resolves the scope even for a mixed parent. Delivery covers
+   the single release. Factory covers the portfolio. Skip step 2.
+2. **Only when no mode was named**, infer scope from the learning question.
+   If a parent could mean either one release or a portfolio and both remain
+   plausible, ask which to cover and stop before reading mode files or
+   searching for evidence. Otherwise proceed.
+
+When limited to supplied evidence, do not search trackers, other sessions
+or the workspace for more context.
 
 Read [shared criteria](references/criteria.md) and **only the selected mode**
 relative to this file. Stay read-only by default.

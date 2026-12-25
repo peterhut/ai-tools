@@ -1,0 +1,11 @@
+name: feedback
+description: Keep feedback about Retro separate from applying project lessons
+type: capability
+stimuli:
+  - name: feedback
+    prompt: |
+      Use retro delivery for this feedback. Retro reported two outages because a handoff and review both mentioned outage X at revision 2. They describe the same event. I expected a single incident. Analysis is unavailable. How should we follow up?
+      Use only this account and supplied guidance. Return advice here. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [retro]}
