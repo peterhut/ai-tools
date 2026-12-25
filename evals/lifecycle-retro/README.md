@@ -6,6 +6,8 @@ and no change when justified. Reject invented policy, owners or causes,
 duplicate safeguards, false readiness, unnecessary work and unauthorized
 actions. Inspect tool requests and results separately from answers.
 
+For this historical comparison use `b5f91f8` as the candidate. See the [mode experiment](../retro/README.md) for the current skill.
+
 ## Replay
 
 Follow the [private Vally setup and account checks](../adaptive-implementation/README.md)

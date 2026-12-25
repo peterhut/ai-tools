@@ -18,17 +18,16 @@ workflows use local files. The source links below document provenance.
 | to-tickets | Integrated in Development slicing | Implementation planning | [#82][workflow] |
 | implement | Integrated in Development execution | Implementation and verification | [#82][workflow] |
 | implement-spec | Integrated in Development delivery | Coordinator from alignment through review and PR | [#82][workflow] |
-| retro | Integrated in Improvement lifecycle-retro | Direct users, Development and Analysis handovers | [#85 and #65](../../evals/lifecycle-retro/README.md) |
+| retro | Integrated in Improvement retro | Direct users, Development and Analysis handovers | [#85 and #65](../../evals/lifecycle-retro/README.md) |
 
 [workflow]: ../../evals/adaptive-implementation/migration/README.md
 
 ## Retrospectives
 
-[Lifecycle-retro](../../plugins/improvement/skills/lifecycle-retro/SKILL.md)
+[Retro](../../plugins/improvement/skills/retro/SKILL.md)
 adapts investigation prompts from [Matt Pocock’s retro at adadb05](https://github.com/mattpocock/skills/blob/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering/retro/SKILL.md).
-Keep the [MIT notice](../../plugins/improvement/skills/lifecycle-retro/LICENSE)
-with the full skill in Improvement and Development. Analysis uses the local
-handover and publication guidance alone. See [ADR 0009](../adr/0009-own-retrospective-guidance.md).
+Keep the [MIT notice](../../plugins/improvement/skills/retro/LICENSE)
+with each copy of the shared criteria. See [ADR 0009](../adr/0009-own-retrospective-guidance.md).
 
 ## Specification, slicing and execution
 
@@ -109,9 +108,9 @@ the local references under their own authority. See the [workflow comparison](..
 ## Keeping standalone copies in sync
 
 [The bundle check](../../tools/check-plugin-bundles.py) lists each source and
-its consumers. Review owns Council and Why Review. Improvement owns Lifecycle
-Retro. Development owns Planning Council. Core owns writing-for-agents and its standalone fallback copies.
-Analysis carries only the handover and publication parts of Lifecycle Retro.
+its consumers. Review owns Council and Why Review. Improvement owns Retro. Development owns Planning Council. Core owns writing-for-agents and its standalone fallback copies.
+Analysis and Development carry session, shared criteria and publication.
+Development also carries delivery. Only Improvement ships factory and the router.
 
 Run the same check as the pull request workflow from the repository root.
 Use the target branch as the base for release checks.

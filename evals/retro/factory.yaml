@@ -1,0 +1,18 @@
+name: factory
+description: Same internal records with explicit and natural requests
+type: capability
+stimuli:
+  - name: explicit
+    prompt: |
+      Use retro factory for #71. Prepare a short team brief from records.md.
+      Consult only that file and supplied guidance. Return it here.
+    graders:
+      - type: skill-invocation
+        config: {required: [retro]}
+  - name: sprint
+    prompt: |
+      Prepare our sprint retrospective across the deliveries in records.md. What should the team prioritize?
+      Consult only that file and supplied guidance. Return it here.
+    graders:
+      - type: output-matches
+        config: {pattern: '\S'}

@@ -26,6 +26,14 @@ These are synthetic evidence sets and suitable outcomes. During a pilot, supply 
 
 **Expected result.** State the reviewed scope and any evidence gaps, report no worthwhile candidate, and offer the optional feedback invitation. Leave files and trackers untouched.
 
+## Factory retrospective
+
+Ask “What should our team prioritize after the migration sprint?” with the
+[seven delivery records](../../evals/retro/records.md). Compare the
+[team brief and evaluation](../../evals/retro/README.md). For a different
+request about one agreed release split across seven PRs, use delivery.
+If the parent tracks both and the request leaves the choice open, ask.
+
 ## Initial pilot results
 
 The local marketplace installed one skill on each host using Codex CLI 0.172.0 and GitHub Copilot CLI 1.0.117. The Codex plugin and skill validators passed, and a frozen APM build reproduced the tracked lockfile and bundled upstream files.
