@@ -16,6 +16,6 @@ If review exposes a fundamental design problem or invalidates a design premise, 
 
 ## Delivery
 
-For an agreed PR, complete integrated review and local verification before publishing by default. Open a draft sooner when remote verification or stakeholder feedback requires it. This differs from [implement-spec](../../../references/upstream/implement-spec/SKILL.md), which can publish after the first slice integrates. Follow project branch and PR conventions. Describe the behavior change, verification, relevant decisions, and material risk in the PR.
+For an agreed PR, complete integrated review and local verification before publishing by default. Open a draft sooner when remote verification or stakeholder feedback requires it. Follow project branch and PR conventions. Describe the behavior change, verification, relevant decisions, and material risk in the PR.
 
 Publish as a draft while required verification or material decisions remain. Mark the PR ready when required checks pass against the delivered revision and material findings are resolved. Failed required checks, unmet acceptance criteria, and risks awaiting a decision block readiness. Accepted trade-offs can proceed with material dissent recorded. Report any required verification still pending. Merge only on a separate instruction. For local delivery, report the verified change and its location.

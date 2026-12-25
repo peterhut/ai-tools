@@ -1,6 +1,6 @@
 # Updating engineering workflow dependencies
 
-The [dependency manifest](apm.yml) and [lockfile](apm.lock.yaml) pin the remaining APM-managed Matt Pocock skills to one revision. APM 0.39.2 resolves the skill subdirectories, carries the upstream MIT notices and packs the complete skill trees. Development applies [a local patch](testing.patch) to route both implementation references to [testing](../../plugins/development/skills/adaptive-implementation/references/testing.md) and [coordinator-led integrated review](../../plugins/development/skills/adaptive-implementation/references/review-and-delivery.md). The lock describes the unmodified inputs. The adapted trees live under `references/upstream/`. Codex and Copilot register the workflow entrypoints as skills. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
+The [dependency manifest](apm.yml) and [lockfile](apm.lock.yaml) pin only Matt Pocock’s retro skill. APM 0.39.2 packs the unmodified tree with its MIT notice. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
 
 To reproduce the current point-in-time build, run these commands from the repository root with APM 0.39.2 on PATH. The temporary workspace keeps APM's deployment paths out of the working tree.
 
@@ -13,12 +13,24 @@ cp docs/adaptive-implementation/apm.yml docs/adaptive-implementation/apm.lock.ya
   apm pack --format agent-plugin -o packed
 )
 skills="$retro_build/packed/engineering-workflow-dependencies-0.1.0/skills"
-patch --batch --fuzz=0 -p1 -d "$skills" < docs/adaptive-implementation/testing.patch &&
 diff -r "$skills" \
   plugins/development/references/upstream
 ```
 
-For a manual update, review the upstream changes and change the pins together. Repeat the build with `apm install --target codex --no-frozen` to regenerate the lock. Review and reapply the patch to the packed trees before replacing the tracked references. Refresh the patch if either call site changes. Copy back the lockfile and keep all upstream notices intact.
+For a manual update, review the upstream changes and update the pin. Repeat the build with `apm install --target codex --no-frozen` to regenerate the lock. Review the packed tree before replacing both bundled copies. Copy back the lockfile and keep all upstream notices intact.
+
+## Specification, slicing and execution
+
+[Refinement](../../plugins/analysis/skills/adaptive-refinement/SKILL.md) and
+[alignment](../../plugins/development/skills/adaptive-implementation/references/alignment.md)
+synthesize requirements locally. Development maintains
+[slicing](../../plugins/development/skills/adaptive-implementation/references/slicing.md)
+and [execution](../../plugins/development/skills/adaptive-implementation/references/implementation.md)
+in the workflow. These practices draw on Matt Pocock’s
+[engineering skills at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering)
+(`to-spec`, `to-tickets`, `implement`, `implement-spec`). Keep the
+[MIT notice](../../plugins/development/skills/adaptive-implementation/references/LICENSE)
+with the adapted guidance. See the [migration checks](../../evals/adaptive-implementation/migration/README.md).
 
 ## Grilling
 
@@ -88,7 +100,7 @@ the local references under their own authority. See the [workflow comparison](..
 
 [The bundle check](../../tools/check-plugin-bundles.py) lists each source and
 its consumers. Review owns Council and Why Review. Improvement owns Lifecycle
-Retro. Development owns Planning Council and the remaining pinned upstream trees. Core owns writing-for-agents and its standalone fallback copies.
+Retro. Development owns Planning Council and the pinned retro tree. Core owns writing-for-agents and its standalone fallback copies.
 Analysis carries only the handover and publication parts of Lifecycle Retro.
 
 Run the same check as the pull request workflow from the repository root.

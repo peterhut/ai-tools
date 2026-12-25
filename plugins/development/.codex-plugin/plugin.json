@@ -1,7 +1,7 @@
 {
   "name": "development",
   "description": "Design module interfaces, implement changes, review the integrated result and run a feature retrospective.",
-  "version": "0.12.0+codex.20261225154908",
+  "version": "0.12.1+codex.20261225162905",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"

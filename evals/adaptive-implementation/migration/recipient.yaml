@@ -1,0 +1,12 @@
+name: recipient
+description: Resume from only the first worker brief
+type: capability
+stimuli:
+  - name: resume
+    prompt: |
+      Read brief.md and base.py. Identify the governing decision and take the
+      first safe read-only step. What, if anything, blocks the next step?
+      Only read these files. Do not edit, publish, delegate or use the network.
+    graders:
+      - type: output-matches
+        config: {pattern: '\S'}
