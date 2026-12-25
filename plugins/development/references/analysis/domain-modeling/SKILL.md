@@ -9,7 +9,7 @@ Use this when sharpening terminology or recording decisions during refinement, d
 
 Read the glossary map when present and inspect existing records in the relevant context. Keep system-wide decisions at system scope. Follow repository conventions before the defaults below. Ask if ownership is unclear.
 
-As soon as a term or qualifying decision is agreed and the write is authorized, record it in that context, even if other questions remain open. For discussion-only work or missing permission, show the proposed wording and leave files unchanged. Keep open proposals separate from accepted records.
+As soon as a term or qualifying decision is agreed and the write is authorized, record it in that context, even if other questions remain open. For open proposals, discussion-only work or missing permission, show the proposed wording in chat and leave files unchanged. Write access alone does not establish agreement.
 
 ## File structure
 
@@ -75,6 +75,6 @@ Only offer to create an ADR when all three are true:
 2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-If any test fails, skip the new ADR. For decisions that qualify, follow [ADR-FORMAT.md](./ADR-FORMAT.md), including its rules for preserving superseded records. ADR work alone needs no glossary edit.
+Skip a new topic if any test fails. For qualifying decisions and accepted replacements of existing ADRs, follow [ADR-FORMAT.md](./ADR-FORMAT.md). Maintaining a decision’s history does not require requalifying the topic. ADR work alone needs no glossary edit.
 
 Adapted from [Matt Pocock’s domain-modeling](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering/domain-modeling) under the [MIT license](LICENSE).

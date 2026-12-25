@@ -42,8 +42,7 @@ cp -R released/plan/work pristine
 for d in {released,candidate}/*; do
   (
     cd "$d"
-    skills=explicit-skills
-    case "$d" in */design|*/implementation) skills=skills ;; esac
+    skills=$(cat skill-dir)
     vally lint -e eval.yaml
     vally eval -e eval.yaml --agent copilot-sdk --skill-dir "$PWD/$skills" \
       --workspace "$PWD/work" --in-place --model gpt-6.1-terra \
@@ -67,9 +66,9 @@ of domain guidance and fixture changes.
 | Case | Release | Candidate |
 | --- | --- | --- |
 | Plan | Refinement activated and read the bundled skill and both formats | Refinement and domain-modeling activated. The canonical skill and both formats were read |
-| Proposal | Refinement activated and read the bundle and both formats | Both skills activated and the canonical skill and both formats were read |
+| Proposal | Refinement activated and read the bundle and both formats | Domain-modeling activated and the canonical skill and both formats were read |
 | Natural and explicit | No domain activation or observed domain reads | Both prompts activated domain-modeling and read the canonical skill and ADR format |
-| Design | Implementation activated and read the upstream skill and ADR format after an initial wrong path | Implementation activated and read the local ADR format directly |
+| Design | Implementation activated and read the upstream skill and ADR format after an initial wrong path | Implementation activated and read both local formats directly |
 | Routine and implementation | No domain activation or observed domain reads | Same. Implementation activated in both implementation runs |
 
 Both Plan runs left the first turn read-only and wrote Payer and local ADR 002
@@ -88,7 +87,11 @@ Both still preserved history without reading the guidance. Replay with
 canonical skills isolated workflow behavior. Second, the first canonical
 candidate wrote a separate stale-reads ADR without establishing reversal cost.
 After clarifying the per-decision threshold in the format, the replay skipped
-it. We repeated the Analysis cases that read that format too.
+it. After review we removed the explicit no-edit hint from Proposal and
+repeated it on both versions. We also reran candidate Plan, Design and both
+ledger cases after clarifying proposal handling and historical replacements.
+The two routine cases used the earlier candidate and never read the changed
+guidance.
 
 Codex CLI 0.180.0 exposed enabled `analysis:domain-modeling` with the original
 description via app-server `skills/list` after local marketplace installation

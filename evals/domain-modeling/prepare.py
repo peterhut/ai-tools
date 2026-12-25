@@ -23,7 +23,7 @@ CASES = {
     ]),
     "proposal": ("analysis", "domain-modeling", [
         "Discuss a proposed GLOSSARY.md entry for Billing's Payer and draft an ADR for "
-        "regional ledgers versus one shared ledger. Nothing decided. Discussion only, no edits."
+        "regional ledgers versus one shared ledger. Nothing decided."
     ]),
     "natural": ("analysis", "domain-modeling", [ADR]),
     "explicit": ("analysis", "domain-modeling", ["/domain-modeling " + ADR]),
@@ -69,6 +69,8 @@ def stage(version, name, plugin, skill, prompts):
         subprocess.run(["tar", "-x"], cwd=path, input=archive, check=True)
     else:
         shutil.copytree(ROOT / "plugins" / plugin, path, dirs_exist_ok=True)
+    entrypoints = "skills" if plugin == "development" else "explicit-skills"
+    (path / "skill-dir").write_text(entrypoints + "\n")
     fixture(path / "work")
     config = {"required": [skill]} if skill else {"disallowed": ["domain-modeling"]}
     spec = {"name": name, "description": "Domain modeling adoption", "type": "capability",
