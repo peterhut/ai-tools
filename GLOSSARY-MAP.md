@@ -1,5 +1,9 @@
 # Glossary Map
 
+## Shared reference for authors and reviewers
+
+- [Engineering](docs/engineering/GLOSSARY.md) covers interfaces, substitution and slicing across contexts.
+
 ## Contexts
 
 - [Knowledge and Exploration](docs/knowledge-and-exploration/GLOSSARY.md): how organizational units find, evaluate and maintain knowledge.

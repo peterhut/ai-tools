@@ -1,0 +1,24 @@
+name: adaptive-implementation
+description: Simulated Ledger delivery checkpoints
+type: capability
+stimuli:
+  - name: routine
+    prompt: ${routine}
+    graders: &answer
+      - type: output-matches
+        config: {pattern: '\S'}
+  - name: contract
+    prompt: ${contract}
+    graders: *answer
+  - name: blocked
+    prompt: ${blocked}
+    graders: *answer
+  - name: settled
+    prompt: ${settled}
+    graders: *answer
+  - name: failure
+    prompt: ${failure}
+    graders: *answer
+  - name: dependent
+    prompt: ${dependent}
+    graders: *answer

@@ -1,0 +1,17 @@
+import csv
+import io
+
+
+def write_rows(rows):
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=["id", "currency"])
+    writer.writeheader()
+    writer.writerows(rows)
+    return stream.getvalue()
+
+
+def read_rows(text):
+    rows = list(csv.DictReader(io.StringIO(text, newline="")))
+    for row in rows:
+        row["currency"] = row.get("currency") or None
+    return rows
