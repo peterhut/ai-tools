@@ -5,7 +5,11 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Use this when sharpening terminology or recording decisions during refinement, design or implementation. When simply using settled language, read the glossary and proceed.
+
+Read the glossary map when present and inspect existing records in the relevant context. Keep system-wide decisions at system scope. Follow repository conventions before the defaults below. Ask if ownership is unclear.
+
+As soon as a term or qualifying decision is agreed and the write is authorized, record it in that context, even if other questions remain open. For discussion-only work or missing permission, show the proposed wording and leave files unchanged. Keep open proposals separate from accepted records.
 
 ## File structure
 
@@ -59,7 +63,7 @@ When the user states how something works, check whether the code agrees. If you 
 
 ### Update GLOSSARY.md inline
 
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
 `GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
@@ -71,4 +75,6 @@ Only offer to create an ADR when all three are true:
 2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+If any test fails, skip the new ADR. For decisions that qualify, follow [ADR-FORMAT.md](./ADR-FORMAT.md), including its rules for preserving superseded records. ADR work alone needs no glossary edit.
+
+Adapted from [Matt Pocock’s domain-modeling](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering/domain-modeling) under the [MIT license](LICENSE).

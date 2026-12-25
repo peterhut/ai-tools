@@ -1,6 +1,6 @@
 # ADR Format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+Follow the repository’s location, numbering, status and link conventions. By default, within the applicable context, ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
 Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
@@ -23,7 +23,11 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 ## When a decision changes
 
-The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When the code moves on from an ADR, write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it. Also delete any ADR that fails the bar below.
+Code shows current behaviour. A discrepancy alone does not establish a new decision.
+
+When an accepted decision replaces an earlier one, write the replacement first. Explain why the approach changed and identify the new record as current. Keep the earlier ADR and its rationale intact. Mark it superseded and link it to the replacement, for example `Status: Superseded by [0004 Queued exports](0004-queued-exports.md)`. Check the link and verify that only the replacement reads as current.
+
+Leave unrelated history alone. Never delete or rewrite old decisions to enforce today’s threshold.
 
 ## Numbering
 
@@ -31,7 +35,7 @@ Scan `docs/adr/` for the highest existing number and increment by one.
 
 ## When to offer an ADR
 
-All three of these must be true:
+Apply all three tests to each proposed ADR independently. A consequence of a decision belongs in that record unless it qualifies on its own. If the evidence for any test is missing, skip the separate ADR.
 
 1. **Hard to reverse**: the cost of changing your mind later is meaningful
 2. **Surprising without context**: a future reader will look at the code and wonder "why on earth did they do it this way?"

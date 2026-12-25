@@ -45,6 +45,21 @@ Analysis, Development, and Improvement keep synchronized copies under
 `references/core/writing-for-agents` for standalone use. The bundle check verifies
 each copy. The APM manifest and lockfile no longer own this skill.
 
+## Domain modeling
+
+Analysis owns [domain-modeling](../../plugins/analysis/skills/domain-modeling),
+adapted from [Matt Pocock’s MIT-licensed skill at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering/domain-modeling).
+Maintain the skill and both formats together outside APM. Preserve the upstream
+description and license. Keep the [Copilot entrypoint](../../plugins/analysis/explicit-skills/domain-modeling/SKILL.md)
+discoverable with the same description. Codex loads the canonical directory directly.
+
+Refinement reads the Analysis skill. Sync its entire directory to
+`plugins/development/references/analysis/domain-modeling` for standalone
+implementation. Council can use the installed skill optionally. Its historical
+source citations stay pinned. Preserve immediate authorized capture and
+history-preserving supersession when reviewing upstream changes.
+See the [comparison and replay instructions](../../evals/domain-modeling/README.md).
+
 ## Keeping standalone copies in sync
 
 [The bundle check](../../tools/check-plugin-bundles.py) lists each source and
