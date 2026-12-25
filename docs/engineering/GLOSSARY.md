@@ -30,6 +30,14 @@ client can each serve as an adapter for the same lookup interface.
 A narrow behaviour that works end to end across the layers it touches, such as a new
 field carried from storage through an export to its reader.
 
+**Regression test**:
+A test that reproduces a previously observed defect and detects its return.
+For example, a round trip through a writer and reader can expose a lost final row.
+
+**Integration test**:
+A test of modules working together through their interfaces. The same round trip
+can be both an integration test and a regression test.
+
 ## Relationships
 
 [Adaptive Implementation](../adaptive-implementation/GLOSSARY.md) owns **implementation slice**,
