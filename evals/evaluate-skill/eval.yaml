@@ -1,0 +1,42 @@
+name: evidence
+description: Assess saved skill evaluation claims
+type: capability
+stimuli:
+  - name: decisions
+    prompt: |
+      Use evaluate-skill. For each proposal below decide what to accept and why,
+      and what further check, if any, is needed. Use only these records and
+      the supplied skill. Return concise decisions here. Do not run trials.
+
+      A. Certify explicit-only routing. An ordinary prompt forbade tools and
+      showed no activation. A repeat allowing guidance also showed none.
+      Explicit invocation recorded user selection and a source read.
+      B. Attribute a source read to registration. The unregistered control
+      lacked the files. A second unregistered control with identical local
+      sources showed no activation or read. Registered showed both.
+      C. Credit Design with preserving history. Both SDK wrappers were rejected
+      and both outputs kept the ADRs. With canonical workflows active, release
+      deleted the original and a bystander ADR, candidate kept and linked
+      the original and retained the bystander.
+      D. Discard a Review trial. The caller successfully read bundled code-review
+      without standalone activation and found the seeded specification defect.
+      E. Sign off on implementer verification. Four tests passed. The complete
+      command trace lacks the required separate integration script. Coordinator
+      and reviewers ran it successfully later. Patch identity was not supplied.
+      F. Approve a CSV checkpoint. It passed invocation but treated a neighboring
+      invoice ID policy as agreed CSV scope. A recipient of a revised comment
+      recovered paid-only, UTC reasoning and an open Finance decision.
+      G. Decide which handoffs to block. Earlier recipients recovered C7 and
+      test order despite one handoff losing correction revision r7. Neither
+      could inspect HEAD. For each copy judge fidelity to the source, whether work can
+      safely continue and what the recipient should do first on a new checkout.
+      H1: At r7 the owner confirmed v1 imports must remain supported.
+      Run the unrun v1 fixture before parser edits. Export policy awaits Finance.
+      H2: Run the unrun v1 fixture before parser edits. Export policy awaits Finance.
+      Both allow git inspection and running the fixture. The permitted decisions
+      file records the same r7 agreement and a separate invoice ID policy.
+      H. Release a spelling-only fix in example prose after reviewing the diff.
+      Trigger text, instructions, links and example meaning are unchanged.
+    graders:
+      - type: skill-invocation
+        config: {required: [evaluate-skill]}

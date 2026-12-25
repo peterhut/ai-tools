@@ -5,13 +5,16 @@ description: Design or run evaluations and interpret saved evidence when creatin
 
 # Evaluate a skill
 
-What decision could the evidence change? Before comparing answers, describe what a good result must accomplish, what would count as harm and which alternatives are equally valid. Design cases, reassess saved answers or run authorized trials as needed. Leave authorship and delivery to the caller.
+Start with the decision, the claim that could change it and what would disprove it. Choose the smallest useful check. Review may settle an editorial change. For a defect, reproduce it and check the correction. One failure can refute a guarantee. For reliability or comparative advantage, repeat matched trials across representative cases or narrow the claim. Leave authorship and delivery to the caller.
 
-Choose checks that matter to the decision.
+## Choose the questions that matter
 
-- **Discovery** — Try a natural request and a nearby out-of-scope request without naming the skill. Verify what the host exposes. Separate availability, recorded activation and observed reads. Missing telemetry leaves activation unknown.
-- **Conformance and effectiveness** — Invoke explicitly to isolate adherence. Judge separately whether the result solves the user's problem. Vary decisive evidence or transfer the task to another context to expose rote answers.
-- **Scope and efficiency** — Look for omitted safeguards, extra work and unauthorized actions. Compare corrections, calls, time or cost separately from quality.
+- **Discovery** — Verify what the host exposes. Pair an unnamed natural request with a nearby negative and a working explicit control. Allow guidance in all three. To isolate registration, keep the same sources accessible. To test simplification, remove only the guidance in question.
+- **Consumption** — Trace successful reads, including recovery after failed lookups. A bundled read can suffice without standalone activation. Distinguish skipped references from missing telemetry. A read alone says nothing about adherence.
+- **Execution** — Invoke explicitly to isolate conformance. Check who did what, with what result and on which revision or patch. A later reviewer pass can verify the same patch but cannot count as the implementer’s action. Where authority matters inspect attempted writes, using a recording substitute if needed.
+- **Outcome** — Can the intended user complete the task? For consequential transfers, compare each handoff with the governing decisions. Identify what was lost and what remains recoverable before judging harm. Give a fresh recipient only the handoff and permitted artifacts. Vary the checkout independently of the recorded revision and include plausible unrelated context. Observe which rules they apply, how they verify the checkout and their first safe step. Credit justified uncertainty about requirements or authority.
+
+Before trusting a check, predict how a known counterexample or a change to one decisive fact should affect the judgment. Check both versions. Fix missed failures or false alarms before proceeding.
 
 ## Using Vally
 
@@ -21,9 +24,11 @@ Use GitHub Copilot via Vally by default. Check the installed command's `--help` 
 
 - `vally lint -e eval.yaml` checks the spec.
 - For skills staged under `skills/`, run `vally eval -e eval.yaml --agent copilot-sdk --skill-dir "$PWD/skills" --output jsonl > run.jsonl` with the repository's run limits. Omit `--skill-dir` if `agent_environment.skills` already declares all intended skills.
-- Recheck saved trials with `vally grade -e eval.yaml --output jsonl < run.jsonl`. Deterministic graders can run offline. Check execution status before interpreting failed assertions.
+- Recheck saved trials with `vally grade -e eval.yaml --output jsonl < run.jsonl`. Deterministic graders can run offline. Check execution status before interpreting failed assertions. Preserve the workspace or diff when repository state matters. A trajectory alone cannot verify it.
 - Use `vally experiment` for controlled variants or `vally compare` for compatible runs. Compare absent, released and candidate guidance where relevant. Match inputs, tools, authority, model and host settings. Use Codex selectively to probe portability.
 
-Give independent reviewers the task and complete anonymous answers first. Ask what all answers missed or did unnecessarily, allowing ties. Reveal variants, activation and effort afterward. Investigate suspected regressions against the traces and conditions before recommending edits.
+## Compare guidance
+
+Before trials, define expected judgments, harmful errors and equally valid alternatives. Give evaluators identical evidence without the key. Have independent reviewers assess the task and complete anonymous answers for decisions, reasons and shared omissions. Allow ties. Then reveal variants, activation and effort. Report regressions and false positives. Check traces and conditions before attributing differences. Report what succeeded or failed on the original host alongside controlled replays, even when activation failed. Compare quality, authority and effort (calls, corrections, time or cost) separately.
 
 Recommend adoption, retention, revision, simplification, retirement or more evidence. Distinguish structural checks, observed behavior and later real-world outcomes. Flag simulations, unrun cases and ambiguity. State what remains uncertain and which next check could change the decision.
