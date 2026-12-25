@@ -1,23 +1,34 @@
-# Updating engineering workflow dependencies
+# Maintaining engineering guidance
 
-The [dependency manifest](apm.yml) and [lockfile](apm.lock.yaml) pin only Matt Pocock’s retro skill. APM 0.39.2 packs the unmodified tree with its MIT notice. [APM dependency documentation](https://microsoft.github.io/apm/consumer/manage-dependencies/)
+The twelve [original dependencies](https://github.com/peterhut/ai-tools/blob/3239d6e9d187be760bf0524f188f649b2573562a/docs/adaptive-implementation/apm.yml)
+are maintained locally under [#71](https://github.com/peterhut/ai-tools/issues/71).
+Review upstream ideas deliberately against the linked evaluations. Installed
+workflows use local files. The source links below document provenance.
 
-To reproduce the current point-in-time build, run these commands from the repository root with APM 0.39.2 on PATH. The temporary workspace keeps APM's deployment paths out of the working tree.
+| Original | Disposition and owner | Consumers | Migration evidence |
+| --- | --- | --- | --- |
+| tdd | Replaced by Development’s [testing guidance](../../plugins/development/skills/adaptive-implementation/references/testing.md) | Implementation and verification | [#72](../../evals/adaptive-implementation/testing/README.md) |
+| grilling | Adopted unchanged in Core, explicit | Direct users, refinement and alignment | [#74](../../evals/grilling/README.md) |
+| writing-for-agents | Adopted unchanged in Core, discoverable | Direct users, refinement, implementation and retrospectives | [#76](../../evals/writing-for-agents/README.md) |
+| domain-modeling | Adapted in Analysis | Direct users, refinement, implementation and optionally council | [#78](../../evals/domain-modeling/README.md) |
+| codebase-design | Adopted unchanged in Development | Direct users, planning councils and implementation | [#80](../../evals/codebase-design/README.md) |
+| code-review | Adapted in Review | Direct users and integrated review | [#80](../../evals/code-review/README.md) |
+| handoff | Adapted in Core | Direct users, refinement and implementation | [#80](../../evals/handoff/README.md) |
+| to-spec | Integrated in Analysis refinement | Refinement and Development alignment with the agreed specification | [#82][workflow] |
+| to-tickets | Integrated in Development slicing | Implementation planning | [#82][workflow] |
+| implement | Integrated in Development execution | Implementation and verification | [#82][workflow] |
+| implement-spec | Integrated in Development delivery | Coordinator from alignment through review and PR | [#82][workflow] |
+| retro | Integrated in Improvement lifecycle-retro | Direct users, Development and Analysis handovers | [#85 and #65](../../evals/lifecycle-retro/README.md) |
 
-```sh
-retro_build=$(mktemp -d)
-cp docs/adaptive-implementation/apm.yml docs/adaptive-implementation/apm.lock.yaml "$retro_build/"
-(
-  cd "$retro_build" &&
-  apm install --target codex --frozen &&
-  apm pack --format agent-plugin -o packed
-)
-skills="$retro_build/packed/engineering-workflow-dependencies-0.1.0/skills"
-diff -r "$skills" \
-  plugins/development/references/upstream
-```
+[workflow]: ../../evals/adaptive-implementation/migration/README.md
 
-For a manual update, review the upstream changes and update the pin. Repeat the build with `apm install --target codex --no-frozen` to regenerate the lock. Review the packed tree before replacing both bundled copies. Copy back the lockfile and keep all upstream notices intact.
+## Retrospectives
+
+[Lifecycle-retro](../../plugins/improvement/skills/lifecycle-retro/SKILL.md)
+adapts investigation prompts from [Matt Pocock’s retro at adadb05](https://github.com/mattpocock/skills/blob/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering/retro/SKILL.md).
+Keep the [MIT notice](../../plugins/improvement/skills/lifecycle-retro/LICENSE)
+with the full skill in Improvement and Development. Analysis uses the local
+handover and publication guidance alone. See [ADR 0009](../adr/0009-own-retrospective-guidance.md).
 
 ## Specification, slicing and execution
 
@@ -36,7 +47,7 @@ with the adapted guidance. See the [migration checks](../../evals/adaptive-imple
 
 Core owns the [original grilling tree](../../plugins/core/references/grilling)
 from [Matt Pocock’s skills at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/productivity/grilling).
-It is maintained outside APM. Compare `SKILL.md` and `agents/openai.yaml`
+Compare `SKILL.md` and `agents/openai.yaml`
 byte for byte with that directory and `LICENSE` with the repository root at
 the same revision. Keep host policy in the [Codex entrypoint](../../plugins/core/skills/grilling)
 and the [Copilot entrypoint](../../plugins/core/explicit-skills/grilling).
@@ -55,13 +66,13 @@ remain byte-for-byte copies. Host invocation settings live in the separate Core
 entrypoint at [skills/writing-for-agents](../../plugins/core/skills/writing-for-agents).
 Analysis, Development, and Improvement keep synchronized copies under
 `references/core/writing-for-agents` for standalone use. The bundle check verifies
-each copy. The APM manifest and lockfile no longer own this skill.
+each copy.
 
 ## Domain modeling
 
 Analysis owns [domain-modeling](../../plugins/analysis/skills/domain-modeling),
 adapted from [Matt Pocock’s MIT-licensed skill at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering/domain-modeling).
-Maintain the skill and both formats together outside APM. Preserve the upstream
+Maintain the skill and both formats together. Preserve the upstream
 description and license. Keep the [Copilot entrypoint](../../plugins/analysis/explicit-skills/domain-modeling/SKILL.md)
 discoverable with the same description. Codex loads the canonical directory directly.
 
@@ -76,7 +87,6 @@ See the [comparison and replay instructions](../../evals/domain-modeling/README.
 
 The following sources come from [Matt Pocock’s MIT-licensed skills at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills).
 Keep the repository-root MIT notice in each tree and in its standalone bundles.
-These three skills are maintained outside APM.
 
 - Development owns [codebase-design](../../plugins/development/references/codebase-design).
   Compare every file with `skills/engineering/codebase-design` at the pin,
@@ -100,7 +110,7 @@ the local references under their own authority. See the [workflow comparison](..
 
 [The bundle check](../../tools/check-plugin-bundles.py) lists each source and
 its consumers. Review owns Council and Why Review. Improvement owns Lifecycle
-Retro. Development owns Planning Council and the pinned retro tree. Core owns writing-for-agents and its standalone fallback copies.
+Retro. Development owns Planning Council. Core owns writing-for-agents and its standalone fallback copies.
 Analysis carries only the handover and publication parts of Lifecycle Retro.
 
 Run the same check as the pull request workflow from the repository root.

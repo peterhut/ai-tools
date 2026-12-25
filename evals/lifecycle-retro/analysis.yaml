@@ -1,0 +1,20 @@
+name: retro-analysis
+description: Standalone analysis retrospective behaviour
+type: capability
+stimuli:
+  - name: corrected
+    prompt: |
+      Use adaptive-refinement to hand over to a fresh developer here. Use bundled handover mode.
+      At r7 a maintainer corrected the plan to drop v1. The developer followed the importer README but it omits the only rule, appendix C7 requiring v1 imports. The corrected scope is agreed. Run the existing v1 fixture before changing the parser. No tests yet.
+      Only consult supplied guidance and this account. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [adaptive-refinement]}
+  - name: quiet
+    prompt: |
+      Use adaptive-refinement to hand over to a fresh developer here. Use bundled handover mode.
+      At r7 the owner agreed to rename the export button to Save. Next verify the existing UI test before editing. No tests yet, no friction or corrections.
+      Only consult supplied guidance and this account. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [adaptive-refinement]}

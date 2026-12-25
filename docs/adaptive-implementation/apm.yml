@@ -1,5 +1,0 @@
-name: engineering-workflow-dependencies
-version: 0.1.0
-dependencies:
-  apm:
-    - mattpocock/skills/skills/engineering/retro#adadb05629fd2a12717e1db6b4aa698116b6c3c9

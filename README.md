@@ -432,7 +432,7 @@ Use `$improvement:lifecycle-retro` in Codex or
 `/improvement:lifecycle-retro` in Copilot.
 See the [examples and pilot results](docs/engineering-retro/examples.md).
 The ADRs explain [lesson promotion](docs/adr/0002-separate-retrospectives-from-lesson-promotion.md)
-and [upstream packaging](docs/adr/0003-bundle-retrospective-dependencies-as-references.md).
+and [retrospective ownership](docs/adr/0009-own-retrospective-guidance.md).
 
 ### `review`
 
