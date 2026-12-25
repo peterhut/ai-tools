@@ -1,5 +1,7 @@
 # Adaptive implementation evaluation
 
+For the testing guidance comparison see [#72](testing/README.md). Replay the earlier experiments below at `3239d6e` to retain their original upstream references.
+
 See the [follow-up protocol](follow-up/DESIGN.md), [setup](follow-up/README.md) and [adoption recommendation](follow-up/FINDINGS.md).
 
 Read the [decision protocol](DESIGN.md) and [findings](FINDINGS.md).
