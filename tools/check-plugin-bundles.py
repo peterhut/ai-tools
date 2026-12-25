@@ -31,7 +31,6 @@ def bundles():
     yield ("development/skills/codebase-design/SKILL.md",
            "development/explicit-skills/codebase-design/SKILL.md")
     yield "review/skills/code-review", "development/references/review/code-review"
-    yield "development/references/upstream/retro", "improvement/references/upstream/retro"
 
 
 def git(*args):

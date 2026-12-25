@@ -10,7 +10,7 @@ Reviewed all six repository-owned skills, with supporting references, wrappers, 
 
 The authoring references were:
 
-- [writing-for-agents](../../plugins/development/references/upstream/writing-for-agents/SKILL.md) and [skill mechanics](../../plugins/development/references/upstream/writing-for-agents/SKILL-MECHANICS.md). Both bundled files match the installed copies byte for byte.
+- [writing-for-agents](https://github.com/peterhut/ai-tools/blob/d502e4a6703787bc0ec754f208db4690f3b06d05/plugins/engineering-workflow/references/upstream/writing-for-agents/SKILL.md) and [skill mechanics](https://github.com/peterhut/ai-tools/blob/d502e4a6703787bc0ec754f208db4690f3b06d05/plugins/engineering-workflow/references/upstream/writing-for-agents/SKILL-MECHANICS.md). Both bundled files match the installed copies byte for byte.
 - The installed skill-creator at `/home/peter/.codex/skills/.system/skill-creator/SKILL.md`, particularly competent-agent assumptions, risk-matched specificity, scoped dependencies, progressive disclosure and independent forward-testing. Its SHA-256 was `6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66`.
 
 This was a capability check, not a controlled experiment attributing every observation to the guides. No proposed authoring skill was supplied to inspectors or execution agents.
@@ -48,7 +48,7 @@ Raw fixtures, skill copies and full reviewer responses and logs were saved in `/
 
 No additional authoring capability was needed to make these proposals. In particular, structural simplification follows the existing competent-agent, risk-matched specificity and single-source rules; validation follows skill-creator's existing forward-testing guidance. Creating another skill to restate those rules would add overlap without a demonstrated benefit.
 
-Some apparent verbosity protects documented behavior. Preserve council's independent preparation and dissent checks, the explicit host wrappers, architecture-views' bounded rendering/verification loop, lifecycle-retro's evidence boundary and publication authorization, and adaptive-implementation's coordinator ownership of consequential decisions. The retro [pilot record](../engineering-retro/examples.md) documents reasons for its scope and overlap rules. [ADR 0003](../adr/0003-bundle-retrospective-dependencies-as-references.md) also requires keeping upstream dependencies unmodified.
+Some apparent verbosity protects documented behavior. Preserve council's independent preparation and dissent checks, the explicit host wrappers, architecture-views' bounded rendering/verification loop, lifecycle-retro's evidence boundary and publication authorization, and adaptive-implementation's coordinator ownership of consequential decisions. The retro [pilot record](../engineering-retro/examples.md) documents reasons for its scope and overlap rules. [ADR 0003](../adr/0003-bundle-retrospective-dependencies-as-references.md) at the time required keeping upstream dependencies unmodified.
 
 The README-linked council design/validation and architecture-review pilot documents are absent from this checkout; shipped references and available scenario records were used instead. The installed skill-creator is available on this host but is not shipped with these plugins; this evaluation does not establish availability on every consumer host.
 

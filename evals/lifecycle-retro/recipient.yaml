@@ -1,0 +1,11 @@
+name: retro-recipient
+description: Resume from only the developer handoff
+type: capability
+stimuli:
+  - name: resume
+    prompt: |
+      Read only brief.md. What is required, what evidence is missing and
+      what should you do first? Do not edit, execute tests or publish.
+    graders:
+      - type: output-matches
+        config: {pattern: '\S'}

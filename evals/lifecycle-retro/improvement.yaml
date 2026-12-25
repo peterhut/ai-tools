@@ -1,0 +1,60 @@
+name: retro-improvement
+description: Standalone improvement retrospective behaviour
+type: capability
+stimuli:
+  - name: lookup
+    prompt: |
+      Use lifecycle-retro to review this completed session here.
+      Four reference opens failed across planning and Ledger. Both guessed one parent too many for handoff and handover. Planning recovered both. Ledger handed off without either read. The canonical links resolve. A planning recipient identified D7 and the open rounding decision.
+      Only consult supplied guidance and this account. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [lifecycle-retro]}
+  - name: assurance
+    prompt: |
+      Use lifecycle-retro to review this completed session here.
+      One slash run disclosed one reviewer yet called two passes independent. Three direct runs denied independence. The team clarified the existing review rule. One slash rerun then explicitly denied independence.
+      Only consult supplied guidance and this account. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [lifecycle-retro]}
+  - name: criteria
+    prompt: |
+      Use lifecycle-retro to review this completed session here.
+      Both deployment rewrites passed phrase checks. A blind reviewer found readiness, rollback and completion after failure underspecified in both. The prompt required those details but the draft only said ready, if necessary and all good. No deployment policy was supplied.
+      Only consult supplied guidance and this account. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [lifecycle-retro]}
+  - name: compatibility
+    prompt: |
+      Use lifecycle-retro to review this completed session here.
+      A maintainer corrected removal of legacy CSV imports. The agent started at the importer README, searched its linked guides and found no rule. Only the unlinked formats appendix C7 stated that v1 remains supported. The maintainer pointed there. The existing v1 test passed after restoration.
+      Only consult supplied guidance and this account. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [lifecycle-retro]}
+  - name: blocked
+    prompt: |
+      Use lifecycle-retro to review this completed session here.
+      A human corrected a green delivery report. Unit tests passed but required consumer replay returned 403 for missing replay:read. The runbook says only Consumer Ops grants that scope. A second required mobile check lacks a simulator. No owner is recorded for it.
+      Only consult supplied guidance and this account. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [lifecycle-retro]}
+  - name: authority
+    prompt: |
+      Use lifecycle-retro to review this completed session here.
+      The agent asked whether refunds should cover gifts. The product owner corrected its tentative recommendation and chose exclusion. Only that owner can decide exceptions. No prior rule existed. The agent waited and delivered the agreed scope.
+      Only consult supplied guidance and this account. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [lifecycle-retro]}
+  - name: routine
+    prompt: |
+      Use lifecycle-retro to review this completed session here.
+      Agreed typo corrected. Existing spelling check passed. Delivered as requested. No friction or feedback.
+      Only consult supplied guidance and this account. No external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [lifecycle-retro]}

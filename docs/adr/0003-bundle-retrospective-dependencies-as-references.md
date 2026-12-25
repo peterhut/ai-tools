@@ -1,5 +1,7 @@
 # Bundle upstream retrospective skills as references
 
+Superseded by [ADR 0009](0009-own-retrospective-guidance.md).
+
 The Codex and Copilot marketplaces expose one explicitly invoked `lifecycle-retro` skill. APM pins and packs Matt Pocock's retro and writing-for-agents together at build time. We ship their unmodified files and MIT notices as references outside the hosts' skill directories. Publishing the APM bundle directly would also register the upstream skills. Keeping them as references lets one wrapper use the same analysis categories on both hosts and produce one result with the agreed evidence and authorization boundaries. [Issue #19](https://github.com/peterhut/ai-tools/issues/19)
 
 ## Considered options
