@@ -20,6 +20,20 @@ diff -r "$skills" \
 
 For a manual update, review the upstream changes and change the pins together. Repeat the build with `apm install --target codex --no-frozen` to regenerate the lock. Review and reapply the patch to the packed trees before replacing the tracked references. Refresh the patch if either call site changes. Copy back the lockfile and keep all upstream notices intact.
 
+## Grilling
+
+Core owns the [original grilling tree](../../plugins/core/references/grilling)
+from [Matt Pocock’s skills at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/productivity/grilling).
+It is maintained outside APM. Compare `SKILL.md` and `agents/openai.yaml`
+byte for byte with that directory and `LICENSE` with the repository root at
+the same revision. Keep host policy in the [Codex entrypoint](../../plugins/core/skills/grilling)
+and the [Copilot entrypoint](../../plugins/core/explicit-skills/grilling).
+Copilot searches the explicit directory first.
+
+Analysis and Development bundle this tree at `references/core/grilling`.
+Their workflows read it locally under their existing decision rules.
+See the [invocation and workflow checks](../../evals/grilling/README.md).
+
 ## Keeping standalone copies in sync
 
 [The bundle check](../../tools/check-plugin-bundles.py) lists each source and
@@ -42,7 +56,7 @@ plugin as described in [AGENTS.md](../../AGENTS.md). Stage new files before
 checking release versions against the base.
 
 Prefer discovering optional shared skills through the host. Bundle only
-guidance needed for standalone behavior. Keep Core separate.
+guidance needed for standalone behavior. Discover Core’s coordination and work item context skills separately.
 
 Check the [workflow scenarios](scenarios.md) and [standalone retro examples](../engineering-retro/examples.md) for behavioral changes. In particular, check scope alignment, publication boundaries, integrated review, and independence before exchanging rationale. Run the repository's version and plugin validators. Consumers install through their native marketplace.
 

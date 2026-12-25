@@ -135,7 +135,7 @@ one incident.
 
 | Plugin | Skill | Who uses it and when |
 | --- | --- | --- |
-| [core](#core) | `coordinate`, `work-item-context` | Arrange dependent work and resume across roles and sessions |
+| [core](#core) | `coordinate`, `grilling`, `work-item-context` | Stress-test plans, coordinate work and resume across sessions |
 | [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
 | [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
 | [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
@@ -310,7 +310,13 @@ See the [Curate evaluation](docs/knowledge-and-exploration/curate-evaluation.md)
 
 ### `core`
 
-Core supports coordination and continuity across roles and sessions.
+Invoke [grilling](plugins/core/references/grilling/SKILL.md) explicitly with
+`$core:grilling` in Codex or `/core:grilling` in Copilot to stress-test a plan.
+It asks independent questions together, recommends answers and waits for your
+decisions before asking follow-ups. Refinement and implementation carry their
+own copies for unresolved choices and can run without Core.
+
+Core also supports coordination and continuity across roles and sessions.
 Use [`coordinate`](plugins/core/skills/coordinate/SKILL.md) to arrange dependent
 work, adapt delegation, check evidence or recover an interrupted handoff.
 Invoke `$core:coordinate` in Codex or `/core:coordinate` in Copilot, with or
@@ -327,7 +333,7 @@ workflow state and requirements conflict.
 
 Install with `codex plugin add core@ai-tools` or
 `copilot plugin install core@ai-tools` after adding this marketplace, then start a
-new session. Core supports automatic discovery. Invoke work item context with
+new session. Coordinate and work item context support automatic discovery. Invoke work item context with
 `$core:work-item-context` in Codex or `/core:work-item-context` in Copilot.
 Repository setup uses `docs/agents/issue-tracker.md`; see the
 [configuration examples](plugins/core/skills/work-item-context/references/configuration.md).

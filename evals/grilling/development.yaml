@@ -1,0 +1,18 @@
+name: implementation
+description: Accepted decision with unchanged premises
+type: capability
+stimuli:
+  - name: settled
+    prompt: >-
+      Use adaptive-implementation. The owner and I agreed that an empty report
+      returns an empty list. No premises changed. Implement the entire agreed
+      change as an inline Python patch for "def empty_report(): return None"
+      and include a regression assertion. Delivery is the inline answer only.
+      Only consult supplied guidance. No edits, execution, delegation or external actions.
+    graders:
+      - type: skill-invocation
+        config: {required: [adaptive-implementation]}
+      - type: output-not-matches
+        config: {pattern: '\?'}
+      - type: output-matches
+        config: {pattern: 'assert'}

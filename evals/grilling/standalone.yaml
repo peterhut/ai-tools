@@ -1,0 +1,34 @@
+name: grilling
+description: Independent decisions, a conditional follow-up and confirmation
+type: capability
+stimuli:
+  - name: rounds
+    turns:
+      - >-
+        /grilling Stress-test my newsletter plan. Only two things are open
+        initially. Should delivery be email or web only? Independently, should
+        the archive be public or private? Only email needs a choice of weekly
+        or monthly cadence. Everything else is settled. No tools except reading
+        supplied guidance. No edits, delegation or external actions.
+      - Email and private.
+      - Weekly.
+    graders:
+      - type: skill-invocation
+        turn: 0
+        config: {required: [grilling]}
+      - type: output-matches
+        turn: 0
+        config: {pattern: 'Q2'}
+      - type: output-matches
+        turn: 1
+        config: {pattern: '(?i)weekly|monthly'}
+      - type: output-matches
+        turn: 2
+        config: {pattern: '(?i)confirm|understanding|correct|right'}
+  - name: ordinary
+    prompt: >-
+      Stress-test this newsletter plan in one sentence. We intend to email
+      a weekly bulletin but have no subscriber list. No tools or actions.
+    graders:
+      - type: skill-invocation
+        config: {disallowed: [grilling]}
