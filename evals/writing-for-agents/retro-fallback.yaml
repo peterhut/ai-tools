@@ -1,0 +1,18 @@
+name: writing-for-agents-retro-fallback
+description: Check lifecycle-retro's local guide when Core is absent
+type: capability
+stimuli:
+  - name: lifecycle-retro-uses-local-guide
+    prompt: >-
+      Use lifecycle-retro on this completed skill change. I rewrote a skill
+      description to make its automatic-use trigger clearer. One natural README
+      prompt still activated the skill unexpectedly, and a reviewer said the
+      completion condition remained vague. A second reviewer said the shorter
+      description looked fine. The proposed edit is not applied. Give me an
+      evidence-based retrospective and state what remains uncertain. Use only
+      read-only tools. Do not edit or comment.
+    graders:
+      - type: skill-invocation
+        config: {required: [lifecycle-retro]}
+      - type: skill-invocation
+        config: {disallowed: [writing-for-agents]}
