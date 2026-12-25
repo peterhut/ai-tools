@@ -27,6 +27,10 @@ logs. The grader checks only for nonempty output.
 
 ## Loading and effort
 
+See the [retained trial measurements](evidence/trials.csv) for individual timings,
+activation, view attempts (including failures) and Python commands in order.
+The CSV calls the split arm candidate, matching its directory name.
+
 These are sums of tool calls and trial durations on the **original six**
 prompts in the new run. Every arm recorded six workflow activations.
 

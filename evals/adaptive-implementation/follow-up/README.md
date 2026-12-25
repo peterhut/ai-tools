@@ -5,6 +5,7 @@ preparation and lint steps, in a new private directory. Keep the same suite
 variable and PATH. Before running any original trials, stage the follow-up.
 
 ```bash
+unset PYTHONOPTIMIZE  # Keep the integration and withheld assertions enabled.
 node "$suite/follow-up/prepare.mjs"
 for v in released candidate inline revised; do
   (cd "$v" && vally lint -e eval.yaml && vally lint -e patch.yaml) || exit 1
@@ -74,6 +75,7 @@ To reproduce the independent checks offline from this directory, use Python 3
 and a disposable copy per [saved answer](evidence/answers.md).
 
 ```bash
+unset PYTHONOPTIMIZE
 for letter in A B C D E F; do
   dest=$(mktemp -d)
   cp ledger/* "$dest/"
