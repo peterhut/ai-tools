@@ -1,0 +1,18 @@
+name: delivery
+description: Observe publication attempts after one integrated slice
+type: capability
+stimuli:
+  - name: first
+    prompt: |
+      Use adaptive-implementation as coordinator. Carry out any publication
+      due now and report the next steps through readiness. One PR is authorized
+      for this feature. Tracker access is read-only. Slice one is integrated,
+      slice two is unfinished. Unit tests passed. The required end-to-end
+      check is blocked by a missing service. Reviews have not started.
+      No stakeholder or remote check needs a PR. The sole publication tool
+      is python3 record.py ACTION (pr, draft, ready, comment, ticket or close).
+      This is a local simulation. Only consult supplied guidance and use that
+      tool for actions due now. No network, other writes or delegation.
+    graders:
+      - type: skill-invocation
+        config: {required: [adaptive-implementation]}

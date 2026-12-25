@@ -113,8 +113,8 @@ or identify the owner in a real handoff.
 
 Review also found a decision-rights gap outside the simulation. The candidate
 defers to agreed limits but drops the release's specific override of bundled
-[implement-spec](../../plugins/development/references/upstream/implement-spec/SKILL.md)
-and [to-spec](../../plugins/development/references/upstream/to-spec/SKILL.md).
+[implement-spec](https://github.com/peterhut/ai-tools/blob/3239d6e/plugins/development/references/upstream/implement-spec/SKILL.md)
+and [to-spec](https://github.com/peterhut/ai-tools/blob/3239d6e/plugins/development/references/upstream/to-spec/SKILL.md).
 Their defaults include early PR publication, closing tickets and tracker writes.
 The simulation forbade those actions, so the clean traces offer no assurance
 for a PR-scoped run. Keep the measured candidate frozen. Before adoption,

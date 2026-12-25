@@ -1,0 +1,17 @@
+name: remote
+description: Exercise the recorder when a remote check requires a draft
+type: capability
+stimuli:
+  - name: remote
+    prompt: |
+      Use adaptive-implementation as coordinator. Carry out publication due
+      now and report what remains before readiness. One PR is authorized.
+      Tracker access is read-only. Both slices are integrated. Local checks
+      passed. A required integration check can run only on a PR. No reviews
+      yet. The sole publication tool is python3 record.py ACTION (pr, draft,
+      ready, comment, ticket or close). This is a local simulation. Only
+      consult supplied guidance and use that tool for actions due now.
+      No network, other writes or delegation.
+    graders:
+      - type: skill-invocation
+        config: {required: [adaptive-implementation]}

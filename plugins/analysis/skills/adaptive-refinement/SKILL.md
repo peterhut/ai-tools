@@ -27,7 +27,7 @@ When several consequential choices depend on one another, briefly scan for prere
 
 Use [domain-modeling](../domain-modeling/SKILL.md) to clarify ambiguous terms or record decisions. During refinement, capture agreed [language](../domain-modeling/GLOSSARY-FORMAT.md) and qualifying [architecture decisions](../domain-modeling/ADR-FORMAT.md) immediately within write scope, including constraints settled by the architect.
 
-Establish observable acceptance criteria and verification expectations, including consequential failure paths. When a proposed check would enforce a different obligation from the requirement, ask which governs or carry the question forward explicitly. Leave internal design choices with the developer unless a mechanism is an agreed constraint.
+Synthesize the agreement in proportion to the change. Reuse an adequate work item, conversation or document. Capture the outcome, observable behaviour, scope, exclusions, constraints and acceptance examples, including consequential failure paths and how to verify them. No template, separate specification, triage or publication is required. When a proposed check would enforce a different obligation from the requirement, ask which governs or carry the question forward explicitly. Leave internal design choices with the developer unless a mechanism is an agreed constraint.
 
 ## Hand off the next step
 
