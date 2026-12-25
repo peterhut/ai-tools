@@ -217,31 +217,7 @@ dependencies:
   - path: LICENSE
     source: LICENSE
     hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-- repo_url: mattpocock/skills
-  name: writing-for-agents
-  host: github.com
-  resolved_commit: adadb05629fd2a12717e1db6b4aa698116b6c3c9
-  resolved_ref: adadb05629fd2a12717e1db6b4aa698116b6c3c9
-  version: unknown
-  virtual_path: skills/productivity/writing-for-agents
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/writing-for-agents
-  - .agents/skills/writing-for-agents/LICENSE
-  - .agents/skills/writing-for-agents/SKILL-MECHANICS.md
-  - .agents/skills/writing-for-agents/SKILL.md
-  - .agents/skills/writing-for-agents/agents/openai.yaml
-  deployed_file_hashes:
-    .agents/skills/writing-for-agents/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-    .agents/skills/writing-for-agents/SKILL-MECHANICS.md: sha256:c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059
-    .agents/skills/writing-for-agents/SKILL.md: sha256:551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a
-    .agents/skills/writing-for-agents/agents/openai.yaml: sha256:eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b
-  content_hash: sha256:dfc57c19e0f7a7e9c371966d765700d74ecae7694377c095095ee94f6fd216b3
-  carried_licenses:
-  - path: LICENSE
-    source: LICENSE
-    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+
 deployments:
 - kind: project-relative
   target: codex
@@ -603,48 +579,3 @@ deployments:
   - mattpocock/skills/skills/engineering/to-tickets
   active_owner: mattpocock/skills/skills/engineering/to-tickets
   content_hash: sha256:21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090
-- kind: project-relative
-  target: codex
-  value: .agents/skills/writing-for-agents
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/productivity/writing-for-agents
-  active_owner: mattpocock/skills/skills/productivity/writing-for-agents
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/writing-for-agents/LICENSE
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/productivity/writing-for-agents
-  active_owner: mattpocock/skills/skills/productivity/writing-for-agents
-  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/writing-for-agents/SKILL-MECHANICS.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/productivity/writing-for-agents
-  active_owner: mattpocock/skills/skills/productivity/writing-for-agents
-  content_hash: sha256:c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059
-- kind: project-relative
-  target: codex
-  value: .agents/skills/writing-for-agents/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/productivity/writing-for-agents
-  active_owner: mattpocock/skills/skills/productivity/writing-for-agents
-  content_hash: sha256:551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/writing-for-agents/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - mattpocock/skills/skills/productivity/writing-for-agents
-  active_owner: mattpocock/skills/skills/productivity/writing-for-agents
-  content_hash: sha256:eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b

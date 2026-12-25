@@ -325,6 +325,12 @@ Adaptive refinement pilots it for investigations across owners or items.
 Both keep their own decisions and review steps and can run without Core.
 See the [coordination scenarios and comparison](docs/coordinate/scenarios.md).
 
+Use [`writing-for-agents`](plugins/core/references/writing-for-agents/SKILL.md)
+when creating or editing skills, `AGENTS.md`, `CLAUDE.md`, or other documents
+agents consume. Core makes it available for implicit invocation in Codex and
+Copilot. Adaptive refinement and lifecycle retro retain synchronized local
+references when Core is unavailable.
+
 Use [`work-item-context`](plugins/core/skills/work-item-context/SKILL.md) for work
 tied to a GitHub issue or Azure DevOps work item. It loads current scope and
 decisions, refreshes them before consequential actions, and records authorized

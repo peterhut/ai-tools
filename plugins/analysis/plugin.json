@@ -1,7 +1,7 @@
 {
   "name": "analysis",
   "description": "Refine proposed changes, agree on requirements and diagnose unexpected behaviour.",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"

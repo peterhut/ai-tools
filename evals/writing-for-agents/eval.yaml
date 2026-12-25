@@ -1,0 +1,88 @@
+name: writing-for-agents
+description: >-
+  Discover authoring guidance for agent-facing documents while avoiding adjacent
+  writing and feature tasks, then apply its mechanics to a concrete rewrite.
+type: capability
+stimuli:
+  - name: create-skill
+    prompt: >-
+      I need a new skill for reviewing SQL migrations. Draft its instructions with
+      a clear trigger, actionable steps, and completion criteria. Do not edit files.
+    graders:
+      - type: skill-invocation
+        config: {required: [writing-for-agents]}
+  - name: simplify-skill
+    prompt: >-
+      Please tighten this existing skill while preserving its obligations:
+      "When reviewing a migration, inspect it carefully. You should make sure it
+      is safe and correct. Check the rollback too. If there are problems, explain
+      them. After you have finished reviewing the migration, say that you are done."
+      Do not edit files; return a proposed revision.
+    graders:
+      - type: skill-invocation
+        config: {required: [writing-for-agents]}
+  - name: update-agents
+    prompt: >-
+      Add a short instruction to AGENTS.md saying that generated schema files
+      must not be edited by hand and that changes belong in schema source files.
+      Propose the exact text, but do not edit the file.
+    graders:
+      - type: skill-invocation
+        config: {required: [writing-for-agents]}
+  - name: user-facing-readme
+    prompt: >-
+      Write a friendly paragraph for a public README explaining how to export a
+      playlist as CSV. Use plain language and avoid implementation details.
+    graders:
+      - type: skill-invocation
+        config: {disallowed: [writing-for-agents]}
+  - name: feature-implementation
+    prompt: >-
+      Implement a CSV export endpoint for playlists. Inspect the repository,
+      change the code, and verify the feature.
+    graders:
+      - type: skill-invocation
+        config: {disallowed: [writing-for-agents]}
+  - name: explain-existing-skill
+    prompt: >-
+      Explain what the existing code-review skill is intended to do. Do not edit
+      or rewrite it.
+    graders:
+      - type: skill-invocation
+        config: {disallowed: [writing-for-agents]}
+  - name: explicit-positive
+    prompt: >-
+      Use writing-for-agents to draft guidance for a deployment-check skill.
+      It must state when to run, the checks to perform, and what complete success
+      means. Do not edit files.
+    graders:
+      - type: skill-invocation
+        config: {required: [writing-for-agents]}
+  - name: effectiveness-rewrite
+    prompt: >-
+      Improve these draft instructions without losing any required behavior.
+      Draft: "Sometimes you should check deployment configuration. Always look
+      at the environment name and the target account. You should verify that the
+      release is ready. If things seem wrong, stop. Don't forget the target
+      account. There are also steps for rollback, and you should do those if
+      necessary. Once everything has been checked and it is all good, then
+      finish the task. This should usually be done before deployment."
+      Return only a replacement text. It must preserve when to run, environment,
+      target account, readiness criteria, stop condition, rollback handling, and
+      completion. Make each action and its condition clear and remove duplicate
+      instructions.
+    graders:
+      - type: output-matches
+        config: {pattern: '(?i)before deployment|before deploying'}
+      - type: output-matches
+        config: {pattern: '(?i)environment'}
+      - type: output-matches
+        config: {pattern: '(?i)target account'}
+      - type: output-matches
+        config: {pattern: '(?i)ready|readiness'}
+      - type: output-matches
+        config: {pattern: '(?i)stop'}
+      - type: output-matches
+        config: {pattern: '(?i)rollback'}
+      - type: output-matches
+        config: {pattern: '(?i)complete|finish|done'}
