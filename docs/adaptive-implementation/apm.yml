@@ -4,7 +4,6 @@ dependencies:
   apm:
     - mattpocock/skills/skills/engineering/code-review#adadb05629fd2a12717e1db6b4aa698116b6c3c9
     - mattpocock/skills/skills/engineering/codebase-design#adadb05629fd2a12717e1db6b4aa698116b6c3c9
-    - mattpocock/skills/skills/engineering/domain-modeling#adadb05629fd2a12717e1db6b4aa698116b6c3c9
     - mattpocock/skills/skills/engineering/implement#adadb05629fd2a12717e1db6b4aa698116b6c3c9
     - mattpocock/skills/skills/engineering/implement-spec#adadb05629fd2a12717e1db6b4aa698116b6c3c9
     - mattpocock/skills/skills/engineering/retro#adadb05629fd2a12717e1db6b4aa698116b6c3c9

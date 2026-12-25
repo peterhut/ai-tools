@@ -126,7 +126,7 @@ one incident.
 
 | Plugin | Skills | Contribution |
 | --- | --- | --- |
-| [analysis](#analysis) | `adaptive-refinement`, `investigate` | Clarify requirements or explain unexpected behaviour |
+| [analysis](#analysis) | `adaptive-refinement`, `domain-modeling`, `investigate` | Clarify requirements or explain unexpected behaviour |
 | [development](#development) | `adaptive-implementation` | Design, implement, verify and deliver a change |
 | [review](#review) | `assess-maintainability`, `why-review`, `council` | Independently assess a codebase or change |
 | Operations (planned) | No package yet | Verify releases, diagnose incidents and confirm recovery |
@@ -353,6 +353,14 @@ and can continue standalone. See the [design](docs/work-item-context/design.md),
 including the documented M365 import path and its connector requirements.
 
 ### `analysis`
+
+[Domain modeling](plugins/analysis/skills/domain-modeling/SKILL.md) can activate
+when you clarify terminology, edit a glossary or record an ADR. Invoke it with
+`$analysis:domain-modeling` in Codex or `/analysis:domain-modeling` in Copilot.
+Refinement and implementation record agreed terms and qualifying decisions
+as they arise when writes are authorized. Discussion stays in chat. Replacements
+link forward from the original ADR so its rationale remains available.
+Using established vocabulary alone needs no modeling session.
 
 Invoke [`adaptive-refinement`](plugins/analysis/skills/adaptive-refinement/SKILL.md)
 to investigate a proposed change, clarify decisions with the responsible people,

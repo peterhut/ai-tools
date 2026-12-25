@@ -25,8 +25,9 @@ def bundles():
     yield retro, "development/references/lifecycle-retro"
     for file in ("handover.md", "publication.md"):
         yield f"{retro}/references/{file}", f"analysis/references/lifecycle-retro/{file}"
+    yield "analysis/skills/domain-modeling", "development/references/analysis/domain-modeling"
     for role, skills in {
-        "analysis": ("codebase-design", "domain-modeling", "handoff"),
+        "analysis": ("codebase-design", "handoff"),
         "improvement": ("retro",),
     }.items():
         for skill in skills:

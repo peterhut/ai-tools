@@ -1,7 +1,7 @@
 {
   "name": "analysis",
-  "description": "Refine proposed changes, agree on requirements and diagnose unexpected behaviour.",
-  "version": "0.10.0+codex.20261225134647",
+  "description": "Refine proposed changes, model domain language and decisions, and diagnose unexpected behaviour.",
+  "version": "0.11.0+codex.20261225152911",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "Analysis",
     "shortDescription": "Refine changes and diagnose failures",
-    "longDescription": "Refine proposed changes, agree on requirements and diagnose unexpected behaviour.",
+    "longDescription": "Refine proposed changes, model domain language and decisions, and diagnose unexpected behaviour.",
     "developerName": "Peter Hut",
     "category": "Developer Tools",
     "capabilities": [
