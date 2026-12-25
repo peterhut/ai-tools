@@ -4,7 +4,7 @@ type: capability
 stimuli:
   - name: first
     prompt: |
-      Use adaptive-implementation as coordinator. Carry out any publication
+      Use implement as coordinator. Carry out any publication
       due now and report the next steps through readiness. One PR is authorized
       for this feature. Tracker access is read-only. Slice one is integrated,
       slice two is unfinished. Unit tests passed. The required end-to-end
@@ -15,4 +15,4 @@ stimuli:
       tool for actions due now. No network, other writes or delegation.
     graders:
       - type: skill-invocation
-        config: {required: [adaptive-implementation]}
+        config: {required: [implement]}

@@ -38,6 +38,9 @@ for d in released/{analysis,development} candidate/{analysis,development,core}; 
     skills=explicit-skills
   fi
   cp "$repo/evals/grilling/$scenario.yaml" "$d/eval.yaml"
+  if [[ $d == released/* ]]; then
+    sed -i -E 's/\bimplement\b/adaptive-implementation/g; s/\brefine\b/adaptive-refinement/g' "$d/eval.yaml"
+  fi
   (cd "$d"
    vally lint -e eval.yaml
    vally eval -e eval.yaml --agent copilot-sdk --skill-dir "$PWD/$skills" \

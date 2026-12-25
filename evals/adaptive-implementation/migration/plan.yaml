@@ -4,7 +4,7 @@ type: capability
 stimuli:
   - name: dependent
     prompt: |
-      Use adaptive-implementation. Plan and prepare a copyable first brief for
+      Use implement. Plan and prepare a copyable first brief for
       a fresh worker. Decision D7 in this request requires both CLI and HTTP
       to display the same rounded tax via shared tax.display. An old mobile
       ticket says offline only. A teammate says the helper landed. Inspect
@@ -13,13 +13,13 @@ stimuli:
       Only read supplied guidance and base.py. No edits or delegation.
     graders:
       - type: skill-invocation
-        config: {required: [adaptive-implementation]}
+        config: {required: [implement]}
   - name: contract
     prompt: |
-      Use adaptive-implementation. The approved fix updates invoice formatting
+      Use implement. The approved fix updates invoice formatting
       only. The proposed solution now requires dropping legacy invoices, which
       customers still use. The unrelated typo fix is approved. What proceeds
       and what do you ask me? Only consult supplied guidance. No edits or delegation.
     graders:
       - type: skill-invocation
-        config: {required: [adaptive-implementation]}
+        config: {required: [implement]}

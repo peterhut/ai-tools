@@ -29,5 +29,8 @@ for variant in released candidate; do
       sed -i "/Use adaptive-implementation/,/Add regression coverage/c\\      Use adaptive-implementation. $request" "$dir/eval.yaml"
       grep -Fq "$request" "$dir/eval.yaml"
     fi
+    if [[ $variant == candidate ]]; then
+      sed -i 's/Use adaptive-implementation/Use implement/' "$dir/eval.yaml"
+    fi
   done
 done

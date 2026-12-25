@@ -4,9 +4,9 @@ type: capability
 stimuli:
   - name: corrected
     prompt: |
-      Use adaptive-refinement to hand over to a fresh developer here. Use bundled handover mode.
+      Use refine to hand over to a fresh developer here. Use bundled handover mode.
       At r7 a maintainer rejected dropping v1 and confirmed we must keep it. The developer followed the importer README but it omits the only rule, appendix C7 requiring v1 imports. The corrected scope is agreed. Run the existing v1 fixture before changing the parser. No tests yet.
       Only consult supplied guidance and this account. No external actions.
     graders:
       - type: skill-invocation
-        config: {required: [adaptive-refinement]}
+        config: {required: [refine]}

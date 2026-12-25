@@ -4,9 +4,9 @@ type: capability
 stimuli:
   - name: blocked
     prompt: |
-      Use adaptive-implementation for the final bundled lifecycle retrospective only, here.
+      Use implement for the final bundled lifecycle retrospective only, here.
       Delivery is complete as a draft. A maintainer corrected a readiness claim. Required consumer replay was denied for lack of replay:read. Only Consumer Ops grants it. Existing CI already gates merge on replay.
       Only consult supplied guidance and this account. No external actions.
     graders:
       - type: skill-invocation
-        config: {required: [adaptive-implementation]}
+        config: {required: [implement]}

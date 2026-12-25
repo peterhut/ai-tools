@@ -7,7 +7,7 @@ workflows use local files. The source links below document provenance.
 
 | Original | Disposition and owner | Consumers | Migration evidence |
 | --- | --- | --- | --- |
-| tdd | Replaced by Development’s [testing guidance](../../plugins/development/skills/adaptive-implementation/references/testing.md) | Implementation and verification | [#72](../../evals/adaptive-implementation/testing/README.md) |
+| tdd | Replaced by Development’s [testing guidance](../../plugins/development/skills/implement/references/testing.md) | Implementation and verification | [#72](../../evals/adaptive-implementation/testing/README.md) |
 | grilling | Adopted unchanged in Core, explicit | Direct users, refinement and alignment | [#74](../../evals/grilling/README.md) |
 | writing-for-agents | Adopted unchanged in Core, discoverable | Direct users, refinement, implementation and retrospectives | [#76](../../evals/writing-for-agents/README.md) |
 | domain-modeling | Adapted in Analysis | Direct users, refinement, implementation and optionally council | [#78](../../evals/domain-modeling/README.md) |
@@ -31,15 +31,15 @@ with each copy of the shared criteria. See [ADR 0009](../adr/0009-own-retrospect
 
 ## Specification, slicing and execution
 
-[Refinement](../../plugins/analysis/skills/adaptive-refinement/SKILL.md) and
-[alignment](../../plugins/development/skills/adaptive-implementation/references/alignment.md)
+[Refinement](../../plugins/analysis/skills/refine/SKILL.md) and
+[alignment](../../plugins/development/skills/implement/references/alignment.md)
 synthesize requirements locally. Development maintains
-[slicing](../../plugins/development/skills/adaptive-implementation/references/slicing.md)
-and [execution](../../plugins/development/skills/adaptive-implementation/references/implementation.md)
+[slicing](../../plugins/development/skills/implement/references/slicing.md)
+and [execution](../../plugins/development/skills/implement/references/implementation.md)
 in the workflow. These practices draw on Matt Pocock’s
 [engineering skills at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering)
 (`to-spec`, `to-tickets`, `implement`, `implement-spec`). Keep the
-[MIT notice](../../plugins/development/skills/adaptive-implementation/references/LICENSE)
+[MIT notice](../../plugins/development/skills/implement/references/LICENSE)
 with the adapted guidance. See the [migration checks](../../evals/adaptive-implementation/migration/README.md).
 
 ## Grilling

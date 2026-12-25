@@ -20,8 +20,8 @@ def bundles():
     yield "core/references/writing-for-agents", "development/references/core/writing-for-agents"
     yield "core/references/writing-for-agents", "improvement/references/core/writing-for-agents"
     yield "review/skills/why-review", "development/references/architecture/why-review"
-    yield ("development/skills/adaptive-implementation/references/planning-council.md",
-           "analysis/skills/adaptive-refinement/references/planning-council.md")
+    yield ("development/skills/implement/references/planning-council.md",
+           "analysis/skills/refine/references/planning-council.md")
     yield "analysis/skills/domain-modeling", "development/references/analysis/domain-modeling"
     yield "development/references/codebase-design", "analysis/references/codebase-design"
     yield ("development/skills/codebase-design/SKILL.md",

@@ -1,9 +1,9 @@
 ---
-name: adaptive-refinement
+name: refine
 description: Refine a proposed change, clarify product or architecture decisions, or resume refinement across roles and prepare a developer design handoff.
 ---
 
-# Adaptive refinement
+# Refinement
 
 Help the responsible humans clarify conflicts and reduce risk enough for the next step. Start from the requested contribution and scale inquiry to uncertainty and consequence. Refinement ends with an agreed next step or an actionable account of what prevents it.
 

@@ -1,6 +1,6 @@
 interface:
-  display_name: "Adaptive Implementation"
+  display_name: "Implement"
   short_description: "Coordinate implementation from alignment to delivery"
-  default_prompt: "Use $development:adaptive-implementation to implement this change."
+  default_prompt: "Use $development:implement to implement this change."
 policy:
   allow_implicit_invocation: false
