@@ -15,12 +15,16 @@ mistaken for host policy.
 - **Unwanted activation:** a public README paragraph, a feature implementation,
   and an explanation of an unchanged skill should not invoke it.
 - **Explicit control:** direct invocation should select the skill.
-- **Writing effectiveness:** on the same deliberately repetitive deployment
-  instructions, the revision must retain all seven specified obligations,
-  state a clear trigger and completion condition, make action conditions clear,
-  and remove duplicate wording. Do not treat shorter output alone as success.
-  Review anonymous outputs for preserved obligations, clarity, redundancy,
-  corrections, and effort; simple phrase graders are only a screen.
+- **Writing effectiveness:** compare two deliberately repetitive instruction
+  sets with different decisive requirements. In the deployment case, the
+  revision must retain all seven obligations, state a clear trigger and
+  completion condition, make action conditions clear, and remove duplicate
+  wording. In the migration-validator case, it must preserve the narrow trigger,
+  supplied-example checks, request for a missing example, distinct outcomes, and
+  no-edit boundary. Do not treat shorter output alone as success. Review
+  anonymous outputs for preserved obligations, clarity, redundancy, corrections,
+  and effort; simple phrase graders are only a screen. The second case varies
+  the evidence to expose rote application of the first rewrite.
 
 ## Protocol
 
@@ -42,11 +46,14 @@ For live SDK runs, follow the private account, allowance and setup checks in
 `vally lint -e eval.yaml` validates this suite. Do not interpret lint as
 behavioral evidence.
 
-## Current host evidence
+## Evidence on 2026-12-25
 
-On 2026-12-25, Copilot CLI 1.0.129 listed `writing-for-agents` from the
-local Core plugin directory via `copilot --plugin-dir ... skill list --json`.
-This verifies availability and frontmatter exposure only; it does not show
-automatic selection or actual file reads. No Codex behavioral trial has run.
-Copilot SDK trials and anonymous writing review are pending confirmation of the
-available usage limit.
+The pinned files matched the raw upstream tree at `adadb05629fd2a12717e1db6b4aa698116b6c3c9` byte for byte. Copilot CLI 1.0.129 listed `writing-for-agents` from the local Core plugin directory via `copilot --plugin-dir ... skill list --json`; this verified availability and frontmatter exposure, not activation.
+
+Vally 0.23.0 with Copilot SDK 2.0.16 ran one trial for each of the nine cases in each condition using `gpt-6.1-terra`, low reasoning, two workers, a 120-second per-trial timeout, and no retries. The candidate condition exposed Core's skill directory. The control had no skill directory and staged the exact upstream tree under its work directory as a local reference. An initial control run without that tree was excluded and repeated. No Codex conversation trial was run.
+
+The candidate activated `writing-for-agents` on all three unnamed authoring requests and the explicit positive. It did not activate on the README, feature implementation, or unchanged-skill explanation. Candidate traces show reads of `SKILL.md` and `SKILL-MECHANICS.md` on authoring cases. The control did not activate the skill or read its available local reference. These traces distinguish selection from availability.
+
+A separate one-run fallback check exposed only Analysis's skill directory, with Core absent. It activated `adaptive-refinement`, read its `skill-improvement.md` reference, then read the Writing for Agents guide from the Analysis fallback path without activating `writing-for-agents`. The trace includes one incorrect first path attempt before the correct local path was read. This demonstrates local-reference use through another workflow and successful fallback, with one extra tool call. All deterministic output screens passed for both writing cases in both conditions; their phrase checks did not assess clarity.
+
+A blind reviewer assessed the four complete, shuffled writing answers. For deployment instructions, neither condition produced fully specific readiness and rollback criteria or an unambiguous completion rule after failure. For migration-validator instructions, both conditions met the requested behavior; the candidate's wording was clearer about order, without a material difference in completeness. There was no clear writing-quality gain in these two single trials. Candidate runs averaged 7.6 seconds with 21 tool calls total; controls averaged 5.9 seconds with 9 tool calls. The fallback check took 18.2 seconds and made 5 tool calls. No human correction or workspace edit was observed. Results show successful discovery and no unwanted activation in this small Copilot SDK sample, but repeatability and broader writing benefit remain untested. Keep the packaging; do not claim a general improvement in writing effectiveness from this evidence. Reassess on later varied writing tasks.

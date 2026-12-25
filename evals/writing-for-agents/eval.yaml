@@ -86,3 +86,37 @@ stimuli:
         config: {pattern: '(?i)rollback'}
       - type: output-matches
         config: {pattern: '(?i)complete|finish|done'}
+  - name: effectiveness-evidence-shift
+    prompt: >-
+      Improve these draft instructions without losing any required behavior.
+      Draft: "Run the skill whenever a validator changes, and also whenever
+      anything about migrations changes. Check whether the candidate is about
+      creating or editing a migration-validator skill. If it is not, don't run
+      the skill. For a relevant skill, inspect the trigger description and
+      required checks. Compare them with the examples the author supplied. If
+      there are no examples, ask for one before deciding whether the steps are
+      clear. Keep the author's requirements. If the required checks are all
+      clear, tell them that. If they are not clear, identify the missing action
+      and ask for the detail. Don't edit the file yourself. This is only for
+      creating or editing migration-validator skills."
+      Return only a replacement text. It must preserve the narrow trigger,
+      checking description and required checks against supplied examples,
+      asking for an example when none is supplied, the two distinct outcomes,
+      and the no-edit boundary. Remove the conflicting broad triggers and the
+      repeated final trigger statement. Make the order and completion condition
+      explicit.
+    graders:
+      - type: output-matches
+        config: {pattern: '(?i)create|edit'}
+      - type: output-matches
+        config: {pattern: '(?i)migration-validator skill'}
+      - type: output-matches
+        config: {pattern: '(?i)example'}
+      - type: output-matches
+        config: {pattern: '(?i)trigger|description'}
+      - type: output-matches
+        config: {pattern: '(?i)required checks|checks'}
+      - type: output-matches
+        config: {pattern: '(?i)ask for|request'}
+      - type: output-matches
+        config: {pattern: '(?i)do not edit|no edits|without editing'}
