@@ -1,7 +1,7 @@
 {
   "name": "improvement",
   "description": "Evaluate agent skills and learn from sessions, deliveries and sprints.",
-  "version": "0.12.0+codex.20261225181355",
+  "version": "0.12.1+codex.20261225220029",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
