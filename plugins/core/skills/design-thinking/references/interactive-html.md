@@ -32,7 +32,7 @@ Use this to choose what to test when several beliefs carry the decision. Copy th
 
 Save the file where the person can open it, outside version control unless they ask otherwise. Tell them to drag or edit the assumptions, choose one to test, then copy the summary back into the conversation.
 
-The pasted summary replaces your earlier map. Entries marked as changed are the person's judgment. Entries marked unchanged are still your suggestions. Continue with the experiment they chose, and point out when the edits change the framing.
+The pasted summary replaces your earlier map. Entries marked as changed are the person's judgment. Entries marked unchanged are still your suggestions. Continue with the experiment they chose, keep the ones listed as not chosen for later, and point out when the edits change the framing.
 
 ## Other exercises
 

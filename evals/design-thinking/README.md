@@ -10,8 +10,9 @@ records the decisions.
 [map.test.mjs](map.test.mjs) runs the [acceptance scenario](../../docs/design-thinking/sources.md#first-version)
 in Chromium: drag, edit evidence, choose a test, copy, then compare the
 clipboard with the edits. It also covers keyboard, touch at phone width,
-crowded positions, broken data, hostile text, a blocked clipboard and network
-requests. Pass a generated map to check that file too.
+crowded positions, reworded assumptions, experiments left on other assumptions,
+edits during a pending copy, broken data, hostile text, a blocked clipboard and
+network requests. Pass a generated map to check that file too.
 
 ```bash
 npm install --no-save --prefix evals/design-thinking playwright@1.65.2

@@ -188,20 +188,27 @@ function summarise() {
     if (reworded(item)) lines.push(`   Earlier wording: ${oneLine(item.start.statement)}`);
     lines.push(`   Uncertainty ${item.uncertainty}/10, impact ${item.impact}/10`);
     lines.push(`   Evidence (${item.source}): ${oneLine(item.evidence) || "none"}${carried(item, "evidence")}`);
+    // The summary replaces the map, so keep experiments written for assumptions that were not chosen.
+    if (item !== chosen) for (const [field, label] of [["test", "Not chosen, would try"], ["change", "Result that would change the decision"]]) {
+      if (oneLine(item[field]) || edits(item).includes(field)) lines.push(`   ${label}: ${oneLine(item[field]) || "none"}${carried(item, field)}`);
+    }
     lines.push(`   Status: ${notes.join("; ") || "unchanged from the starting suggestion"}`);
   }
   if (removed.length) lines.push("", "Removed by me:", ...removed.map(item => `${item.number}. ${name(item)}`));
   return lines.join("\n");
 }
 
+// Board position of a score in percent, kept inside the border at the extremes.
+const across = uncertainty => 6 + uncertainty * 8.8;
+const down = impact => 94 - impact * 8.8;
+
 function place(item) {
   // Fan out chips that share a position so each stays reachable, leaning inwards near the edges.
   const sharing = items.filter(other => other.uncertainty === item.uncertainty && other.impact === item.impact);
   sharing.forEach((other, index) => {
     const nudge = (index - (sharing.length - 1) * other.uncertainty / 10) * 30;
-    // Keep chips inside the border at the extremes.
-    other.chip.style.left = `calc(${6 + other.uncertainty * 8.8}% + ${nudge}px)`;
-    other.chip.style.top = `${94 - other.impact * 8.8}%`;
+    other.chip.style.left = `calc(${across(other.uncertainty)}% + ${nudge}px)`;
+    other.chip.style.top = `${down(other.impact)}%`;
   });
 }
 
@@ -251,8 +258,9 @@ function attach(item) {
   let grip = null;
   chip.addEventListener("pointerdown", event => {
     if (event.button) return;
-    const box = chip.getBoundingClientRect();
-    grip = { x: event.clientX - box.x - box.width / 2, y: event.clientY - box.y - box.height / 2, startX: event.clientX, startY: event.clientY, moving: false };
+    // Hold the chip by its score, not where fanning out displays it, so one axis cannot change the other.
+    const box = $("board").getBoundingClientRect();
+    grip = { x: event.clientX - box.x - box.width * across(item.uncertainty) / 100, y: event.clientY - box.y - box.height * down(item.impact) / 100, startX: event.clientX, startY: event.clientY, moving: false };
     chip.setPointerCapture(event.pointerId);
     select(item);
   });
@@ -307,13 +315,16 @@ $("remove").addEventListener("click", () => {
 
 $("copy").addEventListener("click", async () => {
   const summary = $("summary");
-  let copied = false;
-  try { await navigator.clipboard.writeText(summary.value); copied = true; } catch {
+  let copied = false, value = summary.value;
+  try { await navigator.clipboard.writeText(value); copied = true; } catch {
+    value = summary.value;
     summary.focus(); summary.select();
     try { copied = document.execCommand("copy"); } catch { /* The text stays selected for copying by hand. */ }
   }
-  if (copied) uncopied = false;
-  $("status").textContent = copied ? "Copied. Paste it into your conversation." : "Copying is blocked here. The text is selected, so copy it by hand.";
+  // An edit made while the browser was still copying is not on the clipboard.
+  const stale = copied && value !== summary.value;
+  if (copied) uncopied = stale;
+  $("status").textContent = stale ? "The map changed while copying. Copy it again." : copied ? "Copied. Paste it into your conversation." : "Copying is blocked here. The text is selected, so copy it by hand.";
 });
 window.addEventListener("beforeunload", event => { if (uncopied) event.preventDefault(); });
 

@@ -32,7 +32,19 @@ async function withPage(path, run, options = {}) {
 }
 
 const summary = page => page.locator('#summary').inputValue()
-const block = (value, number) => value.slice(value.indexOf(`\n${number}. `) + 1).split('\n').slice(0, 4).join('\n')
+const block = (value, number) => value.slice(value.indexOf(`\n${number}. `) + 1).split(/\n(?! {3})/)[0]
+const scores = async page => [Number(await page.locator('#uncertainty').inputValue()), Number(await page.locator('#impact').inputValue())]
+
+// Drag a chip by a change in score, wherever sharing a position has displayed it.
+async function drag(page, chip, [fromUncertainty, fromImpact], [uncertainty, impact]) {
+  const board = await page.locator('#board').boundingBox()
+  const box = await chip.boundingBox()
+  const [x, y] = [box.x + 20, box.y + 20]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + (uncertainty - fromUncertainty) * 0.088 * board.width, y - (impact - fromImpact) * 0.088 * board.height, { steps: 8 })
+  await page.mouse.up()
+}
 
 const checks = {
   async 'acceptance: drag, edit, choose and copy'() {
@@ -44,15 +56,10 @@ const checks = {
       assert.match(await summary(page), /I have not chosen/)
       assert.doesNotMatch(await summary(page), /by me/)
 
-      const board = await page.locator('#board').boundingBox()
-      const at = (uncertainty, impact) => [board.x + board.width * (6 + uncertainty * 8.8) / 100, board.y + board.height * (94 - impact * 8.8) / 100]
-      const chip = page.locator('.chip').first()
-      const box = await chip.boundingBox()
-      await page.mouse.move(box.x + 20, box.y + 20)
-      await page.mouse.down()
-      await page.mouse.move(...at(5, 5), { steps: 4 })
-      await page.mouse.move(...at(2, 3), { steps: 4 })
-      await page.mouse.up()
+      // A generated map may already place its first assumption at the usual destination.
+      const start = await scores(page)
+      const end = start[0] === 2 && start[1] === 3 ? [7, 6] : [2, 3]
+      await drag(page, page.locator('.chip').first(), start, end)
       await page.getByLabel('Evidence', { exact: true }).fill('Two developers knew within a day\nand postponed the migration')
       await page.getByLabel('Where the evidence comes from').selectOption('reported')
       await page.getByLabel('Test assumption 2').check()
@@ -64,12 +71,56 @@ const checks = {
 
       const copied = await page.evaluate(() => navigator.clipboard.readText())
       assert.equal(copied, await summary(page))
-      const start = data.assumptions[0]
-      assert.match(block(copied, 1), /Uncertainty 2\/10, impact 3\/10/)
-      assert.match(block(copied, 1), new RegExp(`moved by me from uncertainty ${start.uncertainty}, impact ${start.impact}`))
+      assert.ok(block(copied, 1).includes(`Uncertainty ${end[0]}/10, impact ${end[1]}/10`))
+      assert.match(block(copied, 1), new RegExp(`moved by me from uncertainty ${start[0]}, impact ${start[1]}`))
       assert.match(block(copied, 1), /Evidence \(reported\): Two developers knew within a day \/ and postponed the migration/)
       assert.ok(copied.includes(`I want to test: 2. ${data.assumptions[1].statement}`))
       assert.match(copied, /Try: Try a migration guide on one real upgrade\nResult that would change the decision: They still postpone it/)
+    })
+  },
+  async 'experiments written for other assumptions survive'() {
+    await withPage(template, async page => {
+      await page.getByLabel('Test assumption 1').check()
+      await page.getByLabel('What will we try?').fill('Time one real migration\nwith two teams')
+      await page.getByLabel('Which result would change the decision?').fill('It takes under an hour')
+      const experiment = / {3}Not chosen, would try: Time one real migration \/ with two teams\n {3}Result that would change the decision: It takes under an hour/
+      assert.doesNotMatch(block(await summary(page), 1), /Not chosen/)
+      await page.getByLabel('Test assumption 2').check()
+      const value = await summary(page)
+      assert.match(value, /I want to test: 2\. /)
+      assert.match(block(value, 1), experiment)
+      assert.doesNotMatch(block(value, 2), /Not chosen/)
+      await page.getByRole('button', { name: /^1\. / }).last().click()
+      await page.locator('#statement').fill('Developers lack time to migrate')
+      assert.equal((await summary(page)).split('[written for the earlier wording, recheck]').length - 1, 1, 'only the untouched evidence is flagged')
+    })
+  },
+  async 'dragging a fanned-out chip on one axis leaves the other alone'() {
+    const crowd = { assumptions: Array.from({ length: 4 }, (_, index) => ({ statement: `Belief ${index}`, uncertainty: 0, impact: 8 })) }
+    await withPage(variant('fan', JSON.stringify(crowd)), async page => {
+      await drag(page, page.locator('.chip').nth(3), [0, 8], [0, 4])
+      assert.match(block(await summary(page), 4), /Uncertainty 0\/10, impact 4\/10/)
+      await drag(page, page.locator('.chip').nth(2), [0, 8], [5, 8])
+      assert.match(block(await summary(page), 3), /Uncertainty 5\/10, impact 8\/10/)
+    }, { viewport: { width: 360, height: 740 } })
+  },
+  async 'an edit made during a pending copy still needs copying'() {
+    await withPage(template, async page => {
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => new Promise(done => { window.finishCopy = done }) } })
+      })
+      const warns = () => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })))
+      const copy = page.getByRole('button', { name: 'Copy summary' })
+      await page.locator('#evidence').fill('First version')
+      await copy.click()
+      await page.locator('#evidence').fill('Second version')
+      await page.evaluate(() => window.finishCopy())
+      await page.getByText('Copy it again').waitFor({ timeout: 3000 })
+      assert.equal(await warns(), true)
+      await copy.click()
+      await page.evaluate(() => window.finishCopy())
+      await page.getByText('Copied.').waitFor()
+      assert.equal(await warns(), false)
     })
   },
   async 'rewording a claim flags what was written for the old one'() {

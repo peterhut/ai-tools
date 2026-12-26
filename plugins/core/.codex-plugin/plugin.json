@@ -1,7 +1,7 @@
 {
   "name": "core",
   "description": "Explore needs and test assumptions, stress-test plans, coordinate work, prepare handoffs and recover context from GitHub or Azure DevOps.",
-  "version": "0.11.0+codex.20261226175727",
+  "version": "0.11.0+codex.20261226182524",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
