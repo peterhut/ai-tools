@@ -1,0 +1,24 @@
+name: Design thinking
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/core/skills/design-thinking/assets/**'
+      - 'evals/design-thinking/map.test.mjs'
+      - '.github/workflows/design-thinking.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  assumption-map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --prefix evals/design-thinking playwright@1.65.2
+      - run: npx --prefix evals/design-thinking playwright install --with-deps chromium
+      - run: node evals/design-thinking/map.test.mjs
