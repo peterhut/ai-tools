@@ -163,6 +163,10 @@ const oneLine = value => value.trim().replace(/\s*\n\s*/g, " / ");
 const name = item => oneLine(item.statement) || "(no statement yet)";
 const wasMoved = item => item.start && (item.uncertainty !== item.start.uncertainty || item.impact !== item.start.impact);
 const edits = item => item.start ? FIELDS.filter(field => item[field].trim() !== item.start[field]) : [];
+const reworded = item => edits(item).includes("statement");
+// Text left as it was after the claim changed was written for the earlier claim.
+const carried = (item, field) => reworded(item) && item.start[field] !== "" && item[field].trim() === item.start[field]
+  ? " [written for the earlier wording, recheck]" : "";
 
 function summarise() {
   const lines = [`Assumption map: ${text(map.title) || "Untitled"}`];
@@ -170,8 +174,8 @@ function summarise() {
   lines.push("");
   if (chosen) {
     lines.push(`I want to test: ${chosen.number}. ${name(chosen)}`);
-    lines.push(`Try: ${oneLine(chosen.test) || "not decided yet"}`);
-    lines.push(`Result that would change the decision: ${oneLine(chosen.change) || "not decided yet"}`);
+    lines.push(`Try: ${oneLine(chosen.test) || "not decided yet"}${carried(chosen, "test")}`);
+    lines.push(`Result that would change the decision: ${oneLine(chosen.change) || "not decided yet"}${carried(chosen, "change")}`);
   } else lines.push("I have not chosen an assumption to test yet.");
   lines.push("", "Assumptions, most uncertain and consequential first. Scores compare them with each other:");
   const ranked = [...items].sort((a, b) => b.uncertainty * b.impact - a.uncertainty * a.impact || a.number - b.number);
@@ -181,8 +185,9 @@ function summarise() {
     if (wasMoved(item)) notes.push(`moved by me from uncertainty ${item.start.uncertainty}, impact ${item.start.impact}`);
     if (edits(item).length) notes.push(`edited by me: ${edits(item).join(", ")}`);
     lines.push(`${item.number}. ${name(item)}`);
+    if (reworded(item)) lines.push(`   Earlier wording: ${oneLine(item.start.statement)}`);
     lines.push(`   Uncertainty ${item.uncertainty}/10, impact ${item.impact}/10`);
-    lines.push(`   Evidence (${item.source}): ${oneLine(item.evidence) || "none"}`);
+    lines.push(`   Evidence (${item.source}): ${oneLine(item.evidence) || "none"}${carried(item, "evidence")}`);
     lines.push(`   Status: ${notes.join("; ") || "unchanged from the starting suggestion"}`);
   }
   if (removed.length) lines.push("", "Removed by me:", ...removed.map(item => `${item.number}. ${name(item)}`));

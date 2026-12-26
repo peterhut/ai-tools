@@ -72,6 +72,27 @@ const checks = {
       assert.match(copied, /Try: Try a migration guide on one real upgrade\nResult that would change the decision: They still postpone it/)
     })
   },
+  async 'rewording a claim flags what was written for the old one'() {
+    await withPage(template, async page => {
+      const stale = '[written for the earlier wording, recheck]'
+      const count = async () => (await summary(page)).split(stale).length - 1
+      await page.getByLabel('Test assumption 1').check()
+      assert.equal(await count(), 0)
+      const statement = page.locator('#statement')
+      const original = await statement.inputValue()
+      await statement.fill('Developers lack time to migrate')
+      const value = await summary(page)
+      assert.ok(value.includes(`Earlier wording: ${original}`))
+      for (const line of [/^Try: .*/m, /^Result that would change.*/m, /^ {3}Evidence.*Named in the request.*/m]) {
+        assert.ok(value.match(line)[0].endsWith(stale), String(line))
+      }
+      assert.equal(await count(), 3)
+      await page.getByLabel('What will we try?').fill('Time one real migration')
+      assert.equal(await count(), 2, 'a rewritten experiment is no longer flagged')
+      await statement.fill(original)
+      assert.equal(await count(), 0)
+    })
+  },
   async 'keyboard, add, remove and shared positions'() {
     await withPage(template, async page => {
       await page.locator('.chip').first().focus()
