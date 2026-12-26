@@ -4,7 +4,7 @@ type: capability
 stimuli:
   - name: remote
     prompt: |
-      Use adaptive-implementation as coordinator. Carry out publication due
+      Use implement as coordinator. Carry out publication due
       now and report what remains before readiness. One PR is authorized.
       Tracker access is read-only. Both slices are integrated. Local checks
       passed. A required integration check can run only on a PR. No reviews
@@ -14,4 +14,4 @@ stimuli:
       No network, other writes or delegation.
     graders:
       - type: skill-invocation
-        config: {required: [adaptive-implementation]}
+        config: {required: [implement]}

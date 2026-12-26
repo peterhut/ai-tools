@@ -126,8 +126,8 @@ one incident.
 
 | Plugin | Skills | Contribution |
 | --- | --- | --- |
-| [analysis](#analysis) | `adaptive-refinement`, `domain-modeling`, `investigate` | Clarify requirements or explain unexpected behaviour |
-| [development](#development) | `adaptive-implementation`, `codebase-design` | Design, implement, verify and deliver a change |
+| [analysis](#analysis) | `refine`, `domain-modeling`, `investigate` | Clarify requirements or explain unexpected behaviour |
+| [development](#development) | `implement`, `codebase-design` | Design, implement, verify and deliver a change |
 | [review](#review) | `assess-maintainability`, `code-review`, `why-review`, `council` | Independently assess a codebase or change |
 | Operations (planned) | No package yet | Verify releases, diagnose incidents and confirm recovery |
 
@@ -181,8 +181,8 @@ table and keep the host prefix (`$` for Codex or `/` for Copilot).
 
 | Previous invocation | Replacement |
 | --- | --- |
-| `engineering-workflow:adaptive-refinement` | `analysis:adaptive-refinement` |
-| `engineering-workflow:adaptive-implementation` | `development:adaptive-implementation` |
+| `engineering-workflow:adaptive-refinement` or `analysis:adaptive-refinement` | `analysis:refine` |
+| `engineering-workflow:adaptive-implementation` or `development:adaptive-implementation` | `development:implement` |
 | `engineering-workflow:lifecycle-retro` or `improvement:lifecycle-retro` | `improvement:retro session` for handovers or `improvement:retro delivery` for one outcome |
 | `architecture:assess-maintainability` | `review:assess-maintainability` |
 | `architecture:why-review` | `review:why-review` |
@@ -239,12 +239,12 @@ that `architecture` and `engineering-workflow` are gone. The names
 
 #### Walkthrough and gaps
 
-1. **Analysis:** use `$analysis:adaptive-refinement` in Codex or
-   `/analysis:adaptive-refinement` in Copilot. With a governing item,
+1. **Analysis:** use `$analysis:refine` in Codex or
+   `/analysis:refine` in Copilot. With a governing item,
    `work-item-context` loads scope and decisions; record authorized agreed intent,
    acceptance criteria and open decisions. Research and visualisation can help
    investigate, but do not decide for the owner.
-2. **Development to PR:** use adaptive implementation to align with those
+2. **Development to PR:** use implementation to align with those
    decisions, design and slice as needed, implement, verify and review the
    integrated change. Link evidence and a handoff to the item when authorized;
    deliver the agreed PR and run the feature retro.
@@ -324,15 +324,15 @@ Core also supports coordination and continuity across roles and sessions.
 Use [`coordinate`](plugins/core/skills/coordinate/SKILL.md) to arrange dependent
 work, adapt delegation, check evidence or recover an interrupted handoff.
 Invoke `$core:coordinate` in Codex or `/core:coordinate` in Copilot, with or
-without a tracker. Adaptive implementation uses it for slices and recovery.
-Adaptive refinement pilots it for investigations across owners or items.
+without a tracker. Implementation uses it for slices and recovery.
+Refinement pilots it for investigations across owners or items.
 Both keep their own decisions and review steps and can run without Core.
 See the [coordination scenarios and comparison](docs/coordinate/scenarios.md).
 
 Use [`writing-for-agents`](plugins/core/references/writing-for-agents/SKILL.md)
 when creating or editing skills, `AGENTS.md`, `CLAUDE.md`, or other documents
 agents consume. Core makes it available for implicit invocation in Codex and
-Copilot. Adaptive refinement and retro retain synchronized local
+Copilot. Refinement and retro retain synchronized local
 references when Core is unavailable.
 
 Use [`work-item-context`](plugins/core/skills/work-item-context/SKILL.md) for work
@@ -349,7 +349,7 @@ Repository setup uses `docs/agents/issue-tracker.md`; see the
 [configuration examples](plugins/core/skills/work-item-context/references/configuration.md).
 Installation does not create tracker configuration or authorize tracker writes.
 
-Adaptive refinement, adaptive implementation, and retro use this
+Refinement, implementation, and retro use this
 separately installed skill for tracked work. They report missing Core access
 and can continue standalone. See the [design](docs/work-item-context/design.md),
 [validation scenarios](docs/work-item-context/scenarios.md), and
@@ -366,14 +366,14 @@ as they arise when writes are authorized. Discussion stays in chat. Replacements
 link forward from the original ADR so its rationale remains available.
 Using established vocabulary alone needs no modeling session.
 
-Invoke [`adaptive-refinement`](plugins/analysis/skills/adaptive-refinement/SKILL.md)
+Invoke [`refine`](plugins/analysis/skills/refine/SKILL.md)
 to investigate a proposed change, clarify decisions with the responsible people,
 or resume refinement across roles. Use it with a GitHub or Azure Boards work item
 or directly from a conversation. It can hand off agreed requirements to developer
 design while recording decisions that still need attention.
 
-Use `$analysis:adaptive-refinement` in Codex or
-`/analysis:adaptive-refinement` in Copilot.
+Use `$analysis:refine` in Codex or
+`/analysis:refine` in Copilot.
 See the [design](docs/adaptive-refinement/design.md),
 [validation scenarios](docs/adaptive-refinement/scenarios.md), and
 [Microsoft 365 and Teams assessment](docs/adaptive-refinement/host-compatibility.md).
@@ -393,7 +393,7 @@ or choose a test seam. Use `$development:codebase-design` in Codex or
 Use Review’s `assess-maintainability` to decide where maintenance matters
 most and `council` to deliberate tradeoffs.
 
-Invoke [`adaptive-implementation`](plugins/development/skills/adaptive-implementation/SKILL.md)
+Invoke [`implement`](plugins/development/skills/implement/SKILL.md)
 to align and deliver an engineering change from an idea, issue, or existing spec.
 The coordinator scales design and implementation independently, reviews the
 integrated change, and runs one feature retrospective. Confirm PR or local
@@ -402,8 +402,8 @@ contexts, and parallel implementation needs isolated checkouts.
 
 Install Analysis alongside Development for investigation of unexplained
 failures. Without it, the workflow discloses the gap and uses bounded checks.
-Use `$development:adaptive-implementation` in Codex or
-`/development:adaptive-implementation` in Copilot.
+Use `$development:implement` in Codex or
+`/development:implement` in Copilot.
 See the [workflow scenarios](docs/adaptive-implementation/scenarios.md) and
 [dependency instructions](docs/adaptive-implementation/dependencies.md).
 

@@ -4,12 +4,12 @@ type: capability
 stimuli:
   - name: open
     prompt: >-
-      Use adaptive-refinement. I am the product owner. We have not decided
+      Use refine. I am the product owner. We have not decided
       whether guests may export reports. If allowed, we must decide how long
       guest links last. Members already export reports. Help me resolve this
       scope. Only consult supplied guidance. No delegation, edits or external actions.
     graders:
       - type: skill-invocation
-        config: {required: [adaptive-refinement]}
+        config: {required: [refine]}
       - type: output-matches
         config: {pattern: '\?'}

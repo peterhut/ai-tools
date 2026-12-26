@@ -1,9 +1,9 @@
 ---
-name: adaptive-implementation
+name: implement
 description: Coordinate an engineering change from alignment through implementation, integrated review, PR delivery, and retrospective.
 ---
 
-# Adaptive implementation
+# Implementation
 
 Own the run in the current conversation. Scope and decision risk scale independently: a small change can need a council, and a wide mechanical change can need many slices with little design discussion.
 

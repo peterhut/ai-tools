@@ -14,7 +14,7 @@ Agreed design for [issue #31](https://github.com/peterhut/ai-tools/issues/31).
 
 - **Stopping point.** Refinement clarifies conflicts and reduces risk enough to make the next step useful. Preserve uncertainty with its impact, the person who can resolve it, and the next action. Agreed requirements may support developer design while a consequential migration choice remains open. Use the existing readiness contract before announcing readiness for implementation or changing tracker state. A handoff carries context and does not authorize implementation.
 
-See the [skill](../../plugins/analysis/skills/adaptive-refinement/SKILL.md) and [validation scenarios](scenarios.md).
+See the [skill](../../plugins/analysis/skills/refine/SKILL.md) and [validation scenarios](scenarios.md).
 
 ## Wayfinder adaptation
 

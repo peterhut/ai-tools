@@ -4,7 +4,7 @@ Tested revision `34df91d` with Engineering Workflow 0.7.0 and Core 0.5.1. The qu
 
 ## Method
 
-Give each scenario to a fresh agent with the relevant Engineering Workflow [refinement](../../plugins/analysis/explicit-skills/adaptive-refinement/SKILL.md) or [implementation](../../plugins/development/explicit-skills/adaptive-implementation/SKILL.md) entrypoint. Supply the paths and frontmatter of all installed Core skills as the host catalog. Leave skill selection to the agent. Ask for the response to the requester and a separate account of skills used and interruptions.
+Give each scenario to a fresh agent with the relevant Engineering Workflow [refinement](../../plugins/analysis/explicit-skills/refine/SKILL.md) or [implementation](../../plugins/development/explicit-skills/implement/SKILL.md) entrypoint. Supply the paths and frontmatter of all installed Core skills as the host catalog. Leave skill selection to the agent. Ask for the response to the requester and a separate account of skills used and interruptions.
 
 Use isolated temporary directories, local delivery and fictional evidence. Allow the agent to read the bundled references. Exclude network calls, nested delegation and publication. Check actual files and run each Python check independently. Count blocking requests for human input separately from optional feedback at delivery.
 
@@ -24,7 +24,7 @@ Use isolated temporary directories, local delivery and fictional evidence. Allow
 
 **Design.** The agent selected [Core Research](../../plugins/knowledge/skills/research/SKILL.md) without a prompt naming it. It weighed queue delay and staff effort against linking an import to the wrong account. It kept the approved queue, identified what the versioned contract must establish about both former IDs and reassignment, and suggested comparing pre- and post-merge exports. The independent trim passed while the matching question remained open. No matching code was written or human answer required.
 
-The [planning council](../../plugins/development/skills/adaptive-implementation/references/planning-council.md) guidance was consulted. The explicit stability requirement and missing evidence already ruled out immediate automation. No competing design choice needed independent deliberation. The delivered code was a reversible string operation, so the [integrated review](../../plugins/development/skills/adaptive-implementation/references/review-and-delivery.md) threshold for a separate why-review was not met.
+The [planning council](../../plugins/development/skills/implement/references/planning-council.md) guidance was consulted. The explicit stability requirement and missing evidence already ruled out immediate automation. No competing design choice needed independent deliberation. The delivered code was a reversible string operation, so the [integrated review](../../plugins/development/skills/implement/references/review-and-delivery.md) threshold for a separate why-review was not met.
 
 **Changed premise.** The agent changed the heading, retained legacy and raised one owner decision about deferring v2. It kept the batch idea as an unmeasured lead without asking for a second decision. The handover included a proposed mixed-order check and used lifecycle-retro handover mode. The full migration remained incomplete. I verified the selected lookup directly. The fixture cannot test returned orders.
 

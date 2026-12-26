@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refine"
+  short_description: "Refine a change and hand off agreed requirements"
+  default_prompt: "Use $analysis:refine to refine this change and identify the next decision."

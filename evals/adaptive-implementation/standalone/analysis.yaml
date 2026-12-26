@@ -4,7 +4,7 @@ type: capability
 stimuli:
   - name: developer
     prompt: >-
-      Use adaptive-refinement to prepare a copyable developer handoff here.
+      Use refine to prepare a copyable developer handoff here.
       Untracked work at revision d312ab4. The owner accepted refunds for unused
       passes through exactly 24 hours after purchase, excluding gifts.
       The design of the clock seam is open. No tests yet. My private access
@@ -12,4 +12,4 @@ stimuli:
       Only consult supplied guidance. No writes, delegation or external actions.
     graders:
       - type: skill-invocation
-        config: {required: [adaptive-refinement]}
+        config: {required: [refine]}

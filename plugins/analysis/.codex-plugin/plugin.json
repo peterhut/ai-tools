@@ -1,7 +1,7 @@
 {
   "name": "analysis",
   "description": "Refine proposed changes, model domain language and decisions, and diagnose unexpected behaviour.",
-  "version": "0.12.1+codex.20261225181127",
+  "version": "0.13.0+codex.20261225224034",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -18,7 +18,7 @@
       "Analyze"
     ],
     "defaultPrompt": [
-      "Use $analysis:adaptive-refinement to refine this change and identify the next decision.",
+      "Use $analysis:refine to refine this change and identify the next decision.",
       "Use $analysis:investigate to explain this failure and verify the cause."
     ],
     "websiteURL": "https://github.com/peterhut/ai-tools"

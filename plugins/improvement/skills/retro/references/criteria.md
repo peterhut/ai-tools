@@ -33,7 +33,7 @@ owning records. For general knowledge use the existing knowledge repository.
 Only personal-wiki work needs its knowledge compiler and raw-source rules.
 
 For a session or delivery proposal about a skill, offer a handoff to
-adaptive-refinement. If unavailable, prepare a portable brief with evidence,
+`analysis:refine`. If unavailable, prepare a portable brief with evidence,
 scope, exceptions, counterevidence, open decisions and evaluation. For
 concrete feedback about Retro itself, offer to draft a peterhut/ai-tools
 issue with expected and observed behavior and a minimal example. File only

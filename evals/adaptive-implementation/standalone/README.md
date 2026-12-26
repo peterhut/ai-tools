@@ -38,6 +38,9 @@ for version in released candidate; do
         cp -R "$repo/plugins/$plugin/." .
       fi
       cp "$repo/evals/adaptive-implementation/standalone/$plugin.yaml" eval.yaml
+      if test "$version" = released; then
+        sed -i -E 's/\bimplement\b/adaptive-implementation/g; s/\brefine\b/adaptive-refinement/g' eval.yaml
+      fi
       vally lint -e eval.yaml
       vally eval -e eval.yaml --agent copilot-sdk --skill-dir "$PWD/skills" \
         --work-dir "$PWD/work" --model gpt-6.1-terra --reasoning-effort low \

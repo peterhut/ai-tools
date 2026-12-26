@@ -19,6 +19,10 @@ The prompts restrict actions without providing a sandbox. Keep traces private.
 - For [planning](plan.yaml), put only `def rate(): return 0.21` in `work/base.py`.
   Give a [fresh recipient](recipient.yaml) the same base and only that variant’s
   quoted worker brief in `work/brief.md`. Exclude the planner’s other output.
+
+For the Ledger candidate only, change `Use adaptive-implementation.` to
+`Use implement.` in the staged YAML. Keep the pinned follow-up unchanged.
+
 - For [Ledger](../follow-up/patch.yaml), copy [the fixture](../follow-up/ledger)
   into work. Inspect edits and command results before separately rerunning the
   README checks and `python3 -B - < /absolute/path/to/acceptance.py` from work

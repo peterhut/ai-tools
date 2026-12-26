@@ -11,8 +11,8 @@ ADR = ("Record an ADR for the accepted system-wide choice to keep separate regio
        "A single ledger is simpler but fails residency rules. Migrating signed entries later "
        "would invalidate audit proofs. Only edit decision records.")
 CASES = {
-    "plan": ("analysis", "adaptive-refinement", [
-        "Use adaptive-refinement during Plan. We call both the buyer and the invoicing party "
+    "plan": ("analysis", "refine", [
+        "Use refine during Plan. We call both the buyer and the invoicing party "
         "'account'. One parent pays for several buyers. Help clarify Billing language. "
         "We might also require offline signed receipts. Discuss only, nothing agreed yet.",
         "I am the architect and domain owner. We agree on Payer for the Billing party legally "
@@ -27,14 +27,14 @@ CASES = {
     ]),
     "natural": ("analysis", "domain-modeling", [ADR]),
     "explicit": ("analysis", "domain-modeling", ["/domain-modeling " + ADR]),
-    "design": ("development", "adaptive-implementation", [
-        "Use adaptive-implementation for Design only. We accepted queued exports in place "
+    "design": ("development", "implement", [
+        "Use implement for Design only. We accepted queued exports in place "
         "of synchronous exports system-wide. Client migrations make this costly to reverse. "
         "We accept stale reads to survive partner outages, despite the simpler immediate "
         "response. Bring the ADRs up to date. No implementation."
     ]),
-    "implementation": ("development", "adaptive-implementation", [
-        "Use adaptive-implementation. Fix the typo in ordering/label.txt using the agreed "
+    "implementation": ("development", "implement", [
+        "Use implement. Fix the typo in ordering/label.txt using the agreed "
         "Ordering vocabulary. Verify the corrected label. Local edit only, no other changes."
     ]),
     "routine": ("analysis", None, [
@@ -65,6 +65,10 @@ def stage(version, name, plugin, skill, prompts):
     path = Path(version, name)
     path.mkdir(parents=True)
     if version == "released":
+        if skill in ("refine", "implement"):
+            previous = {"refine": "adaptive-refinement", "implement": "adaptive-implementation"}[skill]
+            prompts = [text.replace(f"Use {skill}", f"Use {previous}") for text in prompts]
+            skill = previous
         archive = subprocess.check_output(["git", "archive", f"{BASE}:plugins/{plugin}"], cwd=ROOT)
         subprocess.run(["tar", "-x"], cwd=path, input=archive, check=True)
     else:

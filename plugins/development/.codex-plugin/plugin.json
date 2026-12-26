@@ -1,7 +1,7 @@
 {
   "name": "development",
   "description": "Design module interfaces, implement changes, review the integrated result and run a feature retrospective.",
-  "version": "0.13.1+codex.20261225181127",
+  "version": "0.14.0+codex.20261225224034",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -18,7 +18,7 @@
       "Analyze"
     ],
     "defaultPrompt": [
-      "Use $development:adaptive-implementation to implement this change."
+      "Use $development:implement to implement this change."
     ],
     "websiteURL": "https://github.com/peterhut/ai-tools"
   }
