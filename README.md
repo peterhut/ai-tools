@@ -116,7 +116,7 @@ one incident.
 
 | Plugin | Skill | Who uses it and when |
 | --- | --- | --- |
-| [core](#core) | `coordinate`, `grilling`, `handoff`, `work-item-context`, `writing-for-agents` | Stress-test plans, coordinate work and resume across sessions |
+| [core](#core) | `coordinate`, `design-thinking`, `grilling`, `handoff`, `work-item-context`, `writing-for-agents` | Explore needs, stress-test plans, coordinate work and resume across sessions |
 | [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
 | [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
 | [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
@@ -296,6 +296,16 @@ It asks independent questions together, recommends answers and waits for your
 decisions before asking follow-ups. Refinement and implementation carry their
 own copies for unresolved choices and can run without Core.
 
+Use [`design-thinking`](plugins/core/skills/design-thinking/SKILL.md) when a
+request names a solution and the need behind it is unclear. Describe the
+request, or ask with `$core:design-thinking` in Codex or `/core:design-thinking`
+in Copilot. It helps you compare different responses and choose a cheap test.
+Ask for an assumption map to rearrange the beliefs in your browser, pick one to
+test and paste the summary back. Refinement can use the skill when Core is
+installed and still decides what to commit to.
+See the [design and coverage](docs/design-thinking/design.md) and
+[evaluation](evals/design-thinking/README.md).
+
 Invoke [handoff](plugins/core/skills/handoff/SKILL.md) explicitly with
 `$core:handoff` in Codex or `/core:handoff` in Copilot. Say who will resume
 the work and where to leave the redacted summary. Choose a copyable response,
@@ -324,7 +334,7 @@ workflow state and requirements conflict.
 
 Install with `codex plugin add core@ai-tools` or
 `copilot plugin install core@ai-tools` after adding this marketplace, then start a
-new session. Coordinate and work item context support automatic discovery. Invoke work item context with
+new session. Coordinate, design thinking and work item context support automatic discovery. Invoke work item context with
 `$core:work-item-context` in Codex or `/core:work-item-context` in Copilot.
 Repository setup uses `docs/agents/issue-tracker.md`; see the
 [configuration examples](plugins/core/skills/work-item-context/references/configuration.md).

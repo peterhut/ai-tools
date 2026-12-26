@@ -4,6 +4,8 @@
 
 Ask what people are trying to accomplish, where their current work breaks down, and how they would recognize improvement. Inspect the existing process, capabilities, responsibility for decisions, and relevant constraints. Compare plausible outcomes: no change, process simplification, reuse of an existing capability, agent assistance, deterministic automation, or new software. Examine only the alternatives likely to change the decision. For example, an existing approvals view with an undiscoverable filter may call for a process change instead of a new dashboard. Preserve weak premises as evidence gaps and identify the cheapest next check that could change the choice.
 
+When the need, the alternatives or the cheapest test need more exploration than that, discover and load the installed Core `design-thinking` skill through the host's skill mechanism. Bring back the evidence and its origin, the alternatives, constraints and remaining uncertainty, then decide here what to commit to. That can be an experiment. If the skill is unavailable, continue with the questions above. When a prototype or shipped change contradicts the original framing, return to these questions before refining the solution further.
+
 ## Choose the next decision or investigation
 
 Identify decisions that could change the outcome, scope, constraints, or acceptance. Name the evidence or earlier choice each decision needs. Start with questions that can be advanced now and revisit dependencies when a finding changes the options.

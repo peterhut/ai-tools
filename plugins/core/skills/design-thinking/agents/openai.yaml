@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Thinking"
+  short_description: "Explore a need and test assumptions cheaply"
+  default_prompt: "Use $core:design-thinking to explore the need behind this request and choose a cheap test."

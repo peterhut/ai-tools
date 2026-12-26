@@ -1,6 +1,6 @@
 # Design thinking
 
-[Issue #97](https://github.com/peterhut/ai-tools/issues/97) explores a standalone `design-thinking` skill. Its purpose is to help people understand a need, consider genuinely different responses and find a cheap way to test an assumption. The familiar name also makes the skill easier to find outside product development.
+These are the references and scope behind Core's [`design-thinking` skill](../../plugins/core/skills/design-thinking/SKILL.md), from [issue #97](https://github.com/peterhut/ai-tools/issues/97). The [design](design.md) records what we adopted, method by method. The purpose is to help people understand a need, consider genuinely different responses and find a cheap way to test an assumption. The familiar name also makes the skill easier to find outside product development.
 
 ## Primary implementation reference
 
@@ -28,7 +28,7 @@ Use `investigate` to explain an observed discrepancy and `research` to assess av
 
 Support interactive HTML when manipulating the alternatives helps someone think. Keep ordinary conversation sufficient when it does not. Defer human workshop preparation, agendas and live group facilitation.
 
-**Example acceptance scenario.** Generate a self-contained HTML assumption map for the dashboard request. Let the user reposition assumptions by uncertainty and impact, edit supporting evidence and select one assumption to test. Provide a copyable summary reflecting the edits and chosen experiment so the user can bring it back into the conversation. Verify the interaction in a browser. Opening a static diagram alone would leave the exercise incomplete.
+**Example acceptance scenario.** Generate a self-contained HTML assumption map for the dashboard request. Let the user reposition assumptions by uncertainty and impact, edit supporting evidence and select one assumption to test. Provide a copyable summary reflecting the edits and chosen experiment so the user can bring it back into the conversation. Verify the interaction in a browser. Opening a static diagram alone would leave the exercise incomplete. The [browser checks](../../evals/design-thinking/map.test.mjs) cover this scenario.
 
 ## Annotated sources
 

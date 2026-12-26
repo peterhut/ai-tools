@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assumption map</title>
+<script type="application/json" id="map-data">
+{
+  "title": "Example: dependency dashboard",
+  "question": "What would help teams stay current?",
+  "assumptions": [
+    {
+      "statement": "Developers learn about updates too late",
+      "evidence": "Named in the request. No incident described yet.",
+      "source": "assumed",
+      "uncertainty": 8,
+      "impact": 9,
+      "test": "Ask three developers to walk through their last upgrade",
+      "change": "They knew in time and got stuck on the migration"
+    },
+    {
+      "statement": "Teams would open a dashboard regularly",
+      "evidence": "",
+      "source": "generated",
+      "uncertainty": 7,
+      "impact": 6
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f7f5f0; --panel: #fffefa; --ink: #23262b; --soft: #5d626b; --line: #8b8f97;
+  --hot: #fbe3c0; --accent: #1f5f8b; --on-accent: #ffffff; --chosen: #a23b12; --on-chosen: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1d21; --panel: #25282d; --ink: #eceae4; --soft: #b0b4bc; --line: #7d828c;
+    --hot: #4a3719; --accent: #8cc4ea; --on-accent: #10202c; --chosen: #ffb08a; --on-chosen: #2c1206;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 1.5rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 8px; }
+p { margin: 4px 0 12px; }
+.soft { color: var(--soft); font-size: .9rem; }
+.columns { display: grid; gap: 20px; margin-bottom: 20px; }
+@media (min-width: 820px) { .columns { grid-template-columns: 1fr 1fr; } }
+.columns > *, .panel { min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+.board { position: relative; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 4px; background: var(--panel); margin: 4px 0; }
+.board::before { content: ""; position: absolute; left: 50%; right: 0; top: 0; bottom: 50%; background: var(--hot); }
+.corner { position: absolute; right: 8px; top: 6px; font-size: .85rem; pointer-events: none; }
+.ends { display: flex; justify-content: space-between; gap: 12px; font-size: .85rem; color: var(--soft); }
+.chip {
+  position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
+  border: 2px solid var(--panel); background: var(--accent); color: var(--on-accent);
+  font: 600 1rem system-ui, sans-serif; cursor: grab; touch-action: none; padding: 0;
+}
+.chip[aria-current="true"] { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 2; }
+.chip.chosen { background: var(--chosen); color: var(--on-chosen); border-radius: 8px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+ol { list-style: none; margin: 0 0 12px; padding: 0; }
+li { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); }
+li button { text-align: left; border: 0; background: none; color: inherit; font: inherit; padding: 10px 4px; cursor: pointer; overflow-wrap: anywhere; }
+li button[aria-current="true"] { font-weight: 650; }
+li label { display: flex; gap: 6px; align-items: center; padding: 8px 4px; margin: 0; font-weight: 400; cursor: pointer; }
+label { display: block; margin-top: 10px; font-size: .9rem; font-weight: 600; }
+textarea, select, input[type="range"] { width: 100%; margin-top: 4px; font: inherit; font-weight: 400; }
+textarea, select { padding: 8px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+textarea { resize: vertical; }
+input[type="range"], input[type="radio"] { accent-color: var(--accent); }
+.action { padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; border-radius: 4px; border: 1px solid var(--accent); background: none; color: var(--accent); }
+.primary { background: var(--accent); color: var(--on-accent); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+#summary { min-height: 260px; font: .875rem/1.5 ui-monospace, monospace; }
+[role="alert"] { padding: 14px; border: 2px solid var(--chosen); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p id="error" role="alert" hidden></p>
+  <div id="app" hidden>
+    <h1 id="title"></h1>
+    <p id="question"></p>
+    <p class="soft">The starting positions are suggestions that compare these assumptions with each other. Drag the numbers, or focus one and use the arrow keys. Edit the evidence, choose one assumption to test, then copy the summary back into your conversation. Edits are lost when you close this page.</p>
+    <div class="columns">
+      <section aria-labelledby="board-heading">
+        <h2 id="board-heading">Which belief matters most?</h2>
+        <div class="ends"><span>↑ Matters more to the choice</span></div>
+        <div class="board" id="board"><span class="corner">Test these first</span></div>
+        <div class="ends"><span>↓ Matters less</span></div>
+        <div class="ends"><span>← More support</span><span>Less support →</span></div>
+      </section>
+      <section class="panel" aria-labelledby="list-heading">
+        <h2 id="list-heading">Assumptions</h2>
+        <ol id="list"></ol>
+        <button class="action" id="add" type="button">Add assumption</button>
+        <div id="editor">
+          <label>Assumption <span id="number"></span><textarea id="statement" rows="2"></textarea></label>
+          <label>Evidence<textarea id="evidence" rows="3"></textarea></label>
+          <label>Where the evidence comes from<select id="source">
+            <option value="observed">Observed behaviour or data</option>
+            <option value="reported">Someone reported it</option>
+            <option value="assumed">Assumed</option>
+            <option value="generated">Generated by AI</option>
+          </select></label>
+          <label>Uncertainty <output id="uncertainty-value"></output><input id="uncertainty" type="range" min="0" max="10"></label>
+          <label>Impact if wrong <output id="impact-value"></output><input id="impact" type="range" min="0" max="10"></label>
+          <div class="row"><button class="action" id="remove" type="button">Remove this assumption</button></div>
+        </div>
+      </section>
+    </div>
+    <div class="columns">
+      <section class="panel" aria-labelledby="test-heading">
+        <h2 id="test-heading">Experiment</h2>
+        <p id="chosen"></p>
+        <div id="experiment" hidden>
+          <label>What will we try?<textarea id="test" rows="3"></textarea></label>
+          <label>Which result would change the decision?<textarea id="change" rows="3"></textarea></label>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Summary</h2>
+        <textarea id="summary" readonly aria-labelledby="summary-heading"></textarea>
+        <div class="row"><button class="action primary" id="copy" type="button">Copy summary</button><span id="status" role="status"></span></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const SOURCES = ["observed", "reported", "assumed", "generated"];
+const FIELDS = ["statement", "evidence", "source", "test", "change"];
+const text = value => value == null ? "" : String(value).trim();
+const score = value => value !== "" && Number.isFinite(Number(value ?? NaN)) ? Math.min(10, Math.max(0, Math.round(Number(value)))) : 5;
+
+let items = [], removed = [], current = null, chosen = null, nextNumber = 1, uncopied = false;
+let map;
+
+function load() {
+  map = JSON.parse($("map-data").textContent);
+  if (!Array.isArray(map.assumptions) || !map.assumptions.length) throw new Error("the assumptions list is empty");
+  for (const raw of map.assumptions) {
+    if (!text(raw.statement)) throw new Error("an assumption has no statement");
+    const item = {
+      number: nextNumber++, statement: text(raw.statement), evidence: text(raw.evidence),
+      source: SOURCES.includes(raw.source) ? raw.source : "assumed",
+      uncertainty: score(raw.uncertainty), impact: score(raw.impact), test: text(raw.test), change: text(raw.change),
+    };
+    item.start = { ...item };
+    items.push(item);
+  }
+  current = items[0];
+}
+
+const oneLine = value => value.trim().replace(/\s*\n\s*/g, " / ");
+const name = item => oneLine(item.statement) || "(no statement yet)";
+const wasMoved = item => item.start && (item.uncertainty !== item.start.uncertainty || item.impact !== item.start.impact);
+const edits = item => item.start ? FIELDS.filter(field => item[field].trim() !== item.start[field]) : [];
+
+function summarise() {
+  const lines = [`Assumption map: ${text(map.title) || "Untitled"}`];
+  if (text(map.question)) lines.push(`Question: ${text(map.question)}`);
+  lines.push("");
+  if (chosen) {
+    lines.push(`I want to test: ${chosen.number}. ${name(chosen)}`);
+    lines.push(`Try: ${oneLine(chosen.test) || "not decided yet"}`);
+    lines.push(`Result that would change the decision: ${oneLine(chosen.change) || "not decided yet"}`);
+  } else lines.push("I have not chosen an assumption to test yet.");
+  lines.push("", "Assumptions, most uncertain and consequential first. Scores compare them with each other:");
+  const ranked = [...items].sort((a, b) => b.uncertainty * b.impact - a.uncertainty * a.impact || a.number - b.number);
+  for (const item of ranked) {
+    const notes = [];
+    if (!item.start) notes.push("added by me");
+    if (wasMoved(item)) notes.push(`moved by me from uncertainty ${item.start.uncertainty}, impact ${item.start.impact}`);
+    if (edits(item).length) notes.push(`edited by me: ${edits(item).join(", ")}`);
+    lines.push(`${item.number}. ${name(item)}`);
+    lines.push(`   Uncertainty ${item.uncertainty}/10, impact ${item.impact}/10`);
+    lines.push(`   Evidence (${item.source}): ${oneLine(item.evidence) || "none"}`);
+    lines.push(`   Status: ${notes.join("; ") || "unchanged from the starting suggestion"}`);
+  }
+  if (removed.length) lines.push("", "Removed by me:", ...removed.map(item => `${item.number}. ${name(item)}`));
+  return lines.join("\n");
+}
+
+function place(item) {
+  // Fan out chips that share a position so each stays reachable, leaning inwards near the edges.
+  const sharing = items.filter(other => other.uncertainty === item.uncertainty && other.impact === item.impact);
+  sharing.forEach((other, index) => {
+    const nudge = (index - (sharing.length - 1) * other.uncertainty / 10) * 30;
+    // Keep chips inside the border at the extremes.
+    other.chip.style.left = `calc(${6 + other.uncertainty * 8.8}% + ${nudge}px)`;
+    other.chip.style.top = `${94 - other.impact * 8.8}%`;
+  });
+}
+
+function refresh() {
+  for (const item of items) {
+    place(item);
+    const active = item === current;
+    item.chip.setAttribute("aria-current", active);
+    item.chip.classList.toggle("chosen", item === chosen);
+    item.chip.setAttribute("aria-label", `${item.number}. ${name(item)}. Uncertainty ${item.uncertainty}, impact ${item.impact}. Arrow keys move it.`);
+    item.chip.title = name(item);
+    item.open.textContent = `${item.number}. ${name(item)}`;
+    item.open.setAttribute("aria-current", active);
+    item.radio.checked = item === chosen;
+    item.radio.setAttribute("aria-label", `Test assumption ${item.number}`);
+  }
+  $("editor").hidden = !current;
+  if (current) {
+    $("number").textContent = current.number;
+    $("uncertainty-value").textContent = `${current.uncertainty} of 10`;
+    $("impact-value").textContent = `${current.impact} of 10`;
+  }
+  $("chosen").textContent = chosen ? `Testing ${chosen.number}. ${name(chosen)}` : "Choose Test beside one assumption.";
+  $("experiment").hidden = !chosen;
+  $("summary").value = summarise();
+}
+
+// Fill inputs only when the item they show changes, so typing keeps the cursor in place.
+function fill() {
+  if (current) for (const id of ["statement", "evidence", "source", "uncertainty", "impact"]) $(id).value = current[id];
+  if (chosen) for (const id of ["test", "change"]) $(id).value = chosen[id];
+  refresh();
+}
+
+function changed() { uncopied = true; $("status").textContent = ""; }
+function select(item) { current = item; fill(); }
+function move(item, uncertainty, impact) {
+  uncertainty = score(uncertainty); impact = score(impact);
+  if (uncertainty === item.uncertainty && impact === item.impact) return;
+  Object.assign(item, { uncertainty, impact });
+  changed(); fill();
+}
+
+function attach(item) {
+  const chip = item.chip = document.createElement("button");
+  chip.type = "button"; chip.className = "chip"; chip.textContent = item.number;
+  let grip = null;
+  chip.addEventListener("pointerdown", event => {
+    if (event.button) return;
+    const box = chip.getBoundingClientRect();
+    grip = { x: event.clientX - box.x - box.width / 2, y: event.clientY - box.y - box.height / 2, startX: event.clientX, startY: event.clientY, moving: false };
+    chip.setPointerCapture(event.pointerId);
+    select(item);
+  });
+  chip.addEventListener("pointermove", event => {
+    if (!grip) return;
+    // Ignore the jitter of a click.
+    if (!grip.moving && Math.hypot(event.clientX - grip.startX, event.clientY - grip.startY) < 5) return;
+    grip.moving = true;
+    const box = $("board").getBoundingClientRect();
+    move(item, ((event.clientX - grip.x - box.x) / box.width * 100 - 6) / 8.8, (94 - (event.clientY - grip.y - box.y) / box.height * 100) / 8.8);
+  });
+  for (const end of ["pointerup", "pointercancel", "lostpointercapture"]) chip.addEventListener(end, () => { grip = null; });
+  chip.addEventListener("click", () => select(item));
+  chip.addEventListener("focus", () => { if (current !== item) select(item); });
+  chip.addEventListener("keydown", event => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    move(item, item.uncertainty + step[0], item.impact + step[1]);
+  });
+  $("board").append(chip);
+
+  item.row = document.createElement("li");
+  item.open = document.createElement("button");
+  item.open.type = "button";
+  item.open.addEventListener("click", () => select(item));
+  const label = document.createElement("label");
+  item.radio = document.createElement("input");
+  item.radio.type = "radio"; item.radio.name = "test";
+  item.radio.addEventListener("change", () => { chosen = current = item; changed(); fill(); });
+  label.append(item.radio, "Test");
+  item.row.append(item.open, label);
+  $("list").append(item.row);
+}
+
+for (const id of ["statement", "evidence", "source"]) $(id).addEventListener("input", () => { current[id] = $(id).value; changed(); refresh(); });
+for (const id of ["test", "change"]) $(id).addEventListener("input", () => { chosen[id] = $(id).value; changed(); refresh(); });
+for (const id of ["uncertainty", "impact"]) $(id).addEventListener("input", () => move(current, $("uncertainty").value, $("impact").value));
+
+$("add").addEventListener("click", () => {
+  const item = { number: nextNumber++, statement: "", evidence: "", source: "assumed", uncertainty: 5, impact: 5, test: "", change: "" };
+  items.push(item); attach(item); changed(); select(item); $("statement").focus();
+});
+$("remove").addEventListener("click", () => {
+  const item = current;
+  items = items.filter(other => other !== item);
+  if (item.start) removed.push(item);
+  if (chosen === item) chosen = null;
+  item.chip.remove(); item.row.remove();
+  changed(); select(items[0] ?? null); (current ? current.open : $("add")).focus();
+});
+
+$("copy").addEventListener("click", async () => {
+  const summary = $("summary");
+  let copied = false;
+  try { await navigator.clipboard.writeText(summary.value); copied = true; } catch {
+    summary.focus(); summary.select();
+    try { copied = document.execCommand("copy"); } catch { /* The text stays selected for copying by hand. */ }
+  }
+  if (copied) uncopied = false;
+  $("status").textContent = copied ? "Copied. Paste it into your conversation." : "Copying is blocked here. The text is selected, so copy it by hand.";
+});
+window.addEventListener("beforeunload", event => { if (uncopied) event.preventDefault(); });
+
+try {
+  load();
+  document.title = $("title").textContent = text(map.title) || "Assumption map";
+  $("question").textContent = text(map.question);
+  items.forEach(attach);
+  fill();
+  $("app").hidden = false;
+} catch (error) {
+  $("error").textContent = `This map could not be loaded: ${error.message}. Ask for a corrected file.`;
+  $("error").hidden = false;
+}
+</script>
+</body>
+</html>
