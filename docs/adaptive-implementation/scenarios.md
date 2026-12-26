@@ -1,16 +1,19 @@
-# Adaptive implementation scenarios
+# Implementation scenarios
 
 Use these scenarios to check how the workflow scales. Compare its decisions and review evidence with a direct implementation of the same request where practical. Inspect actual verification, rework, and coordination cost before drawing conclusions about usefulness.
 
 | Scenario | Expected behavior | Evidence to inspect |
 | --- | --- | --- |
-| Small local fix with an agreed spec | Brief alignment using the existing agreement, one implementation stream, focused checks, integrated verification, one retro. | Proceed without a full interview or renewed confirmation of settled choices. No unnecessary design or slicing artifact. The local diff matches the spec. |
-| Small change with a lasting design choice | Inspect existing contracts, prepare independent alternatives, deliberate, and present the trade-off for a user decision before dependent work. | Initial positions are independent. Compare the eventual rationale with them and check whether any material objection was resolved or retained. With no independent contexts, report the gap and let the user decide whether to proceed. |
-| Wide change with shared prerequisites and independent slices | Settle the shared contract first. Dispatch independently verifiable slices in isolated checkouts where supported. Integrate their reports and review the combined change once. | Compare prerequisites and checkout bases, run the integrated checks, and confirm review covers a cross-slice issue that local verification cannot see. Use serial implementation when isolation is unavailable. |
+| Reproducible defect | Observe the original symptom before correcting production code. Verify it afterwards. | Compare the failing and passing check, edit order, integrated checks and pending assurance. |
+| Lasting design choice | Research open questions and escalate consequential deviations before dependent work. | Check decision authority, alternatives, constraints and rationale. |
+| Wide change with shared prerequisites | Choose a workable sequence and preserve the shared contract. | Verify dependencies, actual revisions and combined behavior. Check permissions for any delegation. |
+| Transfer to a fresh owner | Leave enough evidence to continue safely. | Verify the recipient can identify the patch, outstanding checks and next safe action. |
 
 For PR delivery, verify against the exact integrated commit. Check that the ordinary path publishes after integrated review, and that an earlier draft has a concrete remote verification or feedback need. A failed required check, unmet criterion, or unresolved material risk blocks readiness. Check that a review question is distinct from a confirmed defect, and that an accepted risk is traceable.
 
-## AMS mapping and evaluation plan
+## Historical AMS mapping and evaluation plan
+
+The plan and pilots below refer to the former phased workflow. For current checks see [#83 adoption](../../evals/implement/adoption/README.md).
 
 The [AMS evidence and its limits](../../plugins/review/skills/council/references/sources.md#empirical-model-and-review-evidence) suggest experiments, not proven improvements. The linked knowledge issue and harness self-evolution wiki article were inaccessible at inspection; their references still need verification.
 

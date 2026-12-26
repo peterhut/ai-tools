@@ -15,9 +15,9 @@ workflows use local files. The source links below document provenance.
 | code-review | Adapted in Review | Direct users and integrated review | [#80](../../evals/code-review/README.md) |
 | handoff | Adapted in Core | Direct users, refinement and implementation | [#80](../../evals/handoff/README.md) |
 | to-spec | Integrated in Analysis refinement | Refinement and Development alignment with the agreed specification | [#82][workflow] |
-| to-tickets | Integrated in Development slicing | Implementation planning | [#82][workflow] |
-| implement | Integrated in Development execution | Implementation and verification | [#82][workflow] |
-| implement-spec | Integrated in Development delivery | Coordinator from alignment through review and PR | [#82][workflow] |
+| to-tickets | Slicing left to the coordinator | Implementation planning | [#82][workflow] |
+| implement | Adapted in Development’s outcome guidance | Implementation and verification | [#82][workflow] |
+| implement-spec | Adapted in Development’s delivery obligations | Coordinator from alignment through review and PR | [#82][workflow] |
 | retro | Integrated in Improvement retro | Direct users, Development and Analysis handovers | [#85 and #65](../../evals/lifecycle-retro/README.md) |
 
 [workflow]: ../../evals/adaptive-implementation/migration/README.md
@@ -31,12 +31,12 @@ with each copy of the shared criteria. See [ADR 0009](../adr/0009-own-retrospect
 
 ## Specification, slicing and execution
 
-[Refinement](../../plugins/analysis/skills/refine/SKILL.md) and
-[alignment](../../plugins/development/skills/implement/references/alignment.md)
-synthesize requirements locally. Development maintains
-[slicing](../../plugins/development/skills/implement/references/slicing.md)
-and [execution](../../plugins/development/skills/implement/references/implementation.md)
-in the workflow. These practices draw on Matt Pocock’s
+[Refinement](../../plugins/analysis/skills/refine/SKILL.md) synthesizes requirements.
+[Implementation](../../plugins/development/skills/implement/SKILL.md) preserves
+those decisions and chooses how to plan, divide and verify work. The
+[former phase guides](https://github.com/peterhut/ai-tools/tree/91d3deb/plugins/development/skills/implement/references)
+were retired in [#83](https://github.com/peterhut/ai-tools/issues/83).
+The original practices draw on Matt Pocock’s
 [engineering skills at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering)
 (`to-spec`, `to-tickets`, `implement`, `implement-spec`). Keep the
 [MIT notice](../../plugins/development/skills/implement/references/LICENSE)
@@ -53,7 +53,7 @@ and the [Copilot entrypoint](../../plugins/core/explicit-skills/grilling).
 Copilot searches the explicit directory first.
 
 Analysis and Development bundle this tree at `references/core/grilling`.
-Their workflows read it locally under their existing decision rules.
+It is available locally for unresolved choices.
 See the [invocation and workflow checks](../../evals/grilling/README.md).
 
 ## Writing for agents
@@ -94,11 +94,11 @@ Keep the repository-root MIT notice in each tree and in its standalone bundles.
   `references/codebase-design` for planning council. The [engineering glossary](../engineering/GLOSSARY.md)
   remains a repository reference for authors and reviewers. See the [design evaluation](../../evals/codebase-design/README.md).
 - Review owns [code-review](../../plugins/review/skills/code-review), adapted
-  from `skills/engineering/code-review`. Development reads its synchronized
-  copy under `references/review/code-review` once for the integrated change.
+  from `skills/engineering/code-review`. Development offers its synchronized
+  copy under `references/review/code-review` for independent review.
   See the [review evaluation](../../evals/code-review/README.md).
 - Core owns [handoff](../../plugins/core/skills/handoff), adapted from
-  `skills/productivity/handoff`. Analysis and Development read local copies
+  `skills/productivity/handoff`. Analysis and Development offer local copies
   under `references/core/handoff`. See the [handoff evaluation](../../evals/handoff/README.md).
 
 For review and handoff, keep Codex’s explicit-only policy in `agents/openai.yaml`
@@ -108,7 +108,7 @@ the local references under their own authority. See the [workflow comparison](..
 ## Keeping standalone copies in sync
 
 [The bundle check](../../tools/check-plugin-bundles.py) lists each source and
-its consumers. Review owns Council and Why Review. Improvement owns Retro. Development owns Planning Council. Core owns writing-for-agents and its standalone fallback copies.
+its consumers. Review owns Council and Why Review. Improvement owns Retro. Analysis retains its own planning council guide. Core owns writing-for-agents and its standalone fallback copies.
 Analysis and Development carry session, shared criteria and publication.
 Development also carries delivery. Only Improvement ships factory and the router.
 
@@ -131,4 +131,4 @@ guidance needed for standalone behavior. Discover Core’s coordination and work
 
 Check the [workflow scenarios](scenarios.md) and [standalone retro examples](../engineering-retro/examples.md) for behavioral changes. In particular, check scope alignment, publication boundaries, integrated review, and independence before exchanging rationale. Run the repository's version and plugin validators. Consumers install through their native marketplace.
 
-Work item context is a separate shared skill in the Core plugin. Adaptive refinement and adaptive implementation discover it through the host's installed skills. If the Core skill is missing, disclose the gap and use the standalone workflow. Automatic installation and dependency management for this skill are deferred.
+Work item context is a separate shared skill in the Core plugin. Refinement and implementation can discover it through the host's installed skills. If the Core skill is missing, disclose the gap and use the standalone workflow. Automatic installation and dependency management for this skill are deferred.
