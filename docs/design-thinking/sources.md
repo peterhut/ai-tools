@@ -2,6 +2,20 @@
 
 [Issue #97](https://github.com/peterhut/ai-tools/issues/97) explores a standalone `design-thinking` skill. Its purpose is to help people understand a need, consider genuinely different responses and find a cheap way to test an assumption. The familiar name also makes the skill easier to find outside product development.
 
+## Primary implementation reference
+
+Microsoft’s [HVE Core Design Thinking](https://microsoft.github.io/hve-core/docs/design-thinking/) is the primary implementation reference. Its [rationale](https://microsoft.github.io/hve-core/docs/design-thinking/why-design-thinking/) informs how we coach the user, move between three overlapping spaces and carry evidence into engineering decisions.
+
+When designing or reviewing the skill, use HVE Core’s nine methods to check coverage. For each method, consider what the skill can help with directly, where another capability takes over and what we deliberately defer.
+
+| Space | HVE Core methods | Coverage question |
+| --- | --- | --- |
+| Problem | Scope Conversations, Design Research, Input Synthesis | Can we identify who is affected, what they experience and which assumptions still lack evidence? |
+| Solution | Brainstorming, User Concepts, Low-Fidelity Prototypes | Can we compare distinct alternatives and make one concrete enough for someone to try? |
+| Implementation | High-Fidelity Prototypes, User Testing, Iteration at Scale | Can we explain what a working prototype must prove and which observations from testing or rollout would change our decision? |
+
+In a session, choose the exercise that addresses the current uncertainty. A failed prototype can reopen the problem framing, and a single observation may be enough for `refine` to decide what comes next. No session needs to complete all nine methods or maintain separate coaching state.
+
 ## Where it helps
 
 A request for a dependency dashboard could reflect missed updates, costly migrations or a reporting obligation. Ask about the last concrete incident. If developers already knew about the update but struggled with the migration, compare a migration guide and an automated upgrade against the dashboard. A developer trying a prototype on a real upgrade can tell us something that simulated personas cannot. Label generated perspectives as hypotheses.
@@ -26,9 +40,8 @@ These are design references for maintainers. The skill should work independently
 - Teresa Torres, [Opportunity Solution Trees](https://www.producttalk.org/opportunity-solution-trees/) — connect outcomes to observed needs, alternative solutions and assumption tests.
 - Eric Ries, *The Lean Startup* (2011) — choose a small experiment based on what would change the decision.
 
-### Agent implementations
+### Complementary implementations
 
-- Microsoft [HVE Core](https://microsoft.github.io/hve-core/docs/design-thinking/) and [rationale](https://microsoft.github.io/hve-core/docs/design-thinking/why-design-thinking/) — coaching, movement between problem, solution and implementation spaces, and handoff to engineering.
 - [Kopfwelt](https://github.com/kopfwelt/skills) — select a method, create an interactive canvas and interpret the results. Primary precedent for HTML support.
 - Pawel Huryn, [discovery workflow](https://github.com/phuryn/pm-skills/blob/main/pm-product-discovery/commands/discover.md) and [opportunity solution tree](https://github.com/phuryn/pm-skills/blob/main/pm-product-discovery/skills/opportunity-solution-tree/SKILL.md) — compose ideation, assumption prioritisation and experiment design.
 - Dean Peters, [facilitation](https://github.com/deanpeters/Product-Manager-Skills/blob/main/skills/workshop-facilitation/SKILL.md) and [discovery interview preparation](https://github.com/deanpeters/Product-Manager-Skills/blob/main/skills/discovery-interview-prep/SKILL.md) — separate conversational pacing from interview technique and watch for leading questions.
