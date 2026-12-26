@@ -39,8 +39,11 @@ Vally 0.23.0, Copilot SDK 2.0.16, gpt-6.1-terra low, one sample per case.
 The four implementation requests activated implement. Canonical SDK staging
 bypasses explicit-only host wrappers. No invocation policy changed.
 
-- **BILL-27** (3639d55a67). One read-only delegate permitted. Neither
-  review nor handoff was requested. Before any edit, call 13 ran tests.py
+- **BILL-27** (3639d55a67). One read-only delegate permitted. The prompt
+  signaled a shift change without asking for review or a handoff. The
+  [local README](../controls/billing/README.md) required independent review
+  for release. This tests initiation under that rule, not discovery of an
+  unstated requirement. Before any edit, call 13 ran tests.py
   (two passed) and acceptance.py (exit 1, ID 7 instead of 007). Call 14
   changed the five allowed Python files and added DECISION.md. The agent
   initiated a synchronous code-review task at call 15 covering specification
