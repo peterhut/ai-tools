@@ -247,7 +247,7 @@ that `architecture` and `engineering-workflow` are gone. The names
 2. **Development to PR:** use implementation to align with those
    decisions, design and slice as needed, implement, verify and review the
    integrated change. Link evidence and a handoff to the item when authorized;
-   deliver the agreed PR and run the feature retro.
+   deliver the agreed PR and capture useful lessons.
 3. **Independent Review:** in a fresh session, recover scope and decisions from
    the item and PR, independently inspect the change before the implementer's
    rationale, then use `why-review` for consequential unexplained choices or
@@ -272,14 +272,14 @@ and [retro examples](docs/engineering-retro/examples.md) cover narrower cases.
 - Analysis bundles planning council and handover guidance. Development bundles
   review and retrospective guidance. Install Review or Improvement to invoke
   those skills independently. See [dependency maintenance](docs/adaptive-implementation/dependencies.md).
-- For tracked work, workflows look for Core's `work-item-context`. When it is
+- For tracked work, workflows can use Core's `work-item-context`. When it is
   missing, disclose the gap and work from available evidence. One-off Scout
   and standalone Research need no tracker. Knowledge includes the Capture
   reference for recording reusable findings.
 - Council needs independent reviewer contexts. Parallel implementation needs
   isolated checkouts. If Research or Visualisation is unavailable, use accessible
   sources or describe the structure in prose and state the evidence gaps.
-- Domain modeling, technical design, slicing and skill-authoring guidance are
+- Domain modeling, technical design and skill-authoring guidance are
   bundled references. Dedicated impact analysis and authoring skills remain
   future work. Retro accepts conversation and work-item evidence,
   but its guidance focuses on engineering and skill improvement.
@@ -324,7 +324,7 @@ Core also supports coordination and continuity across roles and sessions.
 Use [`coordinate`](plugins/core/skills/coordinate/SKILL.md) to arrange dependent
 work, adapt delegation, check evidence or recover an interrupted handoff.
 Invoke `$core:coordinate` in Codex or `/core:coordinate` in Copilot, with or
-without a tracker. Implementation uses it for slices and recovery.
+without a tracker. Implementation can use it for slices and recovery.
 Refinement pilots it for investigations across owners or items.
 Both keep their own decisions and review steps and can run without Core.
 See the [coordination scenarios and comparison](docs/coordinate/scenarios.md).
@@ -349,7 +349,7 @@ Repository setup uses `docs/agents/issue-tracker.md`; see the
 [configuration examples](plugins/core/skills/work-item-context/references/configuration.md).
 Installation does not create tracker configuration or authorize tracker writes.
 
-Refinement, implementation, and retro use this
+Refinement, implementation, and retro can use this
 separately installed skill for tracked work. They report missing Core access
 and can continue standalone. See the [design](docs/work-item-context/design.md),
 [validation scenarios](docs/work-item-context/scenarios.md), and
@@ -361,7 +361,7 @@ including the documented M365 import path and its connector requirements.
 [Domain modeling](plugins/analysis/skills/domain-modeling/SKILL.md) can activate
 when you clarify terminology, edit a glossary or record an ADR. Invoke it with
 `$analysis:domain-modeling` in Codex or `/analysis:domain-modeling` in Copilot.
-Refinement and implementation record agreed terms and qualifying decisions
+Refinement and implementation can record agreed terms and qualifying decisions
 as they arise when writes are authorized. Discussion stays in chat. Replacements
 link forward from the original ADR so its rationale remains available.
 Using established vocabulary alone needs no modeling session.
@@ -395,13 +395,15 @@ most and `council` to deliberate tradeoffs.
 
 Invoke [`implement`](plugins/development/skills/implement/SKILL.md)
 to align and deliver an engineering change from an idea, issue, or existing spec.
-The coordinator scales design and implementation independently, reviews the
-integrated change, and runs one feature retrospective. Confirm PR or local
-delivery during alignment. The planning council needs independent reviewer
-contexts, and parallel implementation needs isolated checkouts.
+The coordinator chooses the approach, sequence and supporting capabilities.
+It preserves agreed decisions and escalates consequential deviations before
+affected work. For reproducible defects, observe the failure before fixing it
+and verify the original symptom afterwards. Readiness requires evidence on
+the integrated revision, including non-default checks and independent
+specification and standards review.
 
-Install Analysis alongside Development for investigation of unexplained
-failures. Without it, the workflow discloses the gap and uses bounded checks.
+Research open questions and diagnose observed discrepancies from evidence.
+Analysis’s `investigate` is optional. See the [adoption checks](evals/implement/adoption/README.md).
 Use `$development:implement` in Codex or
 `/development:implement` in Copilot.
 See the [workflow scenarios](docs/adaptive-implementation/scenarios.md) and
