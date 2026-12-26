@@ -11,3 +11,9 @@ release decision and update both plugin manifests before handing off the change:
   `update_plugin_cachebuster.py` helper so it has one fresh `+codex.<timestamp>` suffix.
 - Leave marketplace metadata versions unchanged unless the marketplace definition itself changed.
 - Validate the plugin after the version update with `validate_plugin.py`.
+
+## Design intent
+
+Factory design lives in `peterhut/personal-knowledge` under `blueprints/` (start at `index.md`).
+Consult it for substantive skill changes, if accessible. Do not copy its content here. If work
+contradicts it, say so; do not edit it unless asked.
