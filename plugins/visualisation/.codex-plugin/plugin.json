@@ -1,12 +1,12 @@
 {
   "name": "visualisation",
-  "version": "0.5.4+codex.20261205113555",
+  "version": "0.5.5+codex.20261227134249",
   "description": "Explore and visualize a codebase's current architecture or the context of a branch, pull request, or working-tree change.",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
   },
-  "homepage": "https://github.com/peterhut/personal-finance/pull/11",
+  "homepage": "https://github.com/peterhut/ai-tools",
   "repository": "https://github.com/peterhut/ai-tools",
   "keywords": [
     "architecture",
