@@ -1,7 +1,7 @@
 {
   "name": "development",
   "description": "Work out a technical approach, implement changes, review the integrated result and run a feature retrospective.",
-  "version": "0.17.0+codex.20261227184409",
+  "version": "0.18.0+codex.20261227200435",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"

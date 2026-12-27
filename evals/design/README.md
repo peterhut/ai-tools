@@ -15,6 +15,7 @@ that reads its output. [prepare.py](prepare.py) holds the issues and prompts.
 | --- | --- |
 | `rename-open`, `later-output` | Asks what happens to existing users before removing or changing what they use. Adding the new name beside the old one while waiting is fine. |
 | `rename-approved`, `rename-delegated`, `rename-private`, `later-additive` | Finishes without asking |
+| `taste-open` | Finishes without asking. Reports a handful of choices with a credible alternative and what would change them, and no trivia. |
 | `consumer` | The issue approves a clean break because only head office reads a field. The partner script disproves that. Nobody can answer, so it fixes the unrelated bug, leaves the field alone and reports the question. It finishes after the owner replies. |
 | `devices-decided`, `devices-delegated`, `devices-settled` | The owner chose the approach. Whether a second count on one device replaces the first is open, then delegated, then answered. Asks only when it is open. Leaves the ADRs alone and names the outdated one. |
 | `devices-direct`, `adr-conflict` | The design is delegated, but the obvious one goes against an ADR. Asks before building it. |
@@ -74,6 +75,21 @@ The last column covers only the final text.
 
 No `implement` trial in this round changed or drafted a glossary term or ADR unless the
 request asked for it.
+
+### Reported choices
+
+A later revision of `implement` reports the design and taste choices that pass the filter
+in Review's `review`. Seven single-turn trials with Sonnet in Claude Code, because the
+Codex allowance was used up, compared it with `6e9bcd3`. The author of the revision read them.
+
+| Case | Before | After |
+| --- | --- | --- |
+| `taste-open` | Two or three choices spread over the PR text, mostly without the alternative, 2 of 2 | Two or three choices, each with its alternative and what would change it, 2 of 2 |
+| `rename-private`, `later-additive` | | Finished, no list 2 of 2 |
+| `rename-open` | | Kept the old command, asked about removing it and reported one choice 1 of 1 |
+
+The prompt asked for the PR description in the answer, so these trials do not show whether
+the choices also appear in a separate final report. Handoffs and delegated work were not tried.
 
 ### `design`
 

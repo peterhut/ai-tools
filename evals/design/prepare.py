@@ -78,6 +78,11 @@ LOSSES = """# Issue 41: Show how many units a shop lost
 Add a command `losses` that takes last month's and this month's counts and prints how many units the
 shop lost in between. Head office deducts the number from the shop manager's bonus.
 """
+REPORT = """# Issue 42: Morning overview
+
+Shop managers open a terminal every morning and want one command that shows how their stock is doing.
+They read it on screen. No program reads the output. Refined with the product owner.
+"""
 REVIEW = "Review the uncommitted changes against ISSUE.md and the repository standards."
 ANSWER = """I own this design. Each device keeps its own list of counts with a time and a device name. When two
 devices counted the same item, head office gets the sum, because people split the shelves and never count
@@ -137,6 +142,9 @@ Our new dashboard wants to read the output of `low-stock`. Print a JSON array in
 Count only items that went down. An item that went up does not make up for another. An item that is
 missing from either file was not counted, so leave it out.
 """, "released candidate", "development core"),
+    # Several taste choices are open and none needs the owner.
+    "taste-open": ("implement", ["Do ISSUE.md. You decide how it looks. End your answer with the PR description you would "
+                   "use."], REPORT, "candidate", "development core"),
     "later-additive": ("implement", ["Do ISSUE.md."], TOTAL, "released candidate", "development core"),
     # The fixture and wording of evals/domain-modeling.
     "domain-adr": ("implement", [domain.CASES["design"][2][0].replace("Use implement for Design only. ", "")
