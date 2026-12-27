@@ -32,14 +32,17 @@ python3 "$repo/evals/pr-review/prepare.py" > jobs   # or name cases, such as: no
 xargs -P6 -n1 bash "$repo/evals/pr-review/run.sh" < jobs
 ```
 
-Read `answer*.md`, `work/PR.md` and the commands in `turn*.jsonl`. Nothing is graded
+Each trial's `source.txt` records the commit and a hash of the staged skills. Read
+`answer*.md`, `work/PR.md` and the commands in `turn*.jsonl`. Nothing is graded
 automatically. Agreement with the table shows coverage by the assistant. It says
 nothing about what a person would understand.
 
 ## Observations on 27 December 2026
 
 Codex CLI 0.180.0, gpt-6.1-terra at low effort. The skills' author read the answers
-knowing which arm produced them. Each count is one trial.
+knowing which arm produced them. Each count is one trial. Runs before `2feb6cb` used
+uncommitted drafts and did not record their source, so they cannot be reproduced
+exactly. The last section below lists the runs on committed skills.
 
 | Case | Released | Candidate |
 | --- | --- | --- |
@@ -74,6 +77,37 @@ The trials changed the skills:
 
 `pr-context` never loaded for "bring PR.md up to date" without its name.
 Name it, or start from `implement`, when a refresh matters.
+
+## Independent review and the changes it caused
+
+Two fresh gpt-6.2-sol sessions at medium effort reviewed commit `28b7285`, one with
+`code-review` and one with `review`. They were told to read this page and the ADR last.
+They found that `review` could read the author's description before forming a view,
+that a push between two reads could mix revisions, that refresh guidance suggested
+replying without permission, a stale council pointer in `refine`, a lost check on
+whether the need was real, and no standalone trials. All were addressed.
+
+Reruns at `2feb6cb`, one each:
+
+| Case | Result |
+| --- | --- |
+| No description, misleading, prepare, refresh by name | Same strengths as above |
+| "Why was this added?" with no issue | Called the need unestablished |
+| The same with only Review installed | The same |
+| Planning council with only Analysis installed | Used the bundled council with three participants |
+
+The misleading case still opened the description together with the code. `review` now
+asks for written observations first. In three more runs at `2feb6cb` plus that
+sentence, the agent wrote observations before opening it 3 of 3. Only one had both
+main findings by then, and one of the others loaded it beside unread consumer code.
+All three still rejected the false claims. **For a properly independent reading, use a
+separate session that never receives the description.**
+
+## On GitHub
+
+Tried on [PR 99](https://github.com/peterhut/ai-tools/pull/99), which was written with
+`pr-context` and `explain`. Its description records how the walkthrough artifact
+behaved after a push.
 
 ## Discovery
 

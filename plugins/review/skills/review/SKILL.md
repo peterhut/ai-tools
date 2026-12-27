@@ -67,7 +67,8 @@ not independent.
 5. **Find the gaps.** Note claims and paths that no test or run supports. Run a
    focused existing check when it is safe and would settle a question.
 
-Record these observations before continuing. Use Review's `code-review` when the
+**Write these observations in a message before opening anything from the author.**
+Loading the description in the same step as the code defeats the comparison. Use Review's `code-review` when the
 reviewer wants a full specification and standards check, and keep its findings
 distinct.
 
