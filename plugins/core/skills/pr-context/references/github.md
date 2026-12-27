@@ -20,11 +20,11 @@ gh pr view N -R OWNER/REPO --json body --jq '[.body | scan("(?i)(?:close[sd]?|fi
 Without a checkout, use the [compare endpoint](https://docs.github.com/en/rest/commits/commits#compare-two-commits). Its response includes commit messages, so filter them out before the author's case is due:
 
 ```sh
-gh pr view N -R OWNER/REPO --json headRefOid,changedFiles
-gh api repos/OWNER/REPO/compare/BASE_SHA...HEAD_SHA --jq '{count: (.files | length), files: [.files[] | {filename, previous_filename, status, changes, patch}]}'
+gh pr view N -R OWNER/REPO --json baseRefOid,headRefOid,changedFiles
+gh api repos/OWNER/REPO/compare/BASE_SHA...HEAD_SHA --jq '{count: (.files | length), files: [.files[] | {filename, previous_filename, status, changes, shown: ([(.patch // "") | split("\n")[] | select(test("^[+-]"))] | length), patch}]}'
 ```
 
-It returns at most 300 files, all on the first page. Paging only adds commits. Compare `count` with `changedFiles` while `headRefOid` is still the recorded head. A file with changes but no `patch` was too large or is binary. If anything is missing, use a checkout pinned to the recorded commits or another complete source. Otherwise name the files or the number of files you did not review.
+It returns at most 300 files, all on the first page. Paging only adds commits. Compare `count` with `changedFiles`, and only while both `baseRefOid` and `headRefOid` are still the recorded ones. A file is cut short when `shown` is lower than `changes`. A file with no `patch` and no `changes` can be binary, a pure rename or empty. If anything is missing, use a checkout pinned to the recorded commits or another complete source. Otherwise name the files, or the number of files, that you did not review in full.
 
 The description, reviews and discussion hold the author's case and other verdicts. Before an independent review, stop here until its observations are recorded. Then, or for any other task, add `--json title,body,commits,reviews` and the threads.
 

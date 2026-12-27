@@ -125,6 +125,10 @@ covers subjects outside software. Reruns at `998b134`:
 session. That is acceptable for helping a person. Independent assurance needs a fresh
 context that never receives it.
 
+A fourth independent agent review, of `8ac7646`, found that the checkout-free comparison
+could miss truncated patches or a moved base, and one more link to a later revision.
+Both were fixed.
+
 ## On GitHub
 
 Tried on [PR 99](https://github.com/peterhut/ai-tools/pull/99), which was written with
