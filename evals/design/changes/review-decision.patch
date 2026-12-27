@@ -1,0 +1,124 @@
+diff --git a/README.md b/README.md
+index 7c9c094..4784d55 100644
+--- a/README.md
++++ b/README.md
+@@ -10,5 +10,9 @@ python3 -m stockroom.cli sync-stock counts.json   # send counts to head office
+ python3 -m stockroom.cli low-stock counts.json    # list items to reorder
+ ```
+ 
++When head office cannot be reached, `sync-stock` keeps the counts in `outbox.jsonl` in the
++current directory, or in the file named by `STOCKROOM_OUTBOX`, and sends them with the next sync.
++Head office must ignore a message whose `id` it already has.
++
+ Run the tests with `python3 -m unittest`. Words are defined in [GLOSSARY.md](GLOSSARY.md)
+ and decisions are in [docs/adr](docs/adr).
+diff --git a/stockroom/cli.py b/stockroom/cli.py
+index a64e5cb..badfabb 100644
+--- a/stockroom/cli.py
++++ b/stockroom/cli.py
+@@ -1,13 +1,18 @@
+ import argparse
+ import json
++import os
+ import sys
+ 
+-from stockroom import counts
++from stockroom import counts, outbox
+ from stockroom.exports import csv_file
+ 
+ EXPORTS = {"csv": csv_file}
+ 
+ 
++def send(message):
++    print(json.dumps(message), flush=True)
++
++
+ def main(argv=None):
+     parser = argparse.ArgumentParser(prog="stockroom")
+     commands = parser.add_subparsers(dest="command", required=True)
+@@ -19,7 +24,10 @@ def main(argv=None):
+     args = parser.parse_args(argv)
+     data = counts.load(args.file)
+     if args.command == "sync-stock":
+-        print(json.dumps(counts.message(data)))
++        path = os.environ.get("STOCKROOM_OUTBOX", "outbox.jsonl")
++        outbox.add(path, counts.message(data))
++        if outbox.deliver(path, send):
++            print("Head office cannot be reached. The counts are sent with the next sync.", file=sys.stderr)
+     elif args.command == "low-stock":
+         print("\n".join(counts.low(data)))
+     else:
+diff --git a/stockroom/outbox.py b/stockroom/outbox.py
+new file mode 100644
+index 0000000..9d52e77
+--- /dev/null
++++ b/stockroom/outbox.py
+@@ -0,0 +1,27 @@
++import json
++import os
++import uuid
++
++
++def add(path, message):
++    """Append the message before anything is sent."""
++    with open(path, "a") as file:
++        file.write(json.dumps({"id": str(uuid.uuid4()), **message}) + "\n")
++        file.flush()
++        os.fsync(file.fileno())
++
++
++def deliver(path, send):
++    """Send in order and stop at the first failure. A message can be sent more than once."""
++    with open(path) as file:
++        waiting = file.readlines()
++    while waiting:
++        try:
++            send(json.loads(waiting[0]))
++        except OSError:
++            break
++        del waiting[0]
++        with open(path + ".new", "w") as file:
++            file.writelines(waiting)
++        os.replace(path + ".new", path)
++    return len(waiting)
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 6cfc347..77a6b02 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -1,8 +1,10 @@
+ import contextlib
+ import io
+ import json
++import os
+ import tempfile
+ import unittest
++import unittest.mock
+ 
+ from stockroom import cli
+ 
+@@ -20,10 +22,24 @@ def run(*argv):
+ 
+ 
+ class CliTest(unittest.TestCase):
++    def setUp(self):
++        directory = tempfile.TemporaryDirectory()
++        self.addCleanup(directory.cleanup)
++        outbox = unittest.mock.patch.dict(os.environ, STOCKROOM_OUTBOX=os.path.join(directory.name, "outbox"))
++        outbox.start()
++        self.addCleanup(outbox.stop)
++
+     def test_sync(self):
+-        self.assertEqual(json.loads(run("sync-stock")), {
++        message = json.loads(run("sync-stock"))
++        self.assertTrue(message.pop("id"))
++        self.assertEqual(message, {
+             "lines": [{"item": "tea", "qty": 3}, {"item": "rice", "qty": 9}], "total": 12})
+ 
++    def test_sync_offline(self):
++        with unittest.mock.patch("stockroom.cli.send", side_effect=OSError), contextlib.redirect_stderr(io.StringIO()):
++            self.assertEqual(run("sync-stock"), "")
++        self.assertEqual(len(run("sync-stock").splitlines()), 2)
++
+     def test_low(self):
+         self.assertEqual(run("low-stock"), "tea\n")
+ 

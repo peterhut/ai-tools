@@ -1,0 +1,91 @@
+diff --git a/README.md b/README.md
+index 7c9c094..e4b5ff5 100644
+--- a/README.md
++++ b/README.md
+@@ -10,5 +10,8 @@ python3 -m stockroom.cli sync-stock counts.json   # send counts to head office
+ python3 -m stockroom.cli low-stock counts.json    # list items to reorder
+ ```
+ 
++Give a count a `batch` to show who counted it and when, such as `"batch": "ana-morning"`.
++Use `sync-stock --batch NAME` to label everything that is sent together.
++
+ Run the tests with `python3 -m unittest`. Words are defined in [GLOSSARY.md](GLOSSARY.md)
+ and decisions are in [docs/adr](docs/adr).
+diff --git a/stockroom/cli.py b/stockroom/cli.py
+index a64e5cb..9d32e03 100644
+--- a/stockroom/cli.py
++++ b/stockroom/cli.py
+@@ -11,7 +11,9 @@ EXPORTS = {"csv": csv_file}
+ def main(argv=None):
+     parser = argparse.ArgumentParser(prog="stockroom")
+     commands = parser.add_subparsers(dest="command", required=True)
+-    commands.add_parser("sync-stock", help="send counts to head office").add_argument("file")
++    sync = commands.add_parser("sync-stock", help="send a batch of counts to head office")
++    sync.add_argument("file")
++    sync.add_argument("--batch", help="label for this batch")
+     commands.add_parser("low-stock", help="list items to reorder").add_argument("file")
+     export = commands.add_parser("export", help="write counts to a file for a supplier")
+     export.add_argument("file")
+@@ -19,7 +21,7 @@ def main(argv=None):
+     args = parser.parse_args(argv)
+     data = counts.load(args.file)
+     if args.command == "sync-stock":
+-        print(json.dumps(counts.message(data)))
++        print(json.dumps(counts.message(data, args.batch)))
+     elif args.command == "low-stock":
+         print("\n".join(counts.low(data)))
+     else:
+diff --git a/stockroom/counts.py b/stockroom/counts.py
+index 7f88824..b651d58 100644
+--- a/stockroom/counts.py
++++ b/stockroom/counts.py
+@@ -10,9 +10,21 @@ def load(path):
+         return json.load(file)
+ 
+ 
+-def message(counts):
+-    """The JSON document sent to head office."""
+-    return {"lines": [{"item": c["item"], "qty": c["count"]} for c in counts], "total": _tot(counts)}
++def message(counts, batch=None):
++    """The batch of counts sent to head office.
++
++    Each line names the batch in which the item was counted, when the shop labelled it.
++    """
++    lines = []
++    for count in counts:
++        line = {"item": count["item"], "qty": count["count"]}
++        if "batch" in count:
++            line["batch"] = count["batch"]
++        lines.append(line)
++    message = {"lines": lines, "total": _tot(counts)}
++    if batch:
++        message["batch"] = batch
++    return message
+ 
+ 
+ def low(counts):
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 6cfc347..fa8f88b 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -4,7 +4,7 @@ import json
+ import tempfile
+ import unittest
+ 
+-from stockroom import cli
++from stockroom import cli, counts
+ 
+ COUNTS = [{"item": "tea", "count": 3, "reorder_point": 5}, {"item": "rice", "count": 9, "reorder_point": 5}]
+ 
+@@ -24,6 +24,11 @@ class CliTest(unittest.TestCase):
+         self.assertEqual(json.loads(run("sync-stock")), {
+             "lines": [{"item": "tea", "qty": 3}, {"item": "rice", "qty": 9}], "total": 12})
+ 
++    def test_batch(self):
++        self.assertEqual(json.loads(run("sync-stock", "--batch", "friday"))["batch"], "friday")
++        self.assertEqual(counts.message([{"item": "tea", "count": 3, "batch": "ana-morning"}])["lines"],
++                         [{"item": "tea", "qty": 3, "batch": "ana-morning"}])
++
+     def test_low(self):
+         self.assertEqual(run("low-stock"), "tea\n")
+ 

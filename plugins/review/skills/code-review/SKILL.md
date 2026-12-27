@@ -57,6 +57,14 @@ do not provide independence.
   judgment. Report a smell only with a concrete maintenance consequence and a
   proportionate remedy. Label it advisory. Local conventions take precedence.
 
+Under Standards, also flag domain terms that are missing from the glossary, used
+with two meanings or in conflict with it, and consequential architectural choices
+whose rationale a later reader would need and cannot find. Point to the change and
+explain the gap. Recommend Review's `architecture-review` when the trade-off needs
+deeper assessment. Leave routine choices alone. A suggestion to document something
+is advisory and need not block delivery. A decision outside the implementer's
+authority stays a finding, because review cannot approve it afterwards.
+
 ## Report
 
 Lead with actionable findings within each axis. Give the changed location,

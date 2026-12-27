@@ -8,9 +8,9 @@ workflows use local files. The source links below document provenance.
 | Original | Disposition and owner | Consumers | Migration evidence |
 | --- | --- | --- | --- |
 | tdd | Replaced by Development’s [testing guidance](../../plugins/development/skills/implement/references/testing.md) | Implementation and verification | [#72](../../evals/adaptive-implementation/testing/README.md) |
-| grilling | Adopted unchanged in Core, explicit | Direct users, refinement, design and implementation | [#74](../../evals/grilling/README.md) |
+| grilling | Adopted unchanged in Core, explicit | Direct users, refinement and design | [#74](../../evals/grilling/README.md) |
 | writing-for-agents | Adopted unchanged in Core, discoverable | Direct users, refinement, implementation and retrospectives | [#76](../../evals/writing-for-agents/README.md) |
-| domain-modeling | Adapted in Analysis | Direct users, refinement, design, implementation and optionally council | [#78](../../evals/domain-modeling/README.md) |
+| domain-modeling | Adapted in Analysis | Direct users, refinement, design and optionally council | [#78](../../evals/domain-modeling/README.md) |
 | codebase-design | Adopted unchanged in Development | Direct users, planning councils, design and implementation | [#80](../../evals/codebase-design/README.md) |
 | code-review | Adapted in Review | Direct users and integrated review | [#80](../../evals/code-review/README.md) |
 | handoff | Adapted in Core | Direct users, refinement and implementation | [#80](../../evals/handoff/README.md) |
@@ -35,7 +35,9 @@ with each copy of the shared criteria. See [ADR 0009](../adr/0009-own-retrospect
 [Implementation](../../plugins/development/skills/implement/SKILL.md) preserves
 those decisions and chooses how to plan, divide and verify work. A developer who
 wants to agree on the approach first uses [design](../../plugins/development/skills/design/SKILL.md),
-which composes grilling and domain modeling as upstream `grill-with-docs` does. The
+which composes grilling and domain modeling as upstream `grill-with-docs` does.
+Implementation uses neither. It leaves the glossary and ADRs unchanged unless asked, and
+code review points out terms and decisions that may need a record. The
 [former phase guides](https://github.com/peterhut/ai-tools/tree/91d3deb/plugins/development/skills/implement/references)
 were retired in [#83](https://github.com/peterhut/ai-tools/issues/83).
 The original practices draw on Matt Pocock’s
@@ -55,7 +57,7 @@ and the [Copilot entrypoint](../../plugins/core/explicit-skills/grilling).
 Copilot searches the explicit directory first.
 
 Analysis and Development bundle this tree at `references/core/grilling`.
-It is available locally for unresolved choices.
+Refinement and design use it for unresolved choices.
 See the [invocation and workflow checks](../../evals/grilling/README.md).
 
 ## Writing for agents
@@ -79,7 +81,7 @@ discoverable with the same description. Codex loads the canonical directory dire
 
 Refinement reads the Analysis skill. Sync its entire directory to
 `plugins/development/references/analysis/domain-modeling` for standalone
-design and implementation. Council can use the installed skill optionally. Its historical
+design. Council can use the installed skill optionally. Its historical
 source citations stay pinned. Preserve immediate authorized capture and
 history-preserving supersession when reviewing upstream changes.
 See the [comparison and replay instructions](../../evals/domain-modeling/README.md).

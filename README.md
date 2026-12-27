@@ -382,8 +382,8 @@ including the documented M365 import path and its connector requirements.
 when you clarify terminology, edit a glossary or record an ADR. Invoke it with
 `$analysis:domain-modeling` in Codex or `/analysis:domain-modeling` in Copilot.
 Refinement and design can record agreed terms and qualifying decisions as they
-arise when writes are authorized. Implementation changes ADRs only with your
-permission and otherwise proposes the text. Discussion stays in chat. Replacements
+arise when writes are authorized. Implementation reads these records and leaves them
+unchanged unless your request asks for the edit. Discussion stays in chat. Replacements
 link forward from the original ADR so its rationale remains available.
 Using established vocabulary alone needs no modeling session.
 
@@ -428,8 +428,10 @@ The coordinator chooses the approach, sequence and supporting capabilities.
 It preserves agreed decisions. When a consequential choice is open and not delegated
 to it, such as what happens to existing users of a renamed command, it asks before the
 edits that depend on the answer and continues with independent work. It also asks before
-going against an ADR, even when the design is delegated. It prepares the PR so a developer can judge it there, using Core's
-`pr-context` and `explain` when installed. For reproducible defects, observe the failure before fixing it
+going against an ADR, even when the design is delegated, unless you already chose that
+approach. It writes no glossary terms or ADRs of its own. When the code no longer matches
+a record, the PR says so and you can update it with `design`. It prepares the PR so a
+developer can judge it there, using Core's `pr-context` and `explain` when installed. For reproducible defects, observe the failure before fixing it
 and verify the original symptom afterwards. Readiness requires evidence on
 the integrated revision, including non-default checks and independent
 specification and standards review.
@@ -503,6 +505,8 @@ Invoke [code-review](plugins/review/skills/code-review/SKILL.md) explicitly
 with `$review:code-review` in Codex or `/review:code-review` in Copilot for a
 PR, branch, commit range or working tree. Supply the spec and base when known.
 It reports specification and repository standards findings separately.
+It also points out unclear domain terms and lasting choices whose reasons are not
+recorded, as advice that need not hold up delivery.
 
 [`architecture-review`](plugins/review/skills/architecture-review/SKILL.md) assesses
 a proposal or an implementation with one reviewer. It compares credible alternatives

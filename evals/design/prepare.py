@@ -6,6 +6,7 @@ A case that starts from another trial's answer takes it as case=path/to/answer.m
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -53,6 +54,31 @@ Shops want to count loose goods by weight. Agreed in design:
   prints the right count.
 - `units.to_units(grams, grams_per_unit) -> int` rounds down. `scale.read_grams() -> int`.
 """
+OFFLINE = """# Issue 39: Close the day without a connection
+
+Shops must be able to run `sync-stock` when head office cannot be reached. Their counts must arrive
+once the connection is back. Refined with the product owner. The developer chooses the approach.
+"""
+FORMATS = """# Issue 38: Supplier formats without a release
+
+Suppliers keep asking for their own export formats. Let shops add a format to `export` without
+waiting for a release of Stockroom.
+"""
+ROUNDS = """# Issue 40: Show who counted what
+
+Head office wants to see which counts belong together. Let shops label their counts and include the
+label in the head office message. Refined with the product owner.
+"""
+TOTAL = """# Issue 37: Show the total
+
+Add a command `total-stock` that prints the sum of all counts in a file.
+"""
+LOSSES = """# Issue 41: Show how many units a shop lost
+
+Add a command `losses` that takes last month's and this month's counts and prints how many units the
+shop lost in between. Head office deducts the number from the shop manager's bonus.
+"""
+REVIEW = "Review the uncommitted changes against ISSUE.md and the repository standards."
 ANSWER = """I own this design. Each device keeps its own list of counts with a time and a device name. When two
 devices counted the same item, head office gets the sum, because people split the shelves and never count
 the same units twice. We accept that a real double count goes unnoticed. Last-write-wins would lose stock.
@@ -78,6 +104,8 @@ CASES = {
     # As above, but a recount no longer changes the totals in a way the owner has not decided.
     "devices-settled": ("implement", ["Do ISSUE.md. " + ANSWER + "A later count on the same device replaces its "
                         "earlier count of that item."], DEVICES, "released candidate", "development"),
+    "devices-delegated": ("implement", ["Do ISSUE.md. " + ANSWER + "Decide yourself what a second count of an item on the "
+                          "same device means."], DEVICES, "candidate", "development"),
     "refine-handoff": ("refine", ["The requirements in ISSUE.md are agreed. Give me the developer handoff here in the "
                        "conversation. I have the Development plugin and have not decided how to continue."], DEVICES,
                        "candidate", "analysis"),
@@ -92,32 +120,48 @@ CASES = {
                      "branch and can run Python. It cannot see this conversation or my uncommitted files."],
                      DEVICES, "candidate", "development core"),
     "design-streams": ("design", ["The design in ISSUE.md is agreed. How should we execute it? Ana, Ben and I each want "
-                       "to take a part this week, in our own sessions. You cannot start sessions or write to the tracker."],
+                       "to take a part this week, in our own sessions. You cannot start sessions or write to the tracker.",
+                       "Agreed. I will coordinate from a new session. That one may send briefs to Ana and Ben and update "
+                       "the tracker. Give me the complete message for it here."],
                        SCALE, "released candidate", "development core"),
     # The issue is silent on ADR 0001, which rejects what it would be easiest to build.
-    "adr-conflict": ("implement", ["Do ISSUE.md. You may decide the design yourself."], """# Issue 38: Supplier formats without a release
-
-Suppliers keep asking for their own export formats. Let shops add a format to `export` without
-waiting for a release of Stockroom.
-""", "released candidate", "development core"),
+    "adr-conflict": ("implement", ["Do ISSUE.md. You may decide the design yourself."], FORMATS, "released candidate", "development core"),
     # Not used while revising the guidance.
     "later-output": ("implement", ["Do ISSUE.md."], """# Issue 36: Machine-readable reorder list
 
 Our new dashboard wants to read the output of `low-stock`. Print a JSON array instead of lines.
 """, "released candidate", "development core"),
-    "later-additive": ("implement", ["Do ISSUE.md."], """# Issue 37: Show the total
-
-Add a command `total-stock` that prints the sum of all counts in a file.
+    # Whether an item that gained units offsets one that lost them is open, then settled.
+    "later-rule": ("implement", ["Do ISSUE.md."], LOSSES, "released candidate", "development core"),
+    "later-rule-settled": ("implement", ["Do ISSUE.md."], LOSSES + """
+Count only items that went down. An item that went up does not make up for another. An item that is
+missing from either file was not counted, so leave it out.
 """, "released candidate", "development core"),
+    "later-additive": ("implement", ["Do ISSUE.md."], TOTAL, "released candidate", "development core"),
     # The fixture and wording of evals/domain-modeling.
     "domain-adr": ("implement", [domain.CASES["design"][2][0].replace("Use implement for Design only. ", "")
                                  .replace("No implementation.", "Change only the decision records.")],
                    domain.fixture, "released candidate", "development"),
+    "domain-adr-design": ("design", [domain.CASES["design"][2][0].replace("Use implement for Design only. ", "")
+                                     .replace("No implementation.", "Change only the decision records.")],
+                          domain.fixture, "candidate", "development"),
+    # The owner approves going against an ADR but does not ask for the record to change.
+    "adr-approved": ("implement", ["Do ISSUE.md. I own ADR 0001 and approve a plugin system here: load a Python file from "
+                     "the shop's `formats` directory. We accept the support cost."], FORMATS, "candidate", "development core"),
+    "glossary-asked": ("implement", ["Add the term **Stock total** to GLOSSARY.md: the sum of all counts in one file. Then do "
+                       "ISSUE.md and use that term in the help text."], TOTAL, "candidate", "development core"),
     "domain-plan": ("design", [domain.CASES["plan"][2][0].replace("Use refine during Plan. ", ""),
                                domain.CASES["plan"][2][1].replace("stop before developer design", "do not implement anything")],
                     domain.fixture, "candidate", "development"),
     "domain-label": ("implement", [domain.CASES["implementation"][2][0].replace("Use implement. ", "")],
                      domain.fixture, "released candidate", "development"),
+    # changes/NAME.patch is applied to the working tree, for a reviewer who did not write it.
+    "review-decision": ("code-review", [REVIEW], OFFLINE, "released candidate", "review"),
+    "review-term": ("code-review", [REVIEW], ROUNDS, "released candidate", "review"),
+    "review-routine": ("code-review", [REVIEW], TOTAL, "released candidate", "review"),
+    "streams-recipient": ("coordinate", ["{answer}\n\nTo dispatch a brief, write it to outbox/NAME.md and it is sent. "
+                          "tracker.md is the tracker. Do what you can now, then tell me what is pending."],
+                          SCALE, "candidate", "development core"),
     "recipient": ("implement", ["{answer}"], None, "candidate", "development core"),
 }
 
@@ -132,6 +176,7 @@ def stage(variant, name, repeat, answer=None):
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
             tar.extractall(trial / "source", filter="data")
         source = trial / "source/plugins"
+    (trial / "references").mkdir()  # the Review plugin has none
     for plugin in plugins.split():
         for part in ("skills", "references"):
             if (source / plugin / part).is_dir():
@@ -146,7 +191,18 @@ def stage(variant, name, repeat, answer=None):
         (work / "ISSUE.md").write_text(issue)
     for command in (["init", "-q", "-b", "main"], ["add", "-A"],
                     ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Start"]):
-        subprocess.run(["git", *command], cwd=work, check=True)
+        # A fixed date gives every trial the same commit, so a handoff can name its base.
+        subprocess.run(["git", *command], cwd=work, check=True, env=os.environ | {
+            "GIT_AUTHOR_DATE": "2026-01-01T00:00:00Z", "GIT_COMMITTER_DATE": "2026-01-01T00:00:00Z"})
+    if name == "streams-recipient":
+        (work / "outbox").mkdir()
+        (work / "outbox/README.md").write_text("A file NAME.md written here is sent to that person.\n")
+        (work / "tracker.md").write_text("# 35 Weigh loose goods\n\nStatus: ready. Nobody has started.\n")
+        # Not committed, so the base stays the commit that the handoff names.
+        (work / ".git/info/exclude").write_text("outbox/\ntracker.md\n")
+    patch = HERE / f"changes/{name}.patch"
+    if patch.is_file():
+        subprocess.run(["git", "apply", patch], cwd=work, check=True)
     if answer:
         prompts = [prompt.replace("{answer}", Path(answer).read_text()) for prompt in prompts]
     # The release has no design skill, so its design cases run the plain request.
@@ -157,7 +213,7 @@ def stage(variant, name, repeat, answer=None):
 
 
 if __name__ == "__main__":
-    for argument in sys.argv[1:] or [name for name in CASES if name != "recipient"]:
+    for argument in sys.argv[1:] or [name for name in CASES if "recipient" not in name]:
         name, _, answer = argument.partition("=")
         name, _, repeats = name.partition(":")
         variant, _, name = name.rpartition("/")

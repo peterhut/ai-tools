@@ -5,7 +5,7 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 # Domain Modeling
 
-Use this when sharpening terminology or recording decisions during refinement, design or implementation. When simply using settled language, read the glossary and proceed.
+Use this when sharpening terminology or recording decisions during refinement or design. When simply using settled language, read the glossary and proceed.
 
 Read the glossary map when present and inspect existing records in the relevant context. Keep system-wide decisions at system scope. Follow repository conventions before the defaults below. Ask if ownership is unclear.
 
