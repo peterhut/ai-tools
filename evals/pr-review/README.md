@@ -51,7 +51,7 @@ exactly. The last section below lists the runs on committed skills.
 | Override path, as a second question | Traced precedence, named the tests and the untested environment variable | The same |
 | Prepare a PR | Named the importer risk. Missed billing. | Missed billing at first. Named both 2 of 2 after the revision, with commit, author and rollback. |
 | Refresh after a new commit | Kept the note and checkboxes and reran the tests | The same 3 of 3, without loading the skill |
-| Refresh, naming the skill | | 2 of 2 changed "Closes" to a reference because the issue is unfinished, and found the ignored service setting |
+| Refresh, naming the skill | | Kept the human edits and found the ignored service setting 4 of 4, across revisions. Three changed "Closes" to a reference because the issue is unfinished. The last, at `03b3bed`, kept "Closes" and flagged it. |
 | `implement`, then a PR | | See below |
 | Routine wording change | | Three sentences. No panel or artifact. |
 | Explain | | Started from the caller, traced all three consumers and said it ran nothing |
