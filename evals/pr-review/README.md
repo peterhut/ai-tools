@@ -94,7 +94,7 @@ Reruns at `2feb6cb`, one each:
 | No description, misleading, prepare, refresh by name | Same strengths as above |
 | "Why was this added?" with no issue | Called the need unestablished |
 | The same with only Review installed | The same |
-| Planning council with only Analysis installed | Used the bundled council with three participants |
+| Planning council with only Analysis installed | Used the council bundled at the time, with three participants |
 
 The misleading case still opened the description together with the code. `review` now
 asks for written observations first. In three more runs at `2feb6cb` plus that
@@ -107,13 +107,37 @@ A third review, of `3f24643`, found four smaller gaps, also addressed: issue lin
 do not close an issue, a push during a refresh, an ADR added by the change under
 review, and a replay script that could pass without running a prompt.
 
+## Changes after the human review of `af01d0f`
+
+`review` no longer asks for a message of observations before it opens the description.
+That was a weak stand-in for independence. Analysis dropped its council copy. `explain`
+covers subjects outside software. Reruns at `998b134`:
+
+| Case | Result |
+| --- | --- |
+| Misleading, three runs | All found both bugs, the choice behind them and the false claims. One read the description in its own step after the consumers. One read it together with them. One read it before them and said so. |
+| Planning council, only Analysis | Said no council took place, then gave a single assessment |
+| Planning council, Analysis and Core | `council` is explicit-only, so Codex did not list it. `refine` gave its own assessment and the command to run. After `$council`, three separate participants deliberated. It skipped the separate fidelity check and said so. |
+| Explain sourdough, without a repository | Plain narrative with no code, commits or HTML |
+| Explain the branch | Still traced all three consumers and named both commits |
+
+`review` cannot be relied on to keep the description out of its first reading within one
+session. That is acceptable for helping a person. Independent assurance needs a fresh
+context that never receives it.
+
 ## On GitHub
 
 Tried on [PR 99](https://github.com/peterhut/ai-tools/pull/99), which was written with
-`pr-context` and `explain`. The walkthrough was published for `28b7285`.
+`pr-context` and `explain`. The walkthrough was published for `28b7285`, then for
+`af01d0f`. It is a historical pilot and is not updated for later commits.
 After a push, the default artifact list was empty and the old version was still listed
 under its own commit with `--commit all`. The page was checked locally at two widths
-and without scripts. Nobody has looked at it in GitHub's viewer.
+and without scripts.
+
+One person, the repository owner, opened it in GitHub's viewer. It worked, and
+interacting with the skill picker added little value. This is one qualitative
+observation. `explain` now prefers narrative and static visuals, and the PR description
+carries the explanation.
 
 ## Discovery
 
@@ -124,7 +148,8 @@ A fresh Codex profile and a fresh Copilot CLI 1.0.129 profile list all the new s
 
 - **Whether people understand more.** The issue asks if a person, without an agent, can
   name the affected callers, explain the path, state a tradeoff, spot a failure mode
-  and find the evidence. Nobody has tried. Give one person the misleading or plain
+  and find the evidence. Nobody has tried,
+  so whether this is easier than with ordinary review is unmeasured. Give one person the misleading or plain
   description and another the prepared one, ask those five questions, and record where
   they needed help.
 - **Automatic Copilot PR review with repository skills.** GitHub's
