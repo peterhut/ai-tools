@@ -108,7 +108,7 @@ the local references under their own authority. See the [workflow comparison](..
 ## Keeping standalone copies in sync
 
 [The bundle check](../../tools/check-plugin-bundles.py) lists each source and
-its consumers. Review owns Council and Why Review. Improvement owns Retro. Analysis retains its own planning council guide. Core owns writing-for-agents and its standalone fallback copies.
+its consumers. Core owns Council. Analysis keeps only its planning council guide and uses Core's skill when installed. Review owns Architecture Review and Review. Improvement owns Retro. Core owns writing-for-agents and its standalone fallback copies.
 Analysis and Development carry session, shared criteria and publication.
 Development also carries delivery. Only Improvement ships factory and the router.
 
@@ -127,7 +127,9 @@ plugin as described in [AGENTS.md](../../AGENTS.md). Stage new files before
 checking release versions against the base.
 
 Prefer discovering optional shared skills through the host. Bundle only
-guidance needed for standalone behavior. Discover Core’s coordination and work item context skills separately.
+guidance needed for standalone behavior. Discover Core’s coordination, work item context, PR context and explain skills separately.
+Council is explicit-only, so a host may not list it. The planning guide then asks the
+owner to invoke it.
 
 Check the [workflow scenarios](scenarios.md) and [standalone retro examples](../engineering-retro/examples.md) for behavioral changes. In particular, check scope alignment, publication boundaries, integrated review, and independence before exchanging rationale. Run the repository's version and plugin validators. Consumers install through their native marketplace.
 

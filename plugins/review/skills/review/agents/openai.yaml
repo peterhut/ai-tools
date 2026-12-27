@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review"
+  short_description: "Understand a change and decide with evidence"
+  default_prompt: "Use $review:review to help me review this change."

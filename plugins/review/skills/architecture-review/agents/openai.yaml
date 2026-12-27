@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture Review"
+  short_description: "Weigh a design's qualities, costs and alternatives"
+  default_prompt: "Use $review:architecture-review to assess whether this design is proportionate to what the system needs."
