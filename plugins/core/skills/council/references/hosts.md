@@ -17,11 +17,9 @@ Codex's entrypoint uses `agents/openai.yaml` with
 `explicit-skills/council/SKILL.md` entrypoint with
 `disable-model-invocation: true`, loading this same skill body. The legacy Copilot
 manifest searches that entrypoint directory before the canonical skills directory.
-Keep the linked plugin layout intact. This split preserves explicit invocation
-while passing the repository-mandated historical Codex plugin validator, which
-rejects that frontmatter flag.
-The [historical validator check](https://github.com/openai/codex/blob/985cf47a4eb6084b2ff6b30ebdb1216acda85bb4/codex-rs/skills/src/assets/samples/plugin-creator/scripts/validate_plugin.py#L469-L475)
-is the packaging constraint; it is not a runtime dependency.
+Keep the linked plugin layout intact. The repository's plugin check keeps
+`disable-model-invocation` out of canonical skills, so this split preserves explicit
+invocation on both hosts.
 
 Do not silently replace a user-selected model or mode. Report an unavailable
 selection or relevant execution limitation. Read-only is the review task boundary;
