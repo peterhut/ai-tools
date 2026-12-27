@@ -11,7 +11,7 @@
 - [Review](docs/review/GLOSSARY.md): understanding, inspecting and judging a change.
 - [Council](docs/council/GLOSSARY.md): independent deliberation on a consequential question.
 - [Engineering Retrospective](docs/engineering-retro/GLOSSARY.md): evidence-backed lessons from coding-agent work and feedback.
-- [Adaptive Implementation](docs/adaptive-implementation/GLOSSARY.md): alignment, implementation slices, and review of an integrated change.
+- [Adaptive Implementation](docs/adaptive-implementation/GLOSSARY.md): technical design, implementation slices, and review of an integrated change.
 - [Adaptive Refinement](docs/adaptive-refinement/GLOSSARY.md): clarifying needs, agreeing requirements, and handing off work across roles.
 - [Work Item Context](docs/work-item-context/GLOSSARY.md): shared scope, decisions, and continuity around tracked work.
 

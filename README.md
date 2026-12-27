@@ -108,7 +108,7 @@ one incident.
 | Plugin | Skills | Contribution |
 | --- | --- | --- |
 | [analysis](#analysis) | `refine`, `domain-modeling`, `investigate` | Clarify requirements or explain unexpected behaviour |
-| [development](#development) | `implement`, `codebase-design` | Design, implement, verify and deliver a change |
+| [development](#development) | `design`, `implement`, `codebase-design` | Design, implement, verify and deliver a change |
 | [review](#review) | `review`, `code-review`, `architecture-review`, `assess-maintainability` | Understand and judge a change, a design or a codebase |
 | Operations (planned) | No package yet | Verify releases, diagnose incidents and confirm recovery |
 
@@ -225,9 +225,10 @@ that `architecture` and `engineering-workflow` are gone. The names
    `work-item-context` loads scope and decisions; record authorized agreed intent,
    acceptance criteria and open decisions. Research and visualisation can help
    investigate, but do not decide for the owner.
-2. **Development to PR:** use implementation to align with those
-   decisions, design and slice as needed, implement, verify and review the
-   integrated change. Link evidence and a handoff to the item when authorized;
+2. **Development to PR:** use `design` to agree on the approach and where to
+   execute it, or give a well-scoped item directly to `implement`. Implementation
+   carries those decisions forward, designs and slices what is left, and verifies and
+   reviews the integrated change. Link evidence and a handoff to the item when authorized;
    deliver the agreed PR with `pr-context`, so a developer can judge it on GitHub,
    and capture useful lessons.
 3. **Independent Review:** read the PR itself, or ask `review` for help in a fresh
@@ -380,8 +381,9 @@ including the documented M365 import path and its connector requirements.
 [Domain modeling](plugins/analysis/skills/domain-modeling/SKILL.md) can activate
 when you clarify terminology, edit a glossary or record an ADR. Invoke it with
 `$analysis:domain-modeling` in Codex or `/analysis:domain-modeling` in Copilot.
-Refinement and implementation can record agreed terms and qualifying decisions
-as they arise when writes are authorized. Discussion stays in chat. Replacements
+Refinement and design can record agreed terms and qualifying decisions as they
+arise when writes are authorized. Implementation changes ADRs only with your
+permission and otherwise proposes the text. Discussion stays in chat. Replacements
 link forward from the original ADR so its rationale remains available.
 Using established vocabulary alone needs no modeling session.
 
@@ -412,11 +414,21 @@ or choose a test seam. Use `$development:codebase-design` in Codex or
 Use Review’s `assess-maintainability` to decide where maintenance matters
 most and `architecture-review` to assess a design's tradeoffs.
 
+Invoke [`design`](plugins/development/skills/design/SKILL.md) with
+`$development:design` in Codex or `/development:design` in Copilot to work out a
+technical approach with an agent. It reads existing decisions and code first, asks
+only about choices that are still open, records what you agree and recommends where
+to execute the work. When precedent settles the design, expect one short
+confirmation. It does not start implementing until you ask.
+
 Invoke [`implement`](plugins/development/skills/implement/SKILL.md)
-to align and deliver an engineering change from an idea, issue, or existing spec.
+to deliver an engineering change from an idea, issue, or existing spec. It needs no
+design session first and can run unattended.
 The coordinator chooses the approach, sequence and supporting capabilities.
-It preserves agreed decisions and escalates consequential deviations before
-affected work. It prepares the PR so a developer can judge it there, using Core's
+It preserves agreed decisions. When a consequential choice is open and not delegated
+to it, such as what happens to existing users of a renamed command, it asks before the
+edits that depend on the answer and continues with independent work. It also asks before
+going against an ADR, even when the design is delegated. It prepares the PR so a developer can judge it there, using Core's
 `pr-context` and `explain` when installed. For reproducible defects, observe the failure before fixing it
 and verify the original symptom afterwards. Readiness requires evidence on
 the integrated revision, including non-default checks and independent
@@ -426,7 +438,8 @@ Research open questions and diagnose observed discrepancies from evidence.
 Analysis’s `investigate` is optional. See the [adoption checks](evals/implement/adoption/README.md).
 Use `$development:implement` in Codex or
 `/development:implement` in Copilot.
-See the [workflow scenarios](docs/adaptive-implementation/scenarios.md) and
+See the [design and escalation trials](evals/design/README.md),
+[workflow scenarios](docs/adaptive-implementation/scenarios.md) and
 [dependency instructions](docs/adaptive-implementation/dependencies.md).
 
 ### `improvement`

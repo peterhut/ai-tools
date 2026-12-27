@@ -1,7 +1,7 @@
 {
   "name": "analysis",
   "description": "Refine proposed changes, model domain language and decisions, and diagnose unexpected behaviour.",
-  "version": "0.15.0+codex.20261227121609",
+  "version": "0.16.0+codex.20261227135450",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
