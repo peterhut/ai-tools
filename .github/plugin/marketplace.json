@@ -17,12 +17,12 @@
     {
       "name": "review",
       "source": "plugins/review",
-      "description": "Assess maintainability, surface unexplained implementation decisions, and evaluate design tradeoffs with an ATAM-inspired council."
+      "description": "Help people review changes, check specifications and standards, assess design tradeoffs and maintainability."
     },
     {
       "name": "core",
       "source": "plugins/core",
-      "description": "Recover scope, decisions and handoffs from GitHub or Azure DevOps and record authorized updates."
+      "description": "Share context through work items and pull requests, explain changes, coordinate work and deliberate on decisions."
     },
     {
       "name": "knowledge",

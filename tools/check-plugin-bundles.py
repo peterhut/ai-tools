@@ -13,13 +13,12 @@ PLUGINS = ROOT / "plugins"
 
 def bundles():
     for role in ("analysis", "development"):
-        yield "review/skills/council", f"{role}/references/architecture/council"
         yield "core/skills/handoff", f"{role}/references/core/handoff"
         yield "core/references/grilling", f"{role}/references/core/grilling"
     yield "core/references/writing-for-agents", "analysis/references/core/writing-for-agents"
     yield "core/references/writing-for-agents", "development/references/core/writing-for-agents"
     yield "core/references/writing-for-agents", "improvement/references/core/writing-for-agents"
-    yield "review/skills/why-review", "development/references/architecture/why-review"
+    yield "core/skills/council", "analysis/references/core/council"
     yield "analysis/skills/domain-modeling", "development/references/analysis/domain-modeling"
     yield "development/references/codebase-design", "analysis/references/codebase-design"
     yield ("development/skills/codebase-design/SKILL.md",

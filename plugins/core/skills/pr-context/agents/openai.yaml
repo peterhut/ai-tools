@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Context"
+  short_description: "Prepare, refresh and resume pull requests"
+  default_prompt: "Use $core:pr-context to prepare this branch for review."

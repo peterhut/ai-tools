@@ -109,14 +109,14 @@ one incident.
 | --- | --- | --- |
 | [analysis](#analysis) | `refine`, `domain-modeling`, `investigate` | Clarify requirements or explain unexpected behaviour |
 | [development](#development) | `implement`, `codebase-design` | Design, implement, verify and deliver a change |
-| [review](#review) | `assess-maintainability`, `code-review`, `why-review`, `council` | Independently assess a codebase or change |
+| [review](#review) | `review`, `code-review`, `architecture-review`, `assess-maintainability` | Understand and judge a change, a design or a codebase |
 | Operations (planned) | No package yet | Verify releases, diagnose incidents and confirm recovery |
 
 ### Shared capabilities
 
 | Plugin | Skill | Who uses it and when |
 | --- | --- | --- |
-| [core](#core) | `coordinate`, `design-thinking`, `grilling`, `handoff`, `work-item-context`, `writing-for-agents` | Explore needs, stress-test plans, coordinate work and resume across sessions |
+| [core](#core) | `coordinate`, `council`, `design-thinking`, `explain`, `grilling`, `handoff`, `pr-context`, `work-item-context`, `writing-for-agents` | Explore needs, explain changes, prepare PRs, deliberate and resume across sessions |
 | [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
 | [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
 | [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
@@ -166,8 +166,8 @@ table and keep the host prefix (`$` for Codex or `/` for Copilot).
 | `engineering-workflow:adaptive-implementation` or `development:adaptive-implementation` | `development:implement` |
 | `engineering-workflow:lifecycle-retro` or `improvement:lifecycle-retro` | `improvement:retro session` for handovers or `improvement:retro delivery` for one outcome |
 | `architecture:assess-maintainability` | `review:assess-maintainability` |
-| `architecture:why-review` | `review:why-review` |
-| `architecture:council` | `review:council` |
+| `architecture:why-review` or `review:why-review` | `review:review` |
+| `architecture:council` or `review:council` | `review:architecture-review` for one reviewer's design assessment, `core:council` for independent deliberation |
 | `core:scout` | `knowledge:scout` |
 | `core:research` | `knowledge:research` |
 | `core:curate` | `knowledge:curate` |
@@ -228,11 +228,12 @@ that `architecture` and `engineering-workflow` are gone. The names
 2. **Development to PR:** use implementation to align with those
    decisions, design and slice as needed, implement, verify and review the
    integrated change. Link evidence and a handoff to the item when authorized;
-   deliver the agreed PR and capture useful lessons.
-3. **Independent Review:** in a fresh session, recover scope and decisions from
-   the item and PR, independently inspect the change before the implementer's
-   rationale, then use `why-review` for consequential unexplained choices or
-   `council` for tradeoffs when warranted. Disclose missing evidence rather than
+   deliver the agreed PR with `pr-context`, so a developer can judge it on GitHub,
+   and capture useful lessons.
+3. **Independent Review:** read the PR itself, or ask `review` for help in a fresh
+   session. It reads the requirements and the change before the implementer's
+   rationale, then follows your questions. Use `architecture-review` when a design's
+   cost is in question, and `council` when that stays contested. Disclose missing evidence rather than
    treating the prior session's account as independent verification.
 4. **Operate:** use Analysis's `investigate` to explain an observed incident
    and Research to weigh recovery options. Work-item context can recover
@@ -250,8 +251,8 @@ and [retro examples](docs/engineering-retro/examples.md) cover narrower cases.
 
 #### Dependencies
 
-- Analysis bundles planning council and handover guidance. Development bundles
-  review and retrospective guidance. Install Review or Improvement to invoke
+- Analysis bundles council and handover guidance for planning. Development bundles
+  code review and retrospective guidance. Install Review or Improvement to invoke
   those skills independently. See [dependency maintenance](docs/adaptive-implementation/dependencies.md).
 - For tracked work, workflows can use Core's `work-item-context`. When it is
   missing, disclose the gap and work from available evidence. One-off Scout
@@ -332,9 +333,36 @@ decisions, refreshes them before consequential actions, and records authorized
 checkpoints so another session can resume. It preserves human judgment when
 workflow state and requirements conflict.
 
+Use [`pr-context`](plugins/core/skills/pr-context/SKILL.md) to open, refresh or
+resume a pull request. Ask “prepare this branch for review”, or invoke
+`$core:pr-context` in Codex or `/core:pr-context` in Copilot. It keeps each check
+beside the commit it ran on, preserves edits other people made to the description
+and can brief a reviewer without the author's rationale. Its
+[GitHub guide](plugins/core/skills/pr-context/references/github.md) covers PR
+artifacts, a preview feature. Other hosts are untested.
+
+Use [`explain`](plugins/core/skills/explain/SKILL.md) to understand code or a
+change at your own pace. Ask “walk me through this PR”, or invoke `$core:explain`
+in Codex or `/core:explain` in Copilot. It picks the simplest helpful form, from a
+table or call tree to an interactive page, and marks what is inferred. An
+explanation does not count as a review.
+
+Invoke [`council`](plugins/core/skills/council/SKILL.md) explicitly with
+`$core:council` in Codex or `/core:council` in Copilot when a consequential question
+deserves several independent positions. Supply the question, what a good answer must
+satisfy, the evidence, a budget and who decides. It needs separate subagents. When the
+host has none, it says so and offers a single assessment instead.
+
+- `Use $core:council to decide whether our meetup should move to a paid venue. I decide.`
+- `Use $core:council on this design. Limit it to 20 minutes, two model families if available.`
+
+The [source guide](plugins/core/skills/council/references/sources.md) lists its
+precedents and their limits. [ADR 0010](docs/adr/0010-separate-architecture-review-from-council.md)
+explains the split from architecture review.
+
 Install with `codex plugin add core@ai-tools` or
 `copilot plugin install core@ai-tools` after adding this marketplace, then start a
-new session. Coordinate, design thinking and work item context support automatic discovery. Invoke work item context with
+new session. Coordinate, design thinking, explain, PR context and work item context support automatic discovery. Invoke work item context with
 `$core:work-item-context` in Codex or `/core:work-item-context` in Copilot.
 Repository setup uses `docs/agents/issue-tracker.md`; see the
 [configuration examples](plugins/core/skills/work-item-context/references/configuration.md).
@@ -382,13 +410,14 @@ can activate when you design a module interface, deepen a cluster of modules
 or choose a test seam. Use `$development:codebase-design` in Codex or
 `/development:codebase-design` in Copilot to request it directly.
 Use Review’s `assess-maintainability` to decide where maintenance matters
-most and `council` to deliberate tradeoffs.
+most and `architecture-review` to assess a design's tradeoffs.
 
 Invoke [`implement`](plugins/development/skills/implement/SKILL.md)
 to align and deliver an engineering change from an idea, issue, or existing spec.
 The coordinator chooses the approach, sequence and supporting capabilities.
 It preserves agreed decisions and escalates consequential deviations before
-affected work. For reproducible defects, observe the failure before fixing it
+affected work. It prepares the PR so a developer can judge it there, using Core's
+`pr-context` and `explain` when installed. For reproducible defects, observe the failure before fixing it
 and verify the original symptom afterwards. Readiness requires evidence on
 the integrated revision, including non-default checks and independent
 specification and standards review.
@@ -434,16 +463,44 @@ and [retrospective ownership](docs/adr/0009-own-retrospective-guidance.md).
 
 ### `review`
 
+| You want to | Use |
+| --- | --- |
+| Understand a change and decide on it | `review` |
+| Check it against the spec and repository standards, also unattended | `code-review` |
+| Judge whether a design earns its cost | `architecture-review` |
+| Find where the codebase is getting harder to change | `assess-maintainability` |
+
+Ask [`review`](plugins/review/skills/review/SKILL.md) to help you with a PR, branch,
+commit range or local changes, with or without a description. It reads the
+requirements and the code first, then compares its findings with the author's
+account. You get confirmed problems, a few design forks and the places worth reading
+yourself. Then ask anything, in any order.
+
+- `Use $review:review to help me review this PR.`
+- `Use $review:review on this branch against main. What happens to callers that override the default?`
+- `Use $review:review on my working-tree changes. Which assumptions need justification?`
+
+In Copilot use `/review:review`. Codex and Copilot each have a built-in `/review`
+command, which is a different feature. `review` replaces `why-review`. Its
+[research reference](plugins/review/skills/review/references/research.md) covers the
+method and its limits. See the [glossary](docs/review/GLOSSARY.md) for the review
+vocabulary and the [evaluation](evals/pr-review/README.md) for what was tested.
+
 Invoke [code-review](plugins/review/skills/code-review/SKILL.md) explicitly
 with `$review:code-review` in Codex or `/review:code-review` in Copilot for a
 PR, branch, commit range or working tree. Supply the spec and base when known.
 It reports specification and repository standards findings separately.
-Publishing comments needs separate authorization.
 
-The plugin at [`plugins/review`](plugins/review) also packages
-[`assess-maintainability`](plugins/review/skills/assess-maintainability/SKILL.md),
-[`why-review`](plugins/review/skills/why-review/SKILL.md), and
-[`council`](plugins/review/skills/council/SKILL.md).
+[`architecture-review`](plugins/review/skills/architecture-review/SKILL.md) assesses
+a proposal or an implementation with one reviewer. It compares credible alternatives
+in concrete situations, says what would change its mind and drafts an ADR only when
+the decision earns one. Its [sources](plugins/review/skills/architecture-review/references/sources.md)
+include ATAM.
+
+- `Use $review:architecture-review on this proposal for a durable retry queue.`
+- `Use $review:architecture-review on this branch against main, focusing on recovery and simplicity.`
+
+All four stay read-only. Publishing comments needs separate authorization.
 
 `assess-maintainability` investigates architectural maintainability using a supplied PR, Git range, or
 subsystem question. Without a range it surveys the latest 50 first-parent commits,
@@ -461,62 +518,8 @@ Example requests:
 - `Use $assess-maintainability to investigate recurring changes around subscription recovery.`
 - `Use $assess-maintainability on this commit range and recommend maintenance priorities.`
 
-`why-review` discovers consequential choices in a PR, branch, commit range, or
-working-tree diff that deserve an explanation. It reads requirements and the diff
-before the implementer's rationale, then checks repository context and existing
-justifications. It returns a few code-grounded questions about unresolved
-assumptions, alternatives, and tradeoffs; an empty result is valid. It runs with
-ordinary repository tools and one reviewer, without requiring other skills or
-models. It produces questions rather than a general code review or merge verdict.
-Supply a plan to compare against the implementation after the initial discovery pass.
-
-Example requests:
-
-- `Use $why-review on this PR to surface non-obvious implementation decisions.`
-- `Use $why-review on this branch against main, using the linked issue as requirements.`
-- `Use $why-review on my working-tree changes to ask which assumptions need justification.`
-
-Its [research reference](plugins/review/skills/why-review/references/research.md)
-connects the workflow to existing rationale and review skills, code-review research,
-and the limits of reconstructing intent. Review output stays in the conversation;
-it does not automatically create documentation or post PR comments.
-
-`council` is explicitly invoked to review an implemented change's quality-attribute
-tradeoffs and proportionality. A moderator proposes an amendable agenda; three
-separate reviewers privately prepare with different attribute emphases, then answer
-concrete objections. Different model families are preferred but optional. Actual
-subagents are required, and their availability depends on the host.
-
-The council evaluates concrete scenarios, alternatives, sensitivity points, and
-countervailing complexity or operational cost. It preserves meaningful dissent and
-suspends conclusions that depend on missing user requirements. The user receives a
-concise account before recommendations and necessary clarification questions, after
-internal discussion. Outputs are recommendations and eligible proposed ADR drafts;
-the review does not authorize implementation changes. A fresh moderator is optional.
-
-Example council requests:
-
-- `Use $council to review this branch against main.`
-- `Use $council to evaluate this working-tree change, focusing on recovery and simplicity.`
-- `Use $council with a fresh moderator to review this PR.`
-
-The [primary-source guide](plugins/review/skills/council/references/sources.md)
-explains the ATAM foundation, Matt Pocock and pstack precedents, model studies, and
-moderation/reporting sources. These foundations do not validate the complete AI
-workflow.
-
 Install from the repo-local marketplace with `codex plugin add review@ai-tools`
-or `copilot plugin install review@ai-tools` after adding the marketplace as
-described below. In Copilot, invoke council explicitly as `/council` (or select its
-namespaced entry in the skill picker). Codex uses the skill's `allow_implicit_invocation: false`
-policy; the Copilot manifest searches the
-[explicit-invocation wrapper](plugins/review/explicit-skills/council/SKILL.md)
-first, before the canonical skills. The wrapper loads the same instructions and
-references inside the plugin. This avoids duplicating the workflow while satisfying
-the different metadata contracts. The wrapper can also be made available in a
-supported Cursor skill location, retaining the full plugin layout or a directory
-symlink into that layout; copying the wrapper alone omits its required shared files.
-Cursor marketplace packaging is not included in this repository.
+or `copilot plugin install review@ai-tools`.
 
 `assess-maintainability` uses ordinary repository tools and existing checks;
 it requires no analysis service and does not apply refactors or create issues.

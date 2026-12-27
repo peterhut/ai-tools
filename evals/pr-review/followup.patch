@@ -1,0 +1,38 @@
+diff --git a/httpkit/client.py b/httpkit/client.py
+index beac723..14c41c9 100644
+--- a/httpkit/client.py
++++ b/httpkit/client.py
+@@ -15,6 +15,8 @@ class Client:
+ 
+     def send(self, method, path, body=None):
+         remaining = attempts(self.service, self.explicit)
++        if method != "GET" and self.explicit is None:
++            remaining = 1
+         while True:
+             remaining -= 1
+             try:
+diff --git a/tests/test_httpkit.py b/tests/test_httpkit.py
+index 7a4a7b0..86e11a8 100644
+--- a/tests/test_httpkit.py
++++ b/tests/test_httpkit.py
+@@ -1,6 +1,7 @@
+ import unittest
+ 
+ from httpkit import Client, Unavailable
++from billing.charges import charge
+ from search.query import search
+ 
+ 
+@@ -29,6 +30,12 @@ class Attempts(unittest.TestCase):
+         self.assertEqual({"ok": True}, Client("reports", transport).send("GET", "/"))
+         self.assertEqual(3, transport.calls)
+ 
++    def test_charge_is_sent_once(self):
++        transport = Flaky(1)
++        with self.assertRaises(Unavailable):
++            charge("c1", 500, transport)
++        self.assertEqual(1, transport.calls)
++
+     def test_search_fails_fast(self):
+         transport = Flaky(1)
+         with self.assertRaises(Unavailable):

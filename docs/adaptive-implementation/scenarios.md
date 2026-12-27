@@ -15,7 +15,7 @@ For PR delivery, verify against the exact integrated commit. Check that the ordi
 
 The plan and pilots below refer to the former phased workflow. For current checks see [#83 adoption](../../evals/implement/adoption/README.md).
 
-The [AMS evidence and its limits](../../plugins/review/skills/council/references/sources.md#empirical-model-and-review-evidence) suggest experiments, not proven improvements. The linked knowledge issue and harness self-evolution wiki article were inaccessible at inspection; their references still need verification.
+The [AMS evidence and its limits](https://github.com/peterhut/ai-tools/blob/ecf3b7d/plugins/review/skills/council/references/sources.md#empirical-model-and-review-evidence) suggest experiments, not proven improvements. The linked knowledge issue and harness self-evolution wiki article were inaccessible at inspection; their references still need verification.
 
 | Principle | Existing home and gap | Small adaptation to evaluate |
 | --- | --- | --- |

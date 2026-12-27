@@ -1,7 +1,7 @@
 {
   "name": "core",
-  "description": "Explore needs and test assumptions, stress-test plans, coordinate work, prepare handoffs and recover context from GitHub or Azure DevOps.",
-  "version": "0.11.0+codex.20261226182524",
+  "description": "Explore needs and test assumptions, explain code and changes, prepare pull requests, coordinate work, deliberate on decisions and recover context from GitHub or Azure DevOps.",
+  "version": "0.12.0+codex.20261227090503",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "Core",
     "shortDescription": "Coordinate work and share context across sessions",
-    "longDescription": "Explore needs and test assumptions, stress-test plans, coordinate work, prepare handoffs and recover context from GitHub or Azure DevOps.",
+    "longDescription": "Explore needs and test assumptions, explain code and changes, prepare pull requests, coordinate work, deliberate on decisions and recover context from GitHub or Azure DevOps.",
     "developerName": "Peter Hut",
     "category": "Developer Tools",
     "capabilities": [
@@ -19,7 +19,8 @@
     ],
     "defaultPrompt": [
       "Use $core:work-item-context to resume work on this item.",
-      "Use $core:design-thinking to explore the need behind this request."
+      "Use $core:pr-context to prepare this branch for review.",
+      "Use $core:explain to walk me through this change."
     ],
     "websiteURL": "https://github.com/peterhut/ai-tools"
   }

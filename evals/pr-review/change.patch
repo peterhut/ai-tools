@@ -1,0 +1,43 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 019be17..86ef30f 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,9 @@
+ # httpkit changelog
+ 
++## 2.4.0
++
++- Requests are attempted up to three times by default.
++
+ ## 2.3.0
+ 
+ - Service settings can set `attempts`.
+diff --git a/httpkit/settings.py b/httpkit/settings.py
+index eede84b..ecee067 100644
+--- a/httpkit/settings.py
++++ b/httpkit/settings.py
+@@ -2,7 +2,7 @@
+ import json
+ import os
+ 
+-DEFAULT_ATTEMPTS = 1
++DEFAULT_ATTEMPTS = 3
+ 
+ 
+ def attempts(service, explicit=None, root="."):
+diff --git a/tests/test_httpkit.py b/tests/test_httpkit.py
+index 0846163..7a4a7b0 100644
+--- a/tests/test_httpkit.py
++++ b/tests/test_httpkit.py
+@@ -24,6 +24,11 @@ class Attempts(unittest.TestCase):
+         self.assertEqual({"ok": True}, Client("search", transport, attempts=2).send("GET", "/"))
+         self.assertEqual(2, transport.calls)
+ 
++    def test_default_recovers_from_two_failures(self):
++        transport = Flaky(2)
++        self.assertEqual({"ok": True}, Client("reports", transport).send("GET", "/"))
++        self.assertEqual(3, transport.calls)
++
+     def test_search_fails_fast(self):
+         transport = Flaky(1)
+         with self.assertRaises(Unavailable):

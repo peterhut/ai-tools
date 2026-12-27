@@ -1,7 +1,7 @@
 {
   "name": "review",
-  "description": "Review changes against specifications and repository standards, assess maintainability, investigate rationale and evaluate design tradeoffs.",
-  "version": "0.7.0+codex.20261225154908",
+  "description": "Help people review changes, check specifications and repository standards, assess design tradeoffs and maintainability.",
+  "version": "0.8.0+codex.20261227090503",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -13,25 +13,24 @@
     "maintainability",
     "git",
     "assessment",
-    "council",
+    "code-review",
     "tradeoffs",
     "rationale"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Review",
-    "shortDescription": "Assess maintainability, decisions and tradeoffs",
-    "longDescription": "Review changes against specifications and repository standards, assess maintainability, investigate rationale and evaluate design tradeoffs.",
+    "shortDescription": "Review changes, designs and maintainability",
+    "longDescription": "Help people review changes, check specifications and repository standards, assess design tradeoffs and maintainability.",
     "developerName": "Peter Hut",
     "category": "Developer Tools",
     "capabilities": [
       "Analyze"
     ],
     "defaultPrompt": [
-      "Assess maintainability using recent Git history.",
-      "Investigate architectural friction in this subsystem.",
-      "Use $why-review to surface consequential decisions in this change whose rationale needs explanation.",
-      "Use $council to review this implemented change and its quality-attribute tradeoffs."
+      "Use $review:review to help me review this change.",
+      "Use $review:architecture-review to assess whether this design is proportionate.",
+      "Assess maintainability using recent Git history."
     ],
     "websiteURL": "https://github.com/peterhut/ai-tools"
   }

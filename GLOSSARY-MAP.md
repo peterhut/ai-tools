@@ -8,7 +8,8 @@
 
 - [Knowledge and Exploration](docs/knowledge-and-exploration/GLOSSARY.md): how organizational units find, evaluate and maintain knowledge.
 - [Architecture Assessment](docs/architecture-review/GLOSSARY.md): maintainability assessment and maintenance prioritization.
-- [Council Review](docs/council/GLOSSARY.md): review of the considerations behind an implemented change.
+- [Review](docs/review/GLOSSARY.md): understanding, inspecting and judging a change.
+- [Council](docs/council/GLOSSARY.md): independent deliberation on a consequential question.
 - [Engineering Retrospective](docs/engineering-retro/GLOSSARY.md): evidence-backed lessons from coding-agent work and feedback.
 - [Adaptive Implementation](docs/adaptive-implementation/GLOSSARY.md): alignment, implementation slices, and review of an integrated change.
 - [Adaptive Refinement](docs/adaptive-refinement/GLOSSARY.md): clarifying needs, agreeing requirements, and handing off work across roles.

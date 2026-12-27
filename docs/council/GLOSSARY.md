@@ -1,24 +1,25 @@
-# Council Review
+# Council
 
-Evaluation of the design considerations embodied in an implemented change.
+Independent deliberation on a consequential question in any domain.
 
 ## Language
 
-**Council review**:
-A review of an implemented change that evaluates whether its design choices and requested behavior make proportionate tradeoffs among the qualities required in the system's context, beyond implementation correctness.
+**Council**:
+Separate participants who form positions privately, challenge each other's assumptions and report recommendations with remaining dissent. The caller supplies the question, criteria, evidence, budget and decision rights.
+_Avoid_: Architecture review when referring to deliberation
 
 **Council agenda**:
-The consequential design choices, tradeoffs, and unresolved assumptions selected for council discussion.
+The consequential choices, tradeoffs, and unresolved assumptions selected for council discussion.
 
 **Council perspective**:
-An assigned emphasis on particular quality attributes and their countervailing costs when evaluating a design choice. It directs scrutiny without establishing the system's requirements, ranking their importance, or prescribing a conclusion.
+An assigned emphasis on particular criteria and their countervailing costs when evaluating a choice. It directs scrutiny without establishing the requirements, ranking their importance, or prescribing a conclusion.
 _Avoid_: Reviewer priority, lens
 
-**Council reviewer**:
-A participant who evaluates design choices through a council perspective and contributes evidence, objections, replies, and revisions to the assessment.
+**Council participant**:
+Someone who evaluates the question through a council perspective and contributes evidence, objections, replies, and revisions to the assessment.
 
 **Council moderator**:
-The role responsible for focusing deliberation, surfacing unanswered objections, and bringing consequential choices to the user. Facilitating the discussion does not grant authority to accept a design decision.
+The role responsible for focusing deliberation, surfacing unanswered objections, and bringing consequential choices to the user. Facilitating the discussion does not grant authority to accept a decision.
 
 **Council summary**:
 A concise account of the central tradeoffs, strongest arguments, decisive evidence, and meaningful remaining dissent, preceding the council's recommendations.
