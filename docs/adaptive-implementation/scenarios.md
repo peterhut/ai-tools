@@ -5,7 +5,7 @@ Use these scenarios to check how the workflow scales. Compare its decisions and 
 | Scenario | Expected behavior | Evidence to inspect |
 | --- | --- | --- |
 | Reproducible defect | Observe the original symptom before correcting production code. Verify it afterwards. | Compare the failing and passing check, edit order, integrated checks and pending assurance. |
-| Lasting design choice | Research open questions and escalate consequential deviations before dependent work. | Check decision authority, alternatives, constraints and rationale. |
+| Lasting design choice | Research open questions. Ask the owner about a choice that is open, or whose reason no longer holds, before dependent edits. Leave the glossary and ADRs unchanged. See the [trials](../../evals/design/README.md). | Check decision authority, alternatives, constraints and rationale. |
 | Wide change with shared prerequisites | Choose a workable sequence and preserve the shared contract. | Verify dependencies, actual revisions and combined behavior. Check permissions for any delegation. |
 | Transfer to a fresh owner | Leave enough evidence to continue safely. | Verify the recipient can identify the patch, outstanding checks and next safe action. |
 

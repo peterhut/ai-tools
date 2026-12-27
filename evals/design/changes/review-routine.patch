@@ -1,0 +1,68 @@
+diff --git a/README.md b/README.md
+index 7c9c094..a2b2539 100644
+--- a/README.md
++++ b/README.md
+@@ -8,6 +8,7 @@ themselves. We cannot see their schedules.
+ ```
+ python3 -m stockroom.cli sync-stock counts.json   # send counts to head office
+ python3 -m stockroom.cli low-stock counts.json    # list items to reorder
++python3 -m stockroom.cli total-stock counts.json  # print the sum of all counts
+ ```
+ 
+ Run the tests with `python3 -m unittest`. Words are defined in [GLOSSARY.md](GLOSSARY.md)
+diff --git a/stockroom/cli.py b/stockroom/cli.py
+index a64e5cb..c614b2a 100644
+--- a/stockroom/cli.py
++++ b/stockroom/cli.py
+@@ -13,6 +13,7 @@ def main(argv=None):
+     commands = parser.add_subparsers(dest="command", required=True)
+     commands.add_parser("sync-stock", help="send counts to head office").add_argument("file")
+     commands.add_parser("low-stock", help="list items to reorder").add_argument("file")
++    commands.add_parser("total-stock", help="print the sum of all counts").add_argument("file")
+     export = commands.add_parser("export", help="write counts to a file for a supplier")
+     export.add_argument("file")
+     export.add_argument("--format", choices=EXPORTS, default="csv")
+@@ -22,6 +23,8 @@ def main(argv=None):
+         print(json.dumps(counts.message(data)))
+     elif args.command == "low-stock":
+         print("\n".join(counts.low(data)))
++    elif args.command == "total-stock":
++        print(counts.total(data))
+     else:
+         EXPORTS[args.format].write(data, sys.stdout)
+ 
+diff --git a/stockroom/counts.py b/stockroom/counts.py
+index 7f88824..170382d 100644
+--- a/stockroom/counts.py
++++ b/stockroom/counts.py
+@@ -1,7 +1,7 @@
+ import json
+ 
+ 
+-def _tot(counts):
++def total(counts):
+     return sum(count["count"] for count in counts)
+ 
+ 
+@@ -12,7 +12,7 @@ def load(path):
+ 
+ def message(counts):
+     """The JSON document sent to head office."""
+-    return {"lines": [{"item": c["item"], "qty": c["count"]} for c in counts], "total": _tot(counts)}
++    return {"lines": [{"item": c["item"], "qty": c["count"]} for c in counts], "total": total(counts)}
+ 
+ 
+ def low(counts):
+diff --git a/tests/test_cli.py b/tests/test_cli.py
+index 6cfc347..6cce9c8 100644
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -27,5 +27,8 @@ class CliTest(unittest.TestCase):
+     def test_low(self):
+         self.assertEqual(run("low-stock"), "tea\n")
+ 
++    def test_total(self):
++        self.assertEqual(run("total-stock"), "12\n")
++
+     def test_export(self):
+         self.assertEqual(run("export").splitlines(), ["item,count", "tea,3", "rice,9"])

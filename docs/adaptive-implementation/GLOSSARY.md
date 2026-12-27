@@ -1,6 +1,6 @@
 # Adaptive Implementation
 
-Coordinating an engineering change from alignment through integrated implementation, review and retrospective.
+Coordinating an engineering change from technical design through integrated implementation, review and retrospective.
 
 ## Language
 
@@ -12,6 +12,10 @@ The agreed behavior, scope, and acceptance criteria for the change. It can come 
 
 **Coordinator**:
 The role responsible for continuity across the implementation workflow and for bringing consequential decisions to the user.
+
+**Execution strategy**:
+The agreed slices, their dependencies, where each runs and who verifies the integrated result.
+Agreeing on it does not start the work.
 
 **Planning council**:
 Independent design work and deliberation on a consequential implementation decision that is still open.

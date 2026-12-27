@@ -8,7 +8,7 @@ Human-led clarification of a need, the scope of any resulting change, and the de
 A transfer of refinement context to someone who can pick up the work, including what was settled and which decisions remain open.
 
 **Developer design handoff**:
-An account of agreed outcomes, scope, domain rules, consequential constraints, and observable acceptance criteria that a developer can use to begin design.
+An account of agreed outcomes, scope, domain rules, consequential constraints, and observable acceptance criteria that a developer can use to begin design, alone or with Development's `design` skill.
 
 **Refinement task**:
 A bounded investigation or preparation activity with a concrete result that informs a refinement decision.
