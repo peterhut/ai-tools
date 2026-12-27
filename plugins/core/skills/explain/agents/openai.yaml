@@ -1,4 +1,4 @@
 interface:
   display_name: "Explain"
-  short_description: "Understand code or a change at your own pace"
-  default_prompt: "Use $core:explain to walk me through this change."
+  short_description: "Understand an idea, system or change simply"
+  default_prompt: "Use $core:explain to help me understand this."

@@ -23,8 +23,8 @@ it when explaining or evaluating the method.
 The reviewer can open with any question, skip ahead or stop. Answer a direct
 question first, from the code. There is no required order for them.
 
-There is one for you. Form your own view before the author's explanation reaches
-you, then compare. When someone asks simply for a review, do the independent reading
+Form your own assessment of the change before consulting the author's explanation.
+Compare the two and surface material differences. When someone asks simply for a review, do the independent reading
 below, give the short account under [Report](#report) and let them steer.
 
 ## Establish the change
@@ -36,7 +36,7 @@ source worktree. If the comparison cannot be established, ask only for that.
 
 Load a PR in two stages. First take only the refs, linked requirements, diff and
 checks. Leave the title, description, commit messages, reviews and discussion unread
-until your observations are recorded. Core's `pr-context` supports this staging when
+until you have finished the independent reading. Core's `pr-context` supports this staging when
 available. Otherwise use the repository and host tools the same way.
 
 Read the requirements, acceptance criteria and repository instructions. Separate the
@@ -46,8 +46,10 @@ even when the request omits them. A PR or branch without a description or linked
 is still reviewable. State the inferred purpose as inferred, and keep conclusions
 that depend on requirements conditional.
 
-If you wrote the change or have already seen its rationale, say so. That reading is
-not independent.
+One session is enough to help a person review. If you wrote the change or have already
+seen its rationale, say so and continue. When the reviewer needs independent assurance,
+have a fresh context do the reading with the rationale withheld. If none is available,
+report that gap.
 
 ## Read it independently
 
@@ -67,10 +69,11 @@ not independent.
 5. **Find the gaps.** Note claims and paths that no test or run supports. Run a
    focused existing check when it is safe and would settle a question.
 
-**Write these observations in a message before opening anything from the author.**
-Loading the description in the same step as the code defeats the comparison. Use Review's `code-review` when the
-reviewer wants a full specification and standards check, and keep its findings
-distinct.
+**Open the author's account in a separate, later step,** once you have traced the change
+and its consumers. Loading the description alongside the code defeats the comparison.
+If that happened, say so in the report. Noting your observations first keeps the
+differences visible, but does not make the reading independent. Use Review's `code-review` when the reviewer wants a full
+specification and standards check, and keep its findings distinct.
 
 ## Compare with the author's account
 

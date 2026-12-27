@@ -251,7 +251,7 @@ and [retro examples](docs/engineering-retro/examples.md) cover narrower cases.
 
 #### Dependencies
 
-- Analysis bundles council and handover guidance for planning. Development bundles
+- Analysis bundles handover guidance. A planning council needs Core. Development bundles
   code review and retrospective guidance. Install Review or Improvement to invoke
   those skills independently. See [dependency maintenance](docs/adaptive-implementation/dependencies.md).
 - For tracked work, workflows can use Core's `work-item-context`. When it is
@@ -341,11 +341,11 @@ and can brief a reviewer without the author's rationale. Its
 [GitHub guide](plugins/core/skills/pr-context/references/github.md) covers PR
 artifacts, a preview feature. Other hosts are untested.
 
-Use [`explain`](plugins/core/skills/explain/SKILL.md) to understand code or a
-change at your own pace. Ask “walk me through this PR”, or invoke `$core:explain`
-in Codex or `/core:explain` in Copilot. It picks the simplest helpful form, from a
-table or call tree to an interactive page, and marks what is inferred. An
-explanation does not count as a review.
+Use [`explain`](plugins/core/skills/explain/SKILL.md) to understand a concept,
+decision, process, codebase or change at your own pace. Ask “walk me through this
+PR”, or invoke `$core:explain` in Codex or `/core:explain` in Copilot. It picks the
+simplest helpful form, usually narrative, a table or a static picture, and marks what
+is inferred. An explanation does not count as a review.
 
 Invoke [`council`](plugins/core/skills/council/SKILL.md) explicitly with
 `$core:council` in Codex or `/core:council` in Copilot when a consequential question

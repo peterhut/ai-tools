@@ -1,10 +1,10 @@
 # HTML explanations
 
-Make a page when the reader has to operate, filter or compare something, or when the picture is too dense for a diagram. Otherwise stay with text.
+Make a page when changing inputs, trying alternatives or navigating complexity materially helps answer the question. A static page can also carry a picture too dense for the conversation. Otherwise stay with text.
 
 - Write one self-contained file. Put styles, scripts and images inline, so it opens from disk and inside a restricted viewer without network access.
 - Put the explanation in the HTML itself. Scripts may rearrange, filter or step through it, but the main point, the evidence and every branch must be readable with scripts off. Use `<details>` where plain disclosure is enough.
-- Name what is explained, the repository and the full commit in visible text. Link evidence to that commit.
+- Name what is explained in visible text. For repository material add the repository and full commit, and link evidence to that commit.
 - Use real names and values. Insert supplied text as text, never as markup.
 - Make it work at phone width, by keyboard and in light and dark. Never let colour carry meaning alone.
 - Mark inferences and simplifications next to the claims they affect.

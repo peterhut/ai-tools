@@ -15,7 +15,16 @@ gh pr view N -R OWNER/REPO --json body --jq '[.body | scan("(?i)(?:close[sd]?|fi
 
 `closingIssuesReferences` omits `Refs #12`. The last command prints only issue references from the description, so the requirements can be found without reading the author's case.
 
-`gh pr diff` follows the live PR, so a push between two commands can pair one revision's diff with another's SHA. Diff the recorded commits. Without a checkout, use the compare endpoint, `repos/OWNER/REPO/compare/BASE_SHA...HEAD_SHA`.
+`gh pr diff` follows the live PR, so a push between two commands can pair one revision's diff with another's SHA. Diff the recorded commits.
+
+Without a checkout, use the [compare endpoint](https://docs.github.com/en/rest/commits/commits#compare-two-commits). Its response includes commit messages, so filter them out before the author's case is due:
+
+```sh
+gh pr view N -R OWNER/REPO --json headRefOid,changedFiles
+gh api repos/OWNER/REPO/compare/BASE_SHA...HEAD_SHA --jq '{count: (.files | length), files: [.files[] | {filename, previous_filename, status, changes, patch}]}'
+```
+
+It returns at most 300 files, all on the first page. Paging only adds commits. Compare `count` with `changedFiles` while `headRefOid` is still the recorded head. A file with changes but no `patch` was too large or is binary. If anything is missing, use a checkout pinned to the recorded commits or another complete source. Otherwise name the files or the number of files you did not review.
 
 The description, reviews and discussion hold the author's case and other verdicts. Before an independent review, stop here until its observations are recorded. Then, or for any other task, add `--json title,body,commits,reviews` and the threads.
 
@@ -34,13 +43,13 @@ gh api repos/OWNER/REPO/pulls/N --jq .body > live.md
 gh api -X PATCH repos/OWNER/REPO/pulls/N -F body=@edited.md --jq .html_url
 ```
 
-Link code by commit (`/blob/SHA/path#L10-L20`). A branch link silently changes what it shows.
+Link code and evidence by the full commit examined (`/blob/SHA/path#L10-L20`), with a short label in the text. A branch link silently changes what it shows, so keep it for pointing to maintained guidance.
 
 `Closes #12` closes the issue on merge. Use `Refs #12` when work remains.
 
 ## Artifacts
 
-GitHub can attach Markdown and HTML documents to a PR. This is a [public preview](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) enabled per person, so some reviewers will have no Artifacts tab. Use one only for material too large or too interactive for the description, and keep the conclusion in the description.
+GitHub can attach Markdown and HTML documents to a PR. This is a [public preview](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) enabled per person, so some reviewers will have no Artifacts tab. Use one only for material too large for the description, or where interaction helps answer the question, and keep the conclusion in the description.
 
 Publish through the GitHub MCP server's `pull_request_artifacts` feature or the official [`gh-pr-artifact`](https://github.com/github/gh-pr-artifact) extension. Installing either needs the user's agreement. These are document attachments, unrelated to Actions build artifacts.
 

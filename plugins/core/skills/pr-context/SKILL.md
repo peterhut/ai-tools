@@ -37,7 +37,7 @@ Match length to the change. A routine change needs a sentence or two and its che
 
 State facts a reviewer can check. Label the author's reasoning as reasoning. Name who performed each check. Verification by the author, by an independent reviewer and by CI are three different claims.
 
-Use Core's `explain` when the change needs a walkthrough. Put a short one in the description and link a longer one. The description must stand alone: keep the essential evidence in it as text, readable without scripts, a preview feature or an agent.
+Use Core's `explain` when the change needs a walkthrough. Put a short narrative in the description, with a static before and after view where that helps. A longer artifact is optional. The description must stand alone: keep the essential evidence in it as text, readable without scripts, a preview feature or an agent.
 
 ## Keep evidence tied to its revision
 
@@ -48,7 +48,9 @@ Evidence belongs to the commit it was produced on, so write that commit beside i
 3. For anything not rerun, keep the original commit and mark it as earlier evidence. Say why it still applies, or that this is unknown.
 4. Recheck claims about behaviour, affected consumers and line links against the new diff.
 
-Never move an old result to a new commit by editing the SHA. Rebasing, merging the base branch and resolving conflicts all create a new revision. Refresh artifacts by the same rule.
+Link evidence, and the code or guidance it examined, at the full SHA of the revision examined. The branch's base or current head is right only if that is what was examined. Use a relative or branch link when the point is to help someone find the maintained version.
+
+Never move an old result to a new commit by editing the SHA. Rebasing, merging the base branch and resolving conflicts all create a new revision. Refresh an artifact by the same rule when it still earns its place. Otherwise label its link as historical, with the commit it describes, and keep the current explanation in the description.
 
 ## Preserve other people's contributions
 
@@ -65,7 +67,7 @@ Before retrying a write that may have succeeded, check the host for it. Leave re
 
 Supply the requirements and accepted constraints, base and head SHAs, the diff and access to the surrounding code and tests. Take requirements from the linked work item.
 
-When the reviewer is this same session, what you have read cannot be withheld. Load only that first stage, let the review record its observations, then load the rest. If you have already read the author's case, say so.
+When the reviewer is this same session, what you have read cannot be withheld. Load only that first stage, let the review finish its own reading, then load the rest. If you have already read the author's case, say so. That is enough to help a person review. When independent assurance is required, use a separate reviewer, or report that none was available.
 
 For a separate reviewer you can read everything and filter it. A PR description usually mixes requirements with the author's case for the design. Extract the requirements and hold back the rest: rationale, claimed results, walkthroughs, earlier verdicts and thread arguments. Say that material was withheld and what kind, so the reviewer can ask for it.
 

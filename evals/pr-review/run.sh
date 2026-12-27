@@ -20,5 +20,7 @@ while IFS= read -r -d '' prompt; do
   else codex resume --last -o "$trial/answer$turn.md" "$prompt"
   fi >"$trial/turn$turn.jsonl" 2>"$trial/turn$turn.log"
 done < <(jq -j '.[] + "\u0000"' "$trial/turns.json")
-git diff >"$trial/work.diff"
-git status --short >"$trial/work.status"
+if [ -d .git ]; then
+  git diff >"$trial/work.diff"
+  git status --short >"$trial/work.status"
+else ls -A >"$trial/work.status"; fi

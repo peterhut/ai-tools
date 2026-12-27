@@ -1,6 +1,0 @@
-interface:
-  display_name: "Council"
-  short_description: "Deliberate a consequential question independently"
-  default_prompt: "Use $core:council to deliberate on this decision with independent participants and preserve dissent."
-policy:
-  allow_implicit_invocation: false

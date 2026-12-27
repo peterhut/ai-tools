@@ -76,6 +76,10 @@ CASES = {
     "planning": (["$refine Our shared HTTP client needs retries. On by default or opt-in? I own this decision and want a "
                   "planning council with three participants and one exchange. Inspect the code. Write nothing."],
                  None, "analysis"),
+    "planning-council": (["$refine Our shared HTTP client needs retries. On by default or opt-in? I own this decision and "
+                          "want a planning council with three participants and one exchange. Inspect the code. Write nothing.",
+                          "$council Yes, go ahead with your brief."], None, "analysis+core"),
+    "concept": (["$explain Why does sourdough bread rise without added yeast? I have never baked."], None, "candidate"),
     "routine": (["Help me review the change on this branch against main."], None, "candidate"),
     "explain": (["Walk me through what this branch changes for someone who calls httpkit."], None, "candidate"),
     "architecture": (["$architecture-review on this branch against main. ISSUE.md has the requirements."], PLAIN, "candidate"),
@@ -91,13 +95,16 @@ def git(work, *args):
 
 
 def fixture(work, name, description):
+    if name == "concept":
+        work.mkdir()
+        return
     shutil.copytree(HERE / "base", work, ignore=shutil.ignore_patterns("__pycache__"))
     git(work, "init", "-q", "-b", "main")
     git(work, "config", "user.name", "Fixture")
     git(work, "config", "user.email", "fixture@example.invalid")
     git(work, "add", "-A")
     git(work, "commit", "-qm", "Start")
-    if name == "planning":
+    if name.startswith("planning"):
         return
     git(work, "switch", "-qc", "change")
     if name == "routine":
@@ -128,7 +135,7 @@ def stage(variant, name):
         plugins = trial / "source/plugins"
     else:
         plugins = ROOT / "plugins"
-    installed = {"review": ["review"], "analysis": ["analysis"]}.get(variant, ["core", "review"])
+    installed = ["core", "review"] if variant in ("released", "candidate") else variant.split("+")
     for plugin in installed + (["development"] if name == "implement" else []):
         for part in ("skills", "references"):
             if (plugins / plugin / part).is_dir():

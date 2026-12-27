@@ -1,43 +1,46 @@
 ---
 name: explain
-description: Help someone understand code, a change or a system at their own pace, with the simplest helpful picture. Use for walkthroughs, "how does this work" or "what does this PR do" questions, and reviewer orientation.
+description: Help someone understand a concept, decision, process, system or change at their own pace, with the simplest helpful picture. Use for "explain this", "how does this work", "walk me through" or "what does this PR do" questions, and reviewer orientation.
 ---
 
 # Explain
 
-Build a mental model the reader can use: what happens, why it matters to them and where to look next.
+Build a mental model the reader can use: what happens, why it matters to them and where to look next. The subject can be anything, in or outside software.
 
 ## Find the question
 
 Take the reader's question and what they already know from the request. When it is broad, answer the most likely question first and offer two or three specific directions. Ask only if the answer would differ completely.
 
-Read the actual code, tests and records before explaining them. Follow behaviour end to end, including the callers and configuration outside the diff or file in question.
+Ground the explanation in what the subject offers. For a document, decision or process, read the available records. For repository material, read the actual code and tests and follow behaviour end to end, including callers and configuration outside the file or diff in question. A general concept needs no repository. Check a source when a fact is uncertain, current or consequential.
 
 ## Choose the simplest form
 
-Start with a sentence or two. Add a picture only where it shows something prose cannot, next to the text it supports.
+Start with a sentence or two. Then use narrative for reasoning, a static visual for relationships and conversation for exploring the reader's own case. Add a picture only where it shows something prose cannot, next to the text it supports.
 
 | To show | Use |
 | --- | --- |
+| An unfamiliar idea | Worked example, or an analogy with the point where it breaks down |
+| Why something was decided | Short narrative: the situation, the options and what tipped it |
+| Options, cases, precedence or before and after | Table |
+| Steps, messages, order or state | Numbered list or Mermaid diagram |
 | A rule or algorithm | Pseudocode |
-| Cases, precedence or before and after | Table |
 | What calls what at runtime | Call tree |
 | A change to an existing shape | Structural diff in a `diff` block |
 | Where responsibilities live | Shallow file tree with a comment per entry |
-| Messages between parts, order or state | Mermaid diagram |
 | Architecture, deployment or a change's place in the system | The `architecture-views` skill when installed, otherwise a small diagram |
-| Something the reader needs to operate, filter or compare | One HTML page, following the [HTML guide](references/html.md) |
 
-Use real names, values and paths. Cut every node, line and column that the question does not need.
+Choose interactive HTML only when changing inputs, trying alternatives or navigating complexity materially helps answer the question. Comparing a few options does not. Follow the [HTML guide](references/html.md).
+
+Use real names and values. Cut every node, line and column that the question does not need.
 
 ## Keep claims honest
 
-- Link each claim that matters to code, a test or a record at a fixed revision.
+- Say what a claim rests on when the reader may need to check it. For repository material, link code, tests and records at the full commit you read. When you only want to help the reader find a maintained document or skill, link its current version.
 - Distinguish what you observed by running or reading it from what someone documented and what you infer. Mark an inference where it appears.
-- Say what a simplification leaves out when it could mislead.
+- Say what a simplification or analogy leaves out when it could mislead.
 - Report "unknown" for intent the sources do not state. Code shows what happens. It rarely shows why.
 
-An explanation orients the reader. It is not evidence that the code works, so never count it as verification or as a review.
+An explanation orients the reader. It is not evidence that something works, so never count it as verification or as a review.
 
 ## Walk through a change
 
@@ -46,7 +49,7 @@ Organise around behaviour and decisions, in the order that makes them easiest to
 Then help the reader inspect it for themselves:
 
 - **Design forks.** For a consequential choice, give the choice, a credible alternative, the assumption it rests on, what follows if that assumption is wrong and what evidence would settle it. Leave the verdict to the reader. Many changes have none.
-- **Review map.** Point to the few places worth reading first, with the reason and the tests that cover them. Name behaviour that no test covers.
+- **Review map.** Point to the few places worth reading first, with the reason and the tests or other checks that cover them. Name behaviour that nothing covers.
 
 Match the destination. A short narrative suits a PR description. A longer one can be linked. In conversation, explain one step, then let the reader steer.
 

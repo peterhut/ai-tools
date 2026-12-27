@@ -1,7 +1,7 @@
 {
   "name": "review",
   "description": "Help people review changes, check specifications and repository standards, assess design tradeoffs and maintainability.",
-  "version": "0.8.0+codex.20261227091641",
+  "version": "0.8.0+codex.20261227121618",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
