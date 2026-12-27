@@ -668,8 +668,8 @@ identifier. Register the plugin in both marketplaces:
 - **Copilot CLI** — add an entry to `.github/plugin/marketplace.json`'s `plugins`
   array: `{ "name": "<plugin-name>", "source": "plugins/<plugin-name>", "description": "..." }`.
 
-Keep marketplace paths relative to the repository root. Validate every new package
-with the Codex plugin validator before publishing it.
+Keep marketplace paths relative to the repository root. Run the plugin check below
+before publishing a new package.
 
 ## Validation
 
@@ -679,6 +679,11 @@ Run the utility's self-test on Windows:
 dotnet run .\tools\AgentAwake.cs -- --self-test
 ```
 
-For plugin work, validate both the plugin manifest and each skill's front matter with
-the Codex plugin and skill validators. The current `visualisation` package has passed
-both validators.
+For plugin work, check manifests, skill front matter, marketplaces and bundled
+copies (needs PyYAML):
+
+```sh
+python3 tools/check-plugins.py
+```
+
+Add `--base origin/main` to committed work to check release versions too, as CI does.

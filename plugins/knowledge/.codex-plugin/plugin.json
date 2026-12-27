@@ -1,7 +1,7 @@
 {
   "name": "knowledge",
   "description": "Spot relevant developments, weigh evidence for a decision and maintain reusable team knowledge.",
-  "version": "0.6.0+codex.20261219111807",
+  "version": "0.6.0",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"

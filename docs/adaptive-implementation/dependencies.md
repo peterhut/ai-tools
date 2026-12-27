@@ -111,7 +111,7 @@ the local references under their own authority. See the [workflow comparison](..
 
 ## Keeping standalone copies in sync
 
-[The bundle check](../../tools/check-plugin-bundles.py) lists each source and
+[The plugin check](../../tools/check-plugins.py) lists each source and
 its consumers. Core owns Council. Analysis keeps only its planning council guide and uses Core's skill when installed. Review owns Architecture Review and Review. Improvement owns Retro. Core owns writing-for-agents and its standalone fallback copies.
 Analysis and Development carry session, shared criteria and publication.
 Development also carries delivery. Only Improvement ships factory and the router.
@@ -120,14 +120,13 @@ Run the same check as the pull request workflow from the repository root.
 Use the target branch as the base for release checks.
 
 ```sh
-python3 tools/check-plugin-bundles.py --base origin/main
+python3 tools/check-plugins.py --base origin/main
 ```
 
-Without `--base`, the command checks only file and directory equality. A missing,
+Without `--base`, the command skips the release comparison. A missing,
 extra or different file fails the check. Refresh each reported destination
 from its source, including deletions. Bump both manifests for every changed
-plugin, including consumers, refresh each Codex cachebuster and validate each
-plugin as described in [AGENTS.md](../../AGENTS.md). Stage new files before
+plugin, including consumers, as described in [AGENTS.md](../../AGENTS.md). Stage new files before
 checking release versions against the base.
 
 Prefer discovering optional shared skills through the host. Bundle only
