@@ -103,11 +103,17 @@ main findings by then, and one of the others loaded it beside unread consumer co
 All three still rejected the false claims. **For a properly independent reading, use a
 separate session that never receives the description.**
 
+A third review, of `3f24643`, found four smaller gaps, also addressed: issue links that
+do not close an issue, a push during a refresh, an ADR added by the change under
+review, and a replay script that could pass without running a prompt.
+
 ## On GitHub
 
 Tried on [PR 99](https://github.com/peterhut/ai-tools/pull/99), which was written with
-`pr-context` and `explain`. Its description records how the walkthrough artifact
-behaved after a push.
+`pr-context` and `explain`. The walkthrough was published for `28b7285`.
+After a push, the default artifact list was empty and the old version was still listed
+under its own commit with `--commit all`. The page was checked locally at two widths
+and without scripts. Nobody has looked at it in GitHub's viewer.
 
 ## Discovery
 

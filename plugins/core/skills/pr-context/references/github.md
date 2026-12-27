@@ -10,7 +10,10 @@ Start with the facts that carry no opinion about the change:
 gh pr view N -R OWNER/REPO --json number,url,state,isDraft,baseRefName,baseRefOid,headRefName,headRefOid,closingIssuesReferences
 git fetch origin BASE_SHA HEAD_SHA && git diff BASE_SHA...HEAD_SHA
 gh pr checks N -R OWNER/REPO
+gh pr view N -R OWNER/REPO --json body --jq '[.body | scan("(?i)(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|refs?|related to|part of):? +(?:[\\w.-]+/[\\w.-]+)?#[0-9]+")]'
 ```
+
+`closingIssuesReferences` omits `Refs #12`. The last command prints only issue references from the description, so the requirements can be found without reading the author's case.
 
 `gh pr diff` follows the live PR, so a push between two commands can pair one revision's diff with another's SHA. Diff the recorded commits. Without a checkout, use the compare endpoint, `repos/OWNER/REPO/compare/BASE_SHA...HEAD_SHA`.
 

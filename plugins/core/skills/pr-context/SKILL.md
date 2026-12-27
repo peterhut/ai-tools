@@ -54,7 +54,7 @@ Never move an old result to a new commit by editing the SHA. Rebasing, merging t
 
 The current description on the host is the source text. Your earlier draft is not.
 
-1. Reread the description immediately before writing and compare it with the version you last saw or wrote.
+1. Immediately before writing, reread the head SHA and the description. If the head moved while you worked, return to [the evidence steps](#keep-evidence-tied-to-its-revision). Compare the description with the version you last saw or wrote.
 2. Change only the passages that need it. Keep every edit you did not make, including checked boxes, added notes and corrections to your own wording.
 3. If someone's edit conflicts with your update, keep theirs and raise the conflict.
 4. Read the result back and confirm that nothing else changed.

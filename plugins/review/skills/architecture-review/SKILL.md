@@ -27,7 +27,8 @@ surrounding code to see callers and operating context. Ask only for missing inpu
 that prevents identifying the subject. Disclose any part you had in the design.
 
 For an implementation, list the consequential choices from the requirements and
-code before reading the author's rationale, then check your list against it. For a
+code before reading the author's rationale, then check your list against it. An ADR
+or comment added by the same change is rationale, so leave it until then. For a
 proposal the rationale is part of the subject, so test it.
 
 ## 2. Frame what the system needs

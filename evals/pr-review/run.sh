@@ -11,6 +11,7 @@ codex() {
   env -i PATH="$PATH" HOME="$home" CODEX_HOME="$home" PYTHONDONTWRITEBYTECODE=1 timeout 600 codex exec "$@" \
     --skip-git-repo-check -m "${MODEL:-gpt-6.1-terra}" -c 'model_reasoning_effort="low"' --json </dev/null
 }
+jq -e 'length > 0 and all(.[]; type == "string" and length > 0)' "$trial/turns.json" >/dev/null
 cd "$trial/work"
 turn=0
 while IFS= read -r -d '' prompt; do
