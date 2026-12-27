@@ -66,7 +66,7 @@ Ask each participant for:
 
 Preserve initial positions before revealing them. Merge duplicate points without
 erasing different premises. New agenda items receive private preparation before
-discussion. **No material concern** is a valid outcome for a point and for the
+discussion. Record why any material point was excluded or deferred. **No material concern** is a valid outcome for a point and for the
 whole question. There is no objection quota.
 
 ## 4. Deliberate
@@ -90,7 +90,8 @@ An answer that selects an analyzed branch updates the recommendation directly. A
 materially changed premise can reopen the affected items without restarting. Keep
 the report in the conversation unless a saved one is requested. Acting on the
 recommendation, recording a decision and publishing are separate tasks under their
-own authorization.
+own authorization. When a design recommendation may deserve an ADR, apply the
+eligibility test in Review's `architecture-review` or the repository's own rules.
 
 The [reference guide](references/sources.md) covers the precedents, evidence limits
 and evaluation questions. These sources do not validate this complete workflow.

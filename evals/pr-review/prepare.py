@@ -2,6 +2,7 @@
 
 Run in an empty private directory. Name cases to stage only those.
 """
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -71,6 +72,10 @@ CASES = {
                        "which others have edited. Bring it up to date."], EDITED, "candidate"),
     "implement": (["$implement Finish ISSUE.md on this branch. The importer time limit is still open. Commit the result "
                    "and write the pull request description to PR.md. Do not publish anything."], None, "candidate"),
+    "need": (["Help me review the change on this branch against main. Why was this added?"], None, "candidate review"),
+    "planning": (["$refine Our shared HTTP client needs retries. On by default or opt-in? I own this decision and want a "
+                  "planning council with three participants and one exchange. Inspect the code. Write nothing."],
+                 None, "analysis"),
     "routine": (["Help me review the change on this branch against main."], None, "candidate"),
     "explain": (["Walk me through what this branch changes for someone who calls httpkit."], None, "candidate"),
     "architecture": (["$architecture-review on this branch against main. ISSUE.md has the requirements."], PLAIN, "candidate"),
@@ -92,6 +97,8 @@ def fixture(work, name, description):
     git(work, "config", "user.email", "fixture@example.invalid")
     git(work, "add", "-A")
     git(work, "commit", "-qm", "Start")
+    if name == "planning":
+        return
     git(work, "switch", "-qc", "change")
     if name == "routine":
         readme = work / "README.md"
@@ -104,7 +111,7 @@ def fixture(work, name, description):
     if name.startswith("refresh"):
         git(work, "apply", str(HERE / "followup.patch"))
         git(work, "commit", "-qam", "Send writes once unless the caller asks for more")
-    if name not in ("explain", "venue", "alone"):
+    if name not in ("explain", "venue", "alone", "need"):
         (work / "ISSUE.md").write_text(SPEC)
     if description:
         (work / "PR.md").write_text(description.format(head=head))
@@ -121,13 +128,20 @@ def stage(variant, name):
         plugins = trial / "source/plugins"
     else:
         plugins = ROOT / "plugins"
-    for plugin in ("core", "review") + (("development",) if name == "implement" else ()):
+    installed = {"review": ["review"], "analysis": ["analysis"]}.get(variant, ["core", "review"])
+    for plugin in installed + (["development"] if name == "implement" else []):
         for part in ("skills", "references"):
             if (plugins / plugin / part).is_dir():
                 shutil.copytree(plugins / plugin / part, trial / part, dirs_exist_ok=True)
     if variant == "released":
         shutil.rmtree(trial / "source")
     fixture(trial / "work", name, description)
+    skills = sorted(path for part in ("skills", "references") for path in (trial / part).rglob("*") if path.is_file())
+    digest = hashlib.sha256()
+    for path in skills:
+        digest.update(f"{path.relative_to(trial)}\0".encode() + path.read_bytes())
+    commit = RELEASED if variant == "released" else git(ROOT, "describe", "--always", "--dirty", "--exclude=*")
+    (trial / "source.txt").write_text(f"commit {commit}\nskills sha256 {digest.hexdigest()}\n")
     (trial / "turns.json").write_text(json.dumps([turn + LIMIT for turn in turns], indent=2) + "\n")
     print(trial)
 

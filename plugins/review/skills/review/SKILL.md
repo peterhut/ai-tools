@@ -34,10 +34,10 @@ intended base branch and the actual PR head, even when the local checkout differ
 For local work include staged, unstaged and relevant untracked files. Preserve the
 source worktree. If the comparison cannot be established, ask only for that.
 
-Use Core's `pr-context` when available to resolve the PR, its checks and threads, and
-to prepare a brief without the author's rationale. Otherwise use the repository and
-host tools. When fetching a PR yourself, take the refs, linked requirements and
-changed files first and leave the description and discussion for later.
+Load a PR in two stages. First take only the refs, linked requirements, diff and
+checks. Leave the title, description, commit messages, reviews and discussion unread
+until your observations are recorded. Core's `pr-context` supports this staging when
+available. Otherwise use the repository and host tools the same way.
 
 Read the requirements, acceptance criteria and repository instructions. Separate the
 required outcome from the mechanism chosen to reach it. A mechanism that was
@@ -57,11 +57,14 @@ not independent.
    packages, overrides, defaults they inherit and protection they already have. A
    changed default reaches code that no diff line mentions. Work out combined effects
    with real values, such as the total attempts when two layers each retry.
-3. **Find the choices.** Note decisions the requirements did not dictate, such as
+3. **Check the need.** Find what shows that the problem exists and calls for this
+   response. A working mechanism does not show that anyone needed it. When only the
+   solution implies the problem, record the need as unestablished.
+4. **Find the choices.** Note decisions the requirements did not dictate, such as
    changed defaults, compatibility, boundaries, dependencies, ordering, caching,
    retries and authorization. Keep one only if choosing differently would matter to
    behaviour, reliability, security, cost or future change.
-4. **Find the gaps.** Note claims and paths that no test or run supports. Run a
+5. **Find the gaps.** Note claims and paths that no test or run supports. Run a
    focused existing check when it is safe and would settle a question.
 
 Record these observations before continuing. Use Review's `code-review` when the

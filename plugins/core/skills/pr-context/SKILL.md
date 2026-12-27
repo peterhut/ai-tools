@@ -12,8 +12,9 @@ This skill supplies context and keeps the record accurate. The calling workflow 
 ## Resolve and load
 
 1. Use the PR the caller names. Otherwise look for an open PR on the current branch, then a closed or merged one. Ask when several could apply. With no PR, continue from the branch comparison.
-2. Record base, head SHA and draft state. Everything read from here on describes that head.
-3. Read what the next action needs: description, linked work item, commits and diff, checks on that head, unresolved review threads and artifacts. Use Core's `work-item-context` when available for the governing item. Follow pagination and name anything you could not read. An unread thread is not a resolved one.
+2. Record the base and head SHAs and draft state, and compare those commits rather than the moving PR. Reread the head after loading. If it moved, reload whatever described the old one.
+3. When the caller will review the change, load in two stages. Follow [the reviewer brief](#brief-an-independent-reviewer) and leave the description, commit messages, reviews, threads and artifacts unread until its observations are recorded.
+4. Otherwise read what the next action needs: description, linked work item, commits and diff, checks on that head, unresolved review threads and artifacts. Use Core's `work-item-context` when available for the governing item. Follow pagination and name anything you could not read. An unread thread is not a resolved one.
 
 For GitHub, read the [GitHub guide](references/github.md) before the first write, and when recovering threads, checks or artifacts. On another host, use its available tools under the same rules and report any missing capability.
 
@@ -58,11 +59,15 @@ The current description on the host is the source text. Your earlier draft is no
 3. If someone's edit conflicts with your update, keep theirs and raise the conflict.
 4. Read the result back and confirm that nothing else changed.
 
-Before retrying a write that may have succeeded, check the host for it. Leave reviewer threads open for the reviewer or the authorized owner to resolve, and reply with the commit that addresses the point.
+Before retrying a write that may have succeeded, check the host for it. Leave reviewer threads open for the reviewer or the authorized owner to resolve. With permission to comment, reply with the commit that addresses the point. Otherwise report it to the caller.
 
 ## Brief an independent reviewer
 
-Supply the requirements and accepted constraints, base and head SHAs, the diff and access to the surrounding code and tests. A PR description usually mixes requirements with the author's case for the design. Extract the requirements and hold back the rest: rationale, claimed results, walkthroughs, earlier verdicts and thread arguments. Say that material was withheld and what kind, so the reviewer can ask for it.
+Supply the requirements and accepted constraints, base and head SHAs, the diff and access to the surrounding code and tests. Take requirements from the linked work item.
+
+When the reviewer is this same session, what you have read cannot be withheld. Load only that first stage, let the review record its observations, then load the rest. If you have already read the author's case, say so.
+
+For a separate reviewer you can read everything and filter it. A PR description usually mixes requirements with the author's case for the design. Extract the requirements and hold back the rest: rationale, claimed results, walkthroughs, earlier verdicts and thread arguments. Say that material was withheld and what kind, so the reviewer can ask for it.
 
 Release it after the reviewer has recorded their own findings. Ask them to compare the two and name where they differ. Commit messages and code comments can also carry the author's reasoning, so describe a brief as independent only to the extent it was.
 

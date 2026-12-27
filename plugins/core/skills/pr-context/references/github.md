@@ -4,11 +4,17 @@ Use the authenticated tool the host provides. The commands below use the GitHub 
 
 ## Read
 
+Start with the facts that carry no opinion about the change:
+
 ```sh
-gh pr view N -R OWNER/REPO --json number,url,state,isDraft,baseRefName,headRefName,headRefOid,body,closingIssuesReferences,reviews
+gh pr view N -R OWNER/REPO --json number,url,state,isDraft,baseRefName,baseRefOid,headRefName,headRefOid,closingIssuesReferences
+git fetch origin BASE_SHA HEAD_SHA && git diff BASE_SHA...HEAD_SHA
 gh pr checks N -R OWNER/REPO
-gh pr diff N -R OWNER/REPO
 ```
+
+`gh pr diff` follows the live PR, so a push between two commands can pair one revision's diff with another's SHA. Diff the recorded commits. Without a checkout, use the compare endpoint, `repos/OWNER/REPO/compare/BASE_SHA...HEAD_SHA`.
+
+The description, reviews and discussion hold the author's case and other verdicts. Before an independent review, stop here until its observations are recorded. Then, or for any other task, add `--json title,body,commits,reviews` and the threads.
 
 - **Checks** belong to a commit. After a push, confirm that the runs you quote are for the current `headRefOid`. A `pull_request` workflow normally tests the merge of head and base, so it can pass or fail for reasons outside the branch. An absent check, often caused by path filters, is not a pass.
 - **Threads.** The REST comment endpoints do not report resolution. Use GraphQL `pullRequest.reviewThreads` with `isResolved`, `isOutdated`, `path` and `line`, and page through it. Outdated means the code moved. The point may still stand. General discussion is separate, under the issue comments endpoint.
