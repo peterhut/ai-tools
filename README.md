@@ -559,7 +559,7 @@ The assessment is experimental. Maintainer adjudication is required before claim
 
 The plugin is at [`plugins/visualisation`](plugins/visualisation) and its manifest is
 [`plugin.json`](plugins/visualisation/.codex-plugin/plugin.json). It packages the
-`architecture-views` skill from [personal-finance PR 11](https://github.com/peterhut/personal-finance/pull/11).
+`architecture-views` skill.
 
 The skill can answer architecture questions about the current codebase and can also
 place a branch, pull request, commit range, or working-tree change in context. It

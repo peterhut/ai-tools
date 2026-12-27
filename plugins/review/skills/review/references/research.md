@@ -4,9 +4,8 @@
 narrower skill. The [later additions](#from-why-questions-to-assisted-review) cover
 orientation and design forks.
 
-Verified 2026-11-03 against source files and original papers. The final message in
-the [shared conversation](https://chatgpt.com/share/6aea5485-cc7c-83ed-8fd0-d6246c98d080)
-supplied the design scope, not research evidence. Repository precedents are pinned below.
+Verified 2026-11-03 against source files and original papers. The design
+scope came from a prior discussion, not from research evidence. Repository precedents are pinned below.
 **Scope choice:** discover consequential, non-obvious decisions from a PR/diff and
 its requirements before consulting the implementer's rationale; investigate the
 survivors and return a few questions grounded in code. An empty result is valid.

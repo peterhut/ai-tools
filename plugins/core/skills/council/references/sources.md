@@ -66,11 +66,9 @@ pstack source revision:
   that modular boundaries reduce coordination cost. The
   [harness optimizer results](https://github.com/agent-sciences/agent-management-science-results/tree/main/superstitious-learning)
   lack their underlying logs and code at inspection. These experiments do not
-  establish maintainability gains in real software. The linked
-  [knowledge issue](https://github.com/peterhut/personal-knowledge/issues/144)
-  and its underlying references were inaccessible at inspection. The blog itself
-  was available only through search snippets, not direct retrieval; revisit both
-  before relying on claims not verified in the results archive.
+  establish maintainability gains in real software. The blog
+  itself was available only through search snippets, not direct retrieval; revisit
+  it before relying on claims not verified in the results archive.
 - [ReConcile](https://aclanthology.org/2024.acl-long.381/),
   [full text v3](https://arxiv.org/html/2309.13007v3), finds heterogeneous-team gains
   on reasoning benchmarks. Its system combines model choice, discussion, confidence

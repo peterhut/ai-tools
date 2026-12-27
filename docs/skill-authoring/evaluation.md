@@ -11,7 +11,7 @@ Reviewed all six repository-owned skills, with supporting references, wrappers, 
 The authoring references were:
 
 - [writing-for-agents](https://github.com/peterhut/ai-tools/blob/d502e4a6703787bc0ec754f208db4690f3b06d05/plugins/engineering-workflow/references/upstream/writing-for-agents/SKILL.md) and [skill mechanics](https://github.com/peterhut/ai-tools/blob/d502e4a6703787bc0ec754f208db4690f3b06d05/plugins/engineering-workflow/references/upstream/writing-for-agents/SKILL-MECHANICS.md). Both bundled files match the installed copies byte for byte.
-- The installed skill-creator at `/home/peter/.codex/skills/.system/skill-creator/SKILL.md`, particularly competent-agent assumptions, risk-matched specificity, scoped dependencies, progressive disclosure and independent forward-testing. Its SHA-256 was `6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66`.
+- The installed skill-creator at `~/.codex/skills/.system/skill-creator/SKILL.md`, particularly competent-agent assumptions, risk-matched specificity, scoped dependencies, progressive disclosure and independent forward-testing. Its SHA-256 was `6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66`.
 
 This was a capability check, not a controlled experiment attributing every observation to the guides. No proposed authoring skill was supplied to inspectors or execution agents.
 
