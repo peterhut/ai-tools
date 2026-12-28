@@ -12,3 +12,6 @@ An account of agreed outcomes, scope, domain rules, consequential constraints, a
 
 **Refinement task**:
 A bounded investigation or preparation activity with a concrete result that informs a refinement decision.
+
+**Outcome Hypothesis**:
+A testable expectation of who benefits from an intervention and how, compared with today, and what would support or count against it. It is judged after delivery, separately from acceptance.

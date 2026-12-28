@@ -396,7 +396,8 @@ design while recording decisions that still need attention.
 Use `$analysis:refine` in Codex or
 `/analysis:refine` in Copilot.
 See the [design](docs/adaptive-refinement/design.md),
-[validation scenarios](docs/adaptive-refinement/scenarios.md), and
+[validation scenarios](docs/adaptive-refinement/scenarios.md),
+[outcome evaluation](evals/refine/README.md), and
 [Microsoft 365 and Teams assessment](docs/adaptive-refinement/host-compatibility.md).
 
 Use [`investigate`](plugins/analysis/skills/investigate/SKILL.md) to explain
