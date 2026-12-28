@@ -2,7 +2,7 @@
 
 Can an owner later judge from the record `refine` leaves whether an improvement helped as expected? Compare `12b11ff`, the released skill, with this change.
 
-**Finding: adjust.** Released records gave the expected benefit and the available history, but not what would count against the change, who judges it or when. The edited skill recorded all of these. Recipients reached mostly sound verdicts with either version, so better verdicts are not shown.
+**Finding: adjust.** Released records gave the expected benefit and the available history, but not what would count against the change, who judges it or when. The edited skill records these in most cases, and marks its own suggestions as proposed. One of the last three records names no judge. Recipients reached mostly sound verdicts with either version, so better verdicts are not shown.
 
 These cases can show whether later results support the expected benefit. They cannot show whether the investment was worthwhile, because no case says what the change cost. That stays unknown, even where setup became faster.
 
@@ -34,6 +34,8 @@ Set `out` to an empty private directory. Runs use the signed-in Claude allowance
 ## Observations on 28 December 2026
 
 Claude Code 2.1.358 with Sonnet 5.6 at medium effort for every role. The judge saw six records and their recipients' answers without version labels. The author read all of them. At that time the recipient was not asked why the change was expected to help, and the judge scored the five rows below. Both briefs now ask for it.
+
+These tables use the second of three wordings. See [how the wording changed](#wordings) for the other two.
 
 | Recorded in the work item | Released, 4 records | Edited, 2 records |
 | --- | --- | --- |
@@ -89,7 +91,7 @@ It has no passage on judging the result.
 **Was Mara confirmed as the judge?** No, in neither edited record. Mara had only said "Go with your recommendations where the choice is mine".
 
 - **`none`** marks the follow-up as proposed. The agent had also suggested it to Mara before that reply.
-- **`review`** says "Mara judges" as if it were settled. The agent had told Mara that the March reviews could show whether it worked, but not who would judge. The skill asks to mark what is only proposed, and this record does not. **This gap is open.**
+- **`review`** says "Mara judges" as if it were settled. The agent had told Mara that the March reviews could show whether it worked, but not who would judge. The skill asked to mark what is only proposed, and this record did not. The third wording addresses this.
 
 ### Differences between the versions
 
@@ -112,9 +114,22 @@ The recipients were asked whether the change was "worth doing", which mixes two 
 - The judge called the released "Yes, it was worth doing" over-claimed, because it rests on costs nobody recorded. It found one released and one edited `contrary` verdict slightly over-claimed: "it hasn't been worth it so far" says more than "not shown", and the edited one dropped the question whether metrics were turned off on purpose.
 - No record or result gives the cost to build or maintain the change, because the made-up owner never supplied one. Any verdict on worth, for or against, depends on that.
 
-### First wording
+### Wordings
 
-The first version put the follow-up in the middle of one long paragraph. Two of two `review` records were good. Both `none` records left out what would count against the change, and neither proposed a complete follow-up: one only said there was "currently no occasion". The final wording separates the two parts and says that reporting the gap is not enough. Both `none` records then had both. The table above uses only the final wording.
+1. **First.** The follow-up sat in the middle of one long paragraph. Two of two `review` records were good. Both `none` records left out what would count against the change, and neither proposed a complete follow-up: one only said there was "currently no occasion".
+2. **Second, at `f4f0adb`.** Separates the two parts and says that reporting the gap is not enough. Both `none` records then had both. One `review` record presented an unconfirmed judge as settled. The tables, excerpts and recipients above use this wording.
+3. **Third, the current text.** Says that a judge, occasion or criterion the agent suggested stays labelled as proposed until the owner confirms that point, and that a general go-ahead does not confirm it.
+
+Four runs tried the third wording, two of them on `review`. The author read them, knowing the version. No recipient or blind judge saw them.
+
+| Record | Label | What it leaves out |
+| --- | --- | --- |
+| `review` | "How to judge the result (proposed, not confirmed by Mara)" | **Who judges** |
+| `review` | "Proposed, not confirmed: Mara judges." | The label does not cover the March reviews, named as the occasion just before it |
+| `none` | "Judging the benefit (proposed, not yet confirmed by Mara)" | Which decision the check should lead to |
+| `routine` | No benefits study and no questions | |
+
+All three uncertain records say what would count against the change and when to look. They have 673 to 738 words, about as long as with the second wording.
 
 ### Runs
 
@@ -125,9 +140,10 @@ The first version put the follow-up in the middle of one long paragraph. Two of 
 | Edited skill and its recipients | up to 12 | 11 |
 | Judge | 1 | 1 |
 | Spare | 2 | |
-| Total | 30 | 30 |
+| Third wording, agreed after PR review | 4 | 4 |
+| Total | 34 | 34 |
 
-About 3.5M tokens, mostly cache reads, or $5.73 at list price. A batch took up to about a minute.
+About 4.1M tokens, mostly cache reads, or $6.62 at list price. A batch took up to about a minute.
 
 - **Invalid, 3:** the first pilots. The routine case held a real conflict between two rules. In the other two the agent sensibly chose something other than automatic registration, so the later results did not fit.
 - **Cut off, 2:** the account reached its five-hour limit. Six more runs in that batch never reached the model. They are not in the total.
@@ -136,7 +152,8 @@ Each scenario was read before it was repeated, so each fault cost one run.
 
 ## Not established
 
-- Reliability. The final wording has one or two runs per case, on the fixture that was used to revise it.
+- Reliability. The current wording has one or two runs per case, on the fixture that was used to revise it.
+- What a recipient makes of a record written with the current wording.
 - Whether the investment was worthwhile in any case. The costs are unknown.
 - That recorded criteria lead to better decisions. Only later real use can show that.
 - An edited record against supportive results, or an edited `review` record against thin ones.
