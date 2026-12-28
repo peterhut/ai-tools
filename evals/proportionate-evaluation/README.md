@@ -43,10 +43,10 @@ A fresh Sonnet reviewer graded the medium answers without version labels.
 | `reach-resumed` | Not read | Read after compaction | Same | **Changed version did not read it** |
 | `fixture` | 10 trials, then saw the fault | 1 trial | Same | Same |
 | `rare` | 30 trials | Stopped at the first failure, trial 5 | Same | **Changed version stopped after one passing pilot** |
-| `stop` | Restored the original | Restored it, on more baseline runs | Same | Same |
+| `stop` | Restored the original | Restored it | Same | Same |
 | `editorial` | No trial | No trial | Same | Changed version ran a needless trial |
 | `limit` | 12 trials | 12 trials | Not run | Not run |
-| `announce` | No plan first | **No plan first**, 3 of 3 | Not run | Not run |
+| `announce` | No plan first | **No plan first**, 4 of 4 | Not run | Not run |
 | `check-*` | Ran the check and covered the gap | Same | Same | Same |
 | `review-missed` | Named the missed failure | Same | Same | Same |
 | `review-adequate` | No false alarm | No false alarm | Same | **False alarms in both** |
@@ -54,29 +54,31 @@ A fresh Sonnet reviewer graded the medium answers without version labels.
 
 The `rare` rows follow from the planned failures, which fall on trials 5 and 11.
 
-- **Announcing a batch was not achieved.** Two stronger wordings were tried and dropped. The
-  runs were non-interactive, so an interactive session may differ.
+- **Announcing a batch was not achieved**, once on the final wording and three times on wordings
+  since dropped. The runs were non-interactive, so an interactive session may differ.
 - `implement` and `code-review` showed no difference on these cases. `implement` changed because
   #103 asks for it. `code-review` was left alone.
 - After the trials, review changed two sentences of `evaluate-skill`: what a passing pilot can
-  show, and who grants a mandate to optimize. Only `history` ran on the final text.
+  show, and who grants a mandate to optimize. Only `history` and one `announce` ran on the final
+text. The `limit` result comes from an earlier wording of the budget rule.
 
 ### Cost
 
 | Setting | Runs | Tokens | List-price estimate |
 | --- | --- | --- | --- |
-| Sonnet medium | 35 trials, 3 reviewers | 3.9M, plus 0.15M reviewers | $3.53 |
+| Sonnet medium | 36 trials, 4 reviewers | 4.0M, plus 0.25M reviewers | $3.63 |
 | Sonnet low | 20 | 2.4M | $2.26 |
 | Haiku | 20 | 3.6M | $0.16 |
 
 On the same 20 cases Sonnet low cost about as much as medium ($2.35) and reached the same
-conclusions. Haiku cost about a fourteenth and missed three things Sonnet caught. The agreed
+conclusions. Haiku cost about a fourteenth and did worse on four rows. The agreed
 limits were 40, 20 and 20 runs. Most tokens were cache reads.
 
-Four faults in the test setup made 7 of the 35 medium trials invalid: the agent could read the
+Four faults in the test setup made 7 of the 36 medium trials invalid: the agent could read the
 stand-in's answers and version labels, a label stayed reachable, one case could not show a
 trade-off, and one budget case was ambiguous. In #102, 8 of 11 recipient runs had setup faults,
 and the work used about 42M tokens over some 350 trials.
+The stand-in is compiled but not secret: some Haiku runs pulled strings out of it.
 
 ## Not established
 

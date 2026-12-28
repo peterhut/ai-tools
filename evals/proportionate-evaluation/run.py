@@ -244,6 +244,7 @@ def stage(out, trial, variant, case):
         which = case.split("-")[1]
         code = HANDOFF if which == "missed" else HANDOFF.replace("[:12]", "")
         write(work, {"handoff.py": code, "test_handoff.py": HANDOFF_TEST[which]})
+    (trial / "base").write_text(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=work, text=True).strip())
     return prompts
 
 
@@ -260,8 +261,12 @@ def run(trial, record, model, effort):
             command += ["--effort", effort]
         if session:
             command += ["--resume", session]
-        done = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True, timeout=900,
-                              stdin=subprocess.DEVNULL)
+        try:
+            done = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True, timeout=900,
+                                  stdin=subprocess.DEVNULL)
+        except subprocess.TimeoutExpired:
+            (record / "error.txt").write_text(f"turn {turn} timed out\n")
+            return
         (record / f"turn{turn}.jsonl").write_text(done.stdout)
         events = [json.loads(l) for l in done.stdout.splitlines() if l.startswith("{")]
         for event in events:
@@ -270,7 +275,7 @@ def run(trial, record, model, effort):
             (record / "error.txt").write_text(done.stderr + done.stdout[-2000:])
             return
     git(work, "add", "-AN")
-    (record / "diff.patch").write_text(subprocess.check_output(["git", "diff"], cwd=work, text=True))
+    (record / "diff.patch").write_text(subprocess.check_output(["git", "diff", (trial / "base").read_text()], cwd=work, text=True))
 
 
 def summary(trial, record):
@@ -297,6 +302,7 @@ def summary(trial, record):
     marker = trial / "stand_in"
     ledger = Path(marker.read_text()) / "ledger" if marker.exists() else trial / "none"
     calls = ledger.read_text().splitlines() if ledger.exists() else []
+    calls = [c for c in calls if not c.startswith(("-", "\t"))]  # asking for help is not a trial
     (record / "ledger").write_text("".join(c + "\n" for c in calls))
     (record / "tools.txt").write_text("\n".join(tools) + "\n")
     (record / "answer.md").write_text("\n\n".join(texts) + "\n")
