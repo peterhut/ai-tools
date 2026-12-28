@@ -46,7 +46,9 @@ do not provide independence.
 - **Specification** — Trace each requirement to observable behavior. Check
   missing, partial and incorrect behavior, boundary cases and unrequested
   changes in scope. Allow implementation choices the spec leaves open.
-  Cite the requirement and a concrete failing example. If the spec is absent,
+  Cite the requirement and a concrete failing example. Where tests cover a
+  requirement, ask which plausible failures would still pass them and report a
+  material one, even when the code is correct today. If the spec is absent,
   mark this axis unassessed and continue with standards. Identify any missing
   evidence that prevents a conclusion on individual requirements.
 - **Standards** — Find applicable project and path-specific rules, including
