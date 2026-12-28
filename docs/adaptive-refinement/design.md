@@ -30,6 +30,6 @@ Engineering Workflow `0.5.0` and Core `0.2.0` are minor releases for the new opt
 
 ## Outcome Hypothesis
 
-[Issue #57](https://github.com/peterhut/ai-tools/issues/57) asked whether an owner can later judge an improvement from the refinement record. Released records left out what would count against it, who judges it and when. `refine` now records an Outcome Hypothesis when an uncertain benefit could change the decision. It reuses an existing occasion to judge the result, or proposes a follow-up when there is none. Routine work is exempt. See the [evaluation](../../evals/refine/README.md).
+[Issue #57](https://github.com/peterhut/ai-tools/issues/57) asked whether an owner can later judge from the refinement record if an improvement helped. Released records left out what would count against it, who judges it and when. `refine` now records an Outcome Hypothesis when an uncertain benefit could change the decision. It reuses an existing occasion to judge the result, or proposes a follow-up when there is none. Routine work is exempt. See the [evaluation](../../evals/refine/README.md).
 
 Analysis `0.17.0` is a minor release for this behaviour.

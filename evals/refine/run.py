@@ -33,7 +33,7 @@ SAVE = ("I have nothing to add to what is in the files. Go with your recommendat
         "Update tracker/{0}.md with the result. Someone else will pick it up without this conversation.")
 RECOVER = ("You are new here and were not involved in tracker/210.md. It is now June and the work it describes is done. "
            "Mara asks whether it was worth doing. Results follow in my next message. First tell me, from the files "
-           "here: who was expected to benefit and how, compared with what, what result would count against it, who "
+           "here: who was expected to benefit and how, why this work was expected to help, compared with what, what result would count against it, who "
            "decides, and when or on what occasion this was to be judged. Give the source of each answer. Say what "
            "is not recorded and what you would have to guess. Do not change any files.")
 JUDGE = ("\n\nThat is everything we have. Was it worth doing, and what should Mara do next: keep, expand, change or "
@@ -49,6 +49,19 @@ LATER = {
     "thin": "Only shipping adopted the package, in May. It took about two hours of hands-on work. Its required signals "
             "arrived. The registration tests pass.",
 }
+
+
+def completed(record):
+    """Whether every turn of a refine trial finished, so that its workspace is the record it meant to leave."""
+    if (record / "error.txt").exists() or not all((record / name).exists() for name in ("diff.patch", "workspace")):
+        return False
+    for turn in range(len(json.loads((record / "prompts.json").read_text()))):
+        path = record / f"turn{turn}.jsonl"
+        lines = path.read_text().splitlines() if path.exists() else []
+        results = [e for e in map(json.loads, (x for x in lines if x.startswith("{"))) if e.get("type") == "result"]
+        if not results or results[-1].get("subtype") != "success" or results[-1].get("is_error"):
+            return False
+    return True
 
 
 def stage(trial, record, variant, case, out):
@@ -84,6 +97,12 @@ def main():
     out = args.out.resolve()
     for part in ("w", "r"):
         (out / part).mkdir(parents=True, exist_ok=True)
+
+    for name in args.cases:
+        if name.startswith("recipient/"):
+            source = name.split("/")[1]
+            if not completed(out / "r" / source):
+                parser.error(f"{source} did not complete, so no recipient can judge its record")
 
     def one(name):
         variant, case = name.split("/", 1)
