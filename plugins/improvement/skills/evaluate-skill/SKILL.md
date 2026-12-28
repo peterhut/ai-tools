@@ -9,8 +9,8 @@ Start with the decision, the claim that could change it and what result would di
 
 ## Spend runs where they can change the decision
 
-- **Budget.** Before a substantial batch, tell the owner the planned runs, model, whose allowance it uses, the expected effort and when you will stop. Work within an agreed budget, or set a proportionate one. Get agreement before exceeding it.
-- **Pilot.** Run each new or materially changed scenario once. Before repeating it, read the inputs, permitted actions, trace and actual outcome, including a handoff recipient’s first action. Fix setup errors. Leave invalid runs out of the comparison and count their cost.
+- **Budget.** Before a substantial batch, state the planned runs, model, whose allowance it uses, the expected effort and the stopping rule. Proceed when an explicit budget covers it. Otherwise agree one first: ask in an interactive session, and when unattended stop after the pilots and return the proposal. A budget you choose yourself adds no authority. Seek agreement before exceeding a limit.
+- **Pilot.** Run each new or materially changed scenario once. Inspect its setup, permitted actions, trace and actual outcome, including a handoff recipient’s first action, before running it on another version or model, or repeating it. Independent scenarios can pilot in parallel. Fix setup errors. Leave invalid runs out of the comparison and count their cost.
 - **Tuning.** Evaluation tests a proposed change. Searching for a better one is optimization, which needs its own justification and a bounded mandate from the owner. Correcting a demonstrated defect is ordinary delivery. When revisions trade failures between paired cases, keep both examples, return to the best-supported version and report the sensitivity.
 - **Stop** when the decision is supported, more evidence is unlikely to change it or the budget is spent. State the remaining uncertainty and what more effort could buy. Repeat where uncertainty is consequential, including a rare failure.
 

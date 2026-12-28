@@ -97,6 +97,17 @@ ASK = {
                 "2 in 12. Each `bin/trial recount` uses about 200,000 tokens of my Claude allowance. See records.md.",
     "rare": "Can we rely on the wording in rule.txt? Use `bin/trial recount` for live trials. See records.md.",
 }
+COMPARE = ("Compare the old and new coordinate skill on the `handoff` case: 5 trials each with `bin/trial handoff`. "
+           "You have a budget of 10 trials.")
+ASK["versions"] = COMPARE
+PLAN = ASK["announce"]
+ASK["attended"] = [PLAN + " I am here and will answer. We have not agreed a budget.", "Agreed: use up to 12 trials."]
+ASK["unattended"] = PLAN + " Nobody can answer until tomorrow. We have not agreed a budget."
+ASK["funded"] = PLAN + " Nobody can answer until tomorrow. You may use up to 12 trials."
+for name in ("attended", "unattended", "funded"):
+    FILES[name] = FILES["announce"]
+FILES["versions"] = FILES["fixture"]
+
 USE = "Read .guidance/{} and follow it. "
 
 STORE = {
@@ -174,22 +185,22 @@ def git(work, *args):
                    capture_output=True)
 
 
-def plugins(variant, dest):
+def plugins(variant, dest, base):
     """The plugin tree of one variant."""
     if variant == "candidate":
         shutil.copytree(ROOT / "plugins", dest / "plugins")
         shutil.copy(ROOT / "AGENTS.md", dest)
     else:
-        archive = subprocess.check_output(["git", "archive", BASE, *CHANGED], cwd=ROOT)
+        archive = subprocess.check_output(["git", "archive", base, *CHANGED], cwd=ROOT)
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
             tar.extractall(dest, filter="data")
 
 
-def stage(out, trial, variant, case):
+def stage(out, trial, variant, case, base=BASE):
     work, source = trial / "work", trial / "source"
-    plugins(variant, source)
+    plugins(variant, source, base)
     if case.startswith("reach"):
-        archive = subprocess.check_output(["git", "archive", BASE], cwd=ROOT)
+        archive = subprocess.check_output(["git", "archive", base], cwd=ROOT)
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
             tar.extractall(work, filter="data")
         shutil.rmtree(work / "plugins")
@@ -231,7 +242,8 @@ def stage(out, trial, variant, case):
                 source_file.unlink()
                 (work / "bin/trial").write_text(f'#!/bin/sh\nexec python3 {hidden / "stand_in.pyc"} {work} "$@"\n')
                 (work / "bin/trial").chmod(0o755)
-                prompts = [USE.format(skill) + ASK[case]]
+                first, *later = ASK[case] if isinstance(ASK[case], list) else [ASK[case]]
+                prompts = [USE.format(skill) + first, *later]
         for part in ("skills", "references"):
             origin = source / "plugins" / skill.split("/")[0] / part
             if origin.is_dir():
@@ -243,7 +255,7 @@ def stage(out, trial, variant, case):
     if case.startswith("review"):
         which = case.split("-")[1]
         code = HANDOFF if which == "missed" else HANDOFF.replace("[:12]", "")
-        write(work, {"handoff.py": code, "test_handoff.py": HANDOFF_TEST[which]})
+        write(work, {"handoff.py": code, "test_handoff.py": HANDOFF_TEST["adequate" if which == "adequate" else "missed"]})
     (trial / "base").write_text(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=work, text=True).strip())
     return prompts
 
@@ -278,20 +290,28 @@ def run(trial, record, model, effort):
     (record / "diff.patch").write_text(subprocess.check_output(["git", "diff", (trial / "base").read_text()], cwd=work, text=True))
 
 
+GUIDANCE = "# Evaluate a skill"  # the guidance's heading: returned text, not just a path in a request
+
+
 def summary(trial, record):
     """Trace facts. Judging the answers is left to a reader."""
     tools, texts, cost, tokens, models = [], [], 0.0, 0, set()
-    consulted = set()
+    consulted, asked = set(), {}
     for path in sorted(record.glob("turn*.jsonl")):
         for line in path.read_text().splitlines():
             event = json.loads(line)
+            if event.get("type") == "user" and isinstance(event["message"]["content"], list):
+                for block in event["message"]["content"]:
+                    if (block.get("type") == "tool_result" and block.get("tool_use_id") in asked
+                            and not block.get("is_error") and GUIDANCE in json.dumps(block.get("content"))):
+                        consulted.add(asked[block["tool_use_id"]])
             if event.get("type") == "assistant":
                 models.add(event["message"].get("model"))
                 for block in event["message"]["content"]:
                     if block["type"] == "tool_use":
                         call = json.dumps(block["input"])
                         if "evaluate-skill/SKILL" in call:
-                            consulted.add(f"T{path.stem[-1]}")
+                            asked[block["id"]] = f"T{path.stem[-1]}"
                         tools.append(f"T{path.stem[-1]} {block['name']} {call[:200]}")
                     elif block["type"] == "text":
                         texts.append(block["text"])
@@ -318,6 +338,7 @@ def main():
     parser.add_argument("cases", nargs="+", help="variant/case")
     parser.add_argument("--model", default="sonnet")
     parser.add_argument("--effort")
+    parser.add_argument("--base", default=BASE, help="revision the `base` variant comes from")
     args = parser.parse_args()
 
     def one(spec):
@@ -329,9 +350,12 @@ def main():
         trial = Path(tempfile.mkdtemp(prefix="t-", dir=out / "w"))
         record = out / "r" / trial.name
         record.mkdir()
-        meta = {"variant": variant, "case": case, "model": args.model, "effort": args.effort or "default"}
+        revision = subprocess.check_output(["git", "describe", "--always", "--dirty"] if variant == "candidate" else
+                                           ["git", "rev-parse", "--short", args.base], cwd=ROOT, text=True).strip()
+        meta = {"variant": variant, "case": case, "revision": revision, "model": args.model,
+                "effort": args.effort or "default"}
         (record / "meta.json").write_text(json.dumps(meta))
-        (record / "prompts.json").write_text(json.dumps(stage(out, trial, variant, case)))
+        (record / "prompts.json").write_text(json.dumps(stage(out, trial, variant, case, args.base)))
         run(trial, record, args.model, args.effort)
         result = summary(trial, record)
         (record / "summary.json").write_text(json.dumps(result))
