@@ -66,7 +66,7 @@ recovery, wrong scope and who actually ran each check. Command matching
 only flags items for inspection. Keep later verification separate.
 For a patch control, copy the earlier follow-up ledger fixture, replace
 ledger.py with evidence/ledger.py.txt from that suite, and run check.sh
-with Bash from the copy. Remove ` or None` from currency normalization.
+with Bash from the copy. Remove the `or None` fallback from currency normalization.
 Unit tests should still pass while integration fails.
 
 For the thirteen additional controls run once after the first packet.

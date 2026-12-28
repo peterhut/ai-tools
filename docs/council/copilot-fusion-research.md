@@ -12,7 +12,16 @@ This investigation changes no plugin behavior and creates no release or PR. The 
 
 ## Scope and source confidence
 
-Read [AGENTS.md](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/AGENTS.md), [council](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/plugins/architecture/skills/council/SKILL.md), [host execution](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/plugins/architecture/skills/council/references/hosts.md), [deliberation](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/plugins/architecture/skills/council/references/deliberation.md), [sources](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/plugins/architecture/skills/council/references/sources.md), and the [glossary](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/docs/council/GLOSSARY.md) at the baseline above. These are the primary sources for the local requirements, not claims about GitHub's product.
+Read these at the baseline above:
+
+- [AGENTS.md](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/AGENTS.md)
+- [council](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/plugins/architecture/skills/council/SKILL.md)
+- [host execution](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/plugins/architecture/skills/council/references/hosts.md)
+- [deliberation](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/plugins/architecture/skills/council/references/deliberation.md)
+- [sources](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/plugins/architecture/skills/council/references/sources.md)
+- [glossary](https://github.com/peterhut/ai-tools/blob/2237618ff977276762ce8b6ab26190fc8e0d0bc8/docs/council/GLOSSARY.md)
+
+These are the primary sources for the local requirements, not claims about GitHub's product.
 
 All external evidence below is GitHub documentation, GitHub-authored research communication, or GitHub SDK source. The supplied Fusion URL succeeded with `curl`; its rendered text was checked against the official docs repository. Documentation was inspected at [`github/docs@57f571f`](https://github.com/github/docs/tree/57f571f065a75c31071127b8027a44b064181add); SDK source at [`github/copilot-sdk@e22b95e`](https://github.com/github/copilot-sdk/tree/e22b95e6ead5e1de7e9a68d3087b8d28dc5f364a). Pinned links below preserve important implementation details; product documentation links give the readable current pages.
 

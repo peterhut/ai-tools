@@ -6,6 +6,7 @@ run_cell() (
     set -eu
     cd "$1"
     test ! -e run.jsonl
+    # shellcheck disable=SC2094 # `lint` is a subcommand here, not the output file.
     vally lint -e eval.yaml >lint
     vally eval -e eval.yaml --agent copilot-sdk --skill-dir "$PWD/skills" \
       --workspace "$PWD/work" --in-place --model "$2" --reasoning-effort low \

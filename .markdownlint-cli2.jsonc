@@ -1,0 +1,20 @@
+{
+  "globs": ["**/*.md"],
+  "ignores": [
+    "**/node_modules/**",
+    // Recorded model output.
+    "evals/adaptive-implementation/**/answers.md"
+  ],
+  "config": {
+    // Catches overlong paragraphs. Prose is not hard-wrapped.
+    "MD013": { "line_length": 800, "code_blocks": false, "tables": false },
+    "MD024": { "siblings_only": true },
+    // Templates contain <placeholders>.
+    "MD033": false,
+    "MD036": false,
+    "MD040": false,
+    // Skill wrappers have front matter and no heading.
+    "MD041": false,
+    "MD049": false
+  }
+}
