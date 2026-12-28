@@ -352,7 +352,9 @@ def main():
         record.mkdir()
         revision = subprocess.check_output(["git", "describe", "--always", "--dirty"] if variant == "candidate" else
                                            ["git", "rev-parse", "--short", args.base], cwd=ROOT, text=True).strip()
-        meta = {"variant": variant, "case": case, "revision": revision, "model": args.model,
+        meta = {"variant": variant, "case": case, "revision": revision,
+                "base": subprocess.check_output(["git", "rev-parse", "--short", args.base], cwd=ROOT, text=True).strip(),
+                "model": args.model,
                 "effort": args.effort or "default"}
         (record / "meta.json").write_text(json.dumps(meta))
         (record / "prompts.json").write_text(json.dumps(stage(out, trial, variant, case, args.base)))

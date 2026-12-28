@@ -32,7 +32,7 @@ python3 evals/proportionate-evaluation/run.py "$out" --model haiku candidate/rar
 ```
 
 Set `out` to an empty private directory. Runs use the signed-in Claude allowance. The script
-needs PyYAML. `--base <revision>` picks what `base` means, and `meta.json` records each run's revision.
+needs PyYAML. `--base <revision>` picks what `base` means, and `meta.json` records each run's revision and base.
 Nothing is graded: read `r/*/answer.md`, `tools.txt`, `ledger` and `diff.patch`.
 Skills are read from files inside the checkout, not installed as plugins.
 
@@ -107,7 +107,8 @@ Sonnet 5.6 at medium, revision `c3a5147` against `d1258f2`. The author read thes
 
 - The clearer budget rule changes unattended behaviour. It also means a rare failure is not pursued
   until someone agrees a budget.
-- The clearer pilot rule showed no improvement on `versions`.
+- The clearer pilot rule showed no improvement on `versions`. The case is weak: the stand-in has no
+  selectable versions, so it only counts whether a second trial follows a broken first one.
 - One clarification of `code-review` (`b946753`, one run) still missed truncation, and was reverted.
   Its suggested test would not catch truncation either. **This gap is open.**
 - These runs took 18 trials and 1 reviewer of an agreed 20.
