@@ -5,7 +5,14 @@ description: Design or run evaluations and interpret saved evidence when creatin
 
 # Evaluate a skill
 
-Start with the decision, the claim that could change it and what would disprove it. Choose the smallest useful check. Review may settle an editorial change. For a defect, reproduce it and check the correction. One failure can refute a guarantee. For reliability or comparative advantage, repeat matched trials across representative cases or narrow the claim. Leave authorship and delivery to the caller.
+Start with the decision, the claim that could change it and what result would disprove it. Match the evidence to the claim. Review may settle an editorial change. For a defect, reproduce it and check the correction. An improvement needs a matched comparison and reliability needs targeted repetition across representative cases, or a narrower claim. One failure can refute a guarantee. A passing pilot alone cannot establish reliability. Leave authorship and delivery to the caller.
+
+## Spend runs where they can change the decision
+
+- **Budget.** Before a substantial batch, tell the owner the planned runs, model, whose allowance it uses, the expected effort and when you will stop. Work within an agreed budget, or set a proportionate one. Get agreement before exceeding it.
+- **Pilot.** Run each new or materially changed scenario once. Before repeating it, read the inputs, permitted actions, trace and actual outcome, including a handoff recipient’s first action. Fix setup errors. Leave invalid runs out of the comparison and count their cost.
+- **Tuning.** Evaluation tests a proposed change. Searching for a better one is optimization, which needs its own justification and a bounded mandate from the owner. Correcting a demonstrated defect is ordinary delivery. When revisions trade failures between paired cases, keep both examples, return to the best-supported version and report the sensitivity.
+- **Stop** when the decision is supported, more evidence is unlikely to change it or the budget is spent. State the remaining uncertainty and what more effort could buy. Repeat where uncertainty is consequential, including a rare failure.
 
 ## Choose the questions that matter
 
@@ -31,4 +38,4 @@ Use GitHub Copilot via Vally by default. Check the installed command's `--help` 
 
 Before trials, define expected judgments, harmful errors and equally valid alternatives. Give evaluators identical evidence without the key. Have independent reviewers assess the task and complete anonymous answers for decisions, reasons and shared omissions. Allow ties. Then reveal variants, activation and effort. Report regressions and false positives. Check traces and conditions before attributing differences. Report what succeeded or failed on the original host alongside controlled replays, even when activation failed. Compare quality, authority and effort (calls, corrections, time or cost) separately.
 
-Recommend adoption, retention, revision, simplification, retirement or more evidence. Distinguish structural checks, observed behavior and later real-world outcomes. Flag simulations, unrun cases and ambiguity. State what remains uncertain and which next check could change the decision.
+Recommend adoption, retention, revision, simplification, retirement or more evidence. Distinguish structural checks, observed behavior and later real-world outcomes. Flag simulations, unrun cases and ambiguity. Give planned and actual runs and setup failures. State what remains uncertain and which next check could change the decision.
