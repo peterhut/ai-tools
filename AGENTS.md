@@ -9,6 +9,17 @@ release decision and update both plugin manifests before handing off the change:
   `MAJOR.MINOR.PATCH` version, with no suffix.
 - Leave marketplace metadata versions unchanged unless the marketplace definition itself changed.
 
+## Skill evaluations
+
+Before changing how a skill behaves, including a revision from PR feedback, read
+[evaluate-skill](plugins/improvement/skills/evaluate-skill/SKILL.md) and apply it. Read it again in a
+resumed or compacted session.
+
+For evaluation runs use the latest Luna, Haiku, Terra or Sonnet the tool offers. Choose the model
+under test for the intended deployment or sensitivity question; a cheap one that misses failures can
+still be a useful subject. Choose the judge for the judgment required: Terra or Sonnet where it matters.
+Record the exact model and effort of both and keep them fixed within a matched comparison.
+
 ## Plugin checks
 
 After changing anything under `plugins/` or a marketplace file, commit and run:
