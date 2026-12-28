@@ -11,7 +11,11 @@ Reach agreement with the developer on the engineering approach and on how to exe
 
 Read the governing item, earlier decisions, glossary, ADRs, code and evidence about consumers before asking. For tracked work use Core's `work-item-context` when installed. Carry settled decisions forward.
 
-When precedent settles the design, state the approach in a few sentences and ask for one confirmation. Otherwise use [grilling](../../references/core/grilling/SKILL.md) for the choices that remain open, in dependency order. For each, give the realistic alternatives, their consequences and your recommendation. Include what existing consumers would have to change, even if the requirements do not mention them. Stop asking once the choices that shape the approach are settled. Decide the rest yourself or leave it to the implementer, such as validation, field names and error messages. When the developer accepts your recommendations in advance, apply them, say what you chose and move on to execution. Use [codebase design](../../references/codebase-design/SKILL.md) for interfaces, Knowledge's `research` for unknown facts and Review's `architecture-review` for an independent assessment when they would help.
+When precedent settles the design, state the approach in a few sentences and ask for one confirmation. Otherwise use [grilling](../../references/core/grilling/SKILL.md) for the choices that remain open, in dependency order. For each, give the realistic alternatives, their consequences and your recommendation. Include what existing consumers would have to change, even if the requirements do not mention them.
+
+Stop asking once the choices that shape the approach are settled. Decide the rest yourself or leave it to the implementer, such as validation, field names and error messages. When the developer accepts your recommendations in advance, apply them, say what you chose and move on to execution.
+
+Use [codebase design](../../references/codebase-design/SKILL.md) for interfaces, Knowledge's `research` for unknown facts and Review's `architecture-review` for an independent assessment when they would help.
 
 Use [domain modeling](../../references/analysis/domain-modeling/SKILL.md) as decisions are made. Record an agreed term or qualifying decision in that turn, within write authority, and mark any ADR it replaces as superseded. Keep proposals in the conversation. Reuse the work item or conversation for the design itself. Write a separate document only when a reader needs one.
 

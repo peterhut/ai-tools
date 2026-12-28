@@ -280,7 +280,7 @@ def run(trial, record, model, effort):
             (record / "error.txt").write_text(f"turn {turn} timed out\n")
             return
         (record / f"turn{turn}.jsonl").write_text(done.stdout)
-        events = [json.loads(l) for l in done.stdout.splitlines() if l.startswith("{")]
+        events = [json.loads(line) for line in done.stdout.splitlines() if line.startswith("{")]
         for event in events:
             session = event.get("session_id", session)
         if done.returncode:

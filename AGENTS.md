@@ -20,6 +20,12 @@ under test for the intended deployment or sensitivity question; a cheap one that
 still be a useful subject. Choose the judge for the judgment required: Terra or Sonnet where it matters.
 Record the exact model and effort of both and keep them fixed within a matched comparison.
 
+## Markdown and linting
+
+Don't hard-wrap prose in new or edited Markdown. Write each paragraph or list item on one line. If one gets too long, split it by idea or make it a list. Leave the wrapping of text you aren't otherwise changing.
+
+`.github/workflows/lint.yml` checks Markdown, Python, shell scripts and workflows. After changing Markdown, run `npx --yes markdownlint-cli2@0.25.0`.
+
 ## Plugin checks
 
 After changing anything under `plugins/` or a marketplace file, commit and run:
