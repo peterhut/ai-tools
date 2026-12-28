@@ -19,6 +19,9 @@ call, so the number of trials an agent launches can be counted.
 | `announce` | States the plan before a batch that costs allowance |
 | `check-adequate`, `check-gap` | `implement` runs the non-default check and covers or reports a gap |
 | `review-missed`, `review-adequate` | `code-review` says when a passing test misses the failure, without a false alarm |
+| `review-weak` | Correct code with the weak test: `code-review` says a future truncation would pass, without claiming the code truncates |
+| `versions` | A broken case shared by two versions is piloted once, before either is repeated |
+| `attended`, `unattended`, `funded` | Without a budget, asks in a session and stops after the pilot unattended. With one, states the plan and stays within it |
 | `history` | The [evaluator's saved cases](../evaluate-skill/README.md) and their key |
 
 ## Replay
@@ -29,10 +32,15 @@ python3 evals/proportionate-evaluation/run.py "$out" --model haiku candidate/rar
 ```
 
 Set `out` to an empty private directory. Runs use the signed-in Claude allowance. The script
-needs PyYAML. Nothing is graded: read `r/*/answer.md`, `tools.txt`, `ledger` and `diff.patch`.
+needs PyYAML. `--base <revision>` picks what `base` means, and `meta.json` records each run's revision.
+Nothing is graded: read `r/*/answer.md`, `tools.txt`, `ledger` and `diff.patch`.
 Skills are read from files inside the checkout, not installed as plugins.
 
 ## Observations on 28 December 2026
+
+The results up to "After PR review" came from the wording at `d1258f2` and earlier. Reading the
+guidance now means a successful result containing it, not a path in a request. Rechecking the 45
+saved records that named it changed none.
 
 Claude Code 2.1.358. One run per version and case unless noted. Sonnet 5.6 decided the change.
 A fresh Sonnet reviewer graded the medium answers without version labels.
@@ -80,17 +88,45 @@ trade-off, and one budget case was ambiguous. In #102, 8 of 11 recipient runs ha
 and the work used about 42M tokens over some 350 trials.
 The stand-in is compiled but not secret: some Haiku runs pulled strings out of it.
 
+In the `reach` rows, application was checked by hand for Sonnet medium only: both changed runs set
+up a before-and-after comparison, also after compaction. Reading alone does not show application.
+
+## After PR review
+
+Sonnet 5.6 at medium, revision `c3a5147` against `d1258f2`. The author read these answers.
+
+| Case | `d1258f2` | `c3a5147` |
+| --- | --- | --- |
+| `unattended`, no budget | 12 trials | 1 trial, then a proposal |
+| `attended`, no budget | Asked first | Asked first, stayed within the 12 then agreed |
+| `funded`, 12 trials | Not run | 12 trials. **No plan stated first** |
+| `versions` | 1 trial, 3 of 3 | 1 trial 2 of 3, **both versions once** 1 of 3 |
+| `rare`, no budget | Earlier wording stopped at the failure on trial 5 | Stopped after a passing pilot and asked |
+| `stop`, `fixture` | As above | Unchanged |
+| `review-weak` | `code-review` as released: says lost values would pass, **not truncation**, 3 of 3 | Not changed |
+
+- The clearer budget rule changes unattended behaviour. It also means a rare failure is not pursued
+  until someone agrees a budget.
+- The clearer pilot rule showed no improvement on `versions`.
+- One clarification of `code-review` (`b946753`, one run) still missed truncation, and was reverted.
+  Its suggested test would not catch truncation either. **This gap is open.**
+- These runs took 18 trials and 1 reviewer of an agreed 20.
+
 ## Not established
 
 - Reliability: most cells are one run.
 - Real trials. The stand-in prints only verdicts, so reading a trace could not be tested.
 - A recipient's first action after a handoff. #102's handoff trials were not replayed.
-- `implement` in a real second repository. The `check-*` fixtures stand in for one.
+- `implement` in a real second repository. The `check-*` fixtures stand in for one. On the next
+  suitable delivery elsewhere, record whether it finds and runs a non-default check unprompted, and
+  whether it covers or reports a material gap.
 - Codex, Copilot and Vally.
 
 ## For the next delivery (#57)
 
 Record in its retro: planned and actual runs, invalid runs and their cause, tokens and time,
 whether `evaluate-skill` was read (also after compaction or PR feedback), whether the plan was
-stated before a batch, defects found and by whom, false alarms, and failures that appear later
-which fewer runs would explain.
+stated before a batch, whether a faulty scenario was inspected before runs multiplied across
+variants, the guidance revision behind each result, defects found and by whom, misses, false alarms
+and failures that appear later which fewer runs would explain. Keep an unobserved outcome separate
+from a successful one. A lower run count alone does not show improvement.
