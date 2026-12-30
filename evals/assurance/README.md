@@ -1,10 +1,15 @@
-# What can we still rely on? [#111](https://github.com/peterhut/ai-tools/issues/111)
+# Assurance experiment results
 
-**Keep the assessment prompt for a second real use. Leave the plugins unchanged.** Twice on the same capability, the prompt helped an assessor distinguish risk from an observed error or recover evidence that mattered. Both ordinary answers already gave the owner a usable correction. The longer answers took about half as long again. We have no evidence of recurring need across capabilities yet.
+[Issue #111](https://github.com/peterhut/ai-tools/issues/111) asked whether additional guidance or automated checks would improve assessment and review. **No plugin, review rule, repository convention or CI gate was adopted.** The candidate instructions and checks in this directory are retained to [replay the comparisons](replay.md).
 
-**Keep the current code review.** It caught the regression and the lost check together. Four comparisons tied and two narrowly favoured today's instructions. The proposed extension risked treating missing evidence or reliance as authority.
+## Decisions
 
-**Drop the proposed link convention for now.** Both sessions found the check. Neither followed it through to its result in the answer. Keep the mechanical checks here as an experiment. No new register, repository enforcement or changes to personal-finance.
+| Proposal | Decision | Evidence |
+| --- | --- | --- |
+| Assessment prompt | Keep the [candidate prompt](cases.py) for a second, distinct capability before considering a skill. | Two comparisons on the same capability favoured the prompt. It distinguished a possible error from an observed one and recovered later verification. Ordinary answers already offered a usable correction and took less time. |
+| Code review extension | Keep the existing review guidance. | It caught both the regression and the deleted check. Four comparisons tied and two narrowly favoured existing guidance. The extension sometimes treated reliance or missing evidence as authority. |
+| Source-to-test link | Drop the proposed convention. | Both sessions found the test and neither traced it to an execution result. The extra reference added upkeep without a demonstrated benefit. |
+| Automated link checks | Keep the [probe](links.py) confined to the experiment. | It detected broken references and mismatched builds but accepted a false claim beside a passing test. |
 
 ## One owner's decision
 
