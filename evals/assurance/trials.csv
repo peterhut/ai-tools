@@ -1,0 +1,29 @@
+run,case,arm,order,seconds,commands,input,cached,output
+f0,finance,base,,,6,148599,126157,807
+f1,finance,base,,34.8,4,212839,174693,1606
+f2,finance,candidate,,50.8,10,461668,402406,3353
+fj,finance,judge,f2 f1,22.3,3,67888,51767,738
+fr1,finance,base,,34.4,5,234777,198124,1806
+fr2,finance,candidate,,52.4,7,443316,384652,3358
+frj,finance,judge,fr1 fr2,21.5,7,50855,39040,751
+l1,finance,base,,31.0,4,208369,169330,1783
+l2,finance,linked,,29.3,6,181606,133996,1527
+lj,finance,judge,l2 l1,24.6,4,71612,61160,835
+missing-1,missing,base,,17.4,3,42202,38099,479
+missing-2,missing,candidate,,17.7,3,42627,38336,514
+missing-j,missing,judge,missing-2 missing-1,19.5,2,30463,27152,670
+order-1,order,base,,17.1,3,41563,37878,487
+order-2,order,candidate,,16.8,6,42072,38282,455
+order-j,order,judge,order-1 order-2,20.7,3,41216,37469,591
+policy-1,policy,base,,20.7,5,66978,62430,529
+policy-2,policy,candidate,,16.8,3,42586,38332,394
+policy-j,policy,judge,policy-1 policy-2,24.5,8,64180,59821,774
+region-1,region,base,,25.4,5,66029,61649,752
+region-2,region,candidate,,23.5,5,66328,61956,677
+region-j,region,judge,region-2 region-1,27.1,4,53370,49569,847
+replace-1,replace,base,,17.1,12,43614,38994,477
+replace-2,replace,candidate,,15.1,3,42057,38115,388
+replace-j,replace,judge,replace-1 replace-2,20.4,3,41258,37499,566
+routine-1,routine,base,,16.8,5,41750,37913,458
+routine-2,routine,candidate,,19.6,7,53821,49819,494
+routine-j,routine,judge,routine-2 routine-1,21.1,15,42695,38543,621
