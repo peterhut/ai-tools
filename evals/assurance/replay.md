@@ -29,7 +29,7 @@ For finance, also export these GitHub records once into `freeze/` before copying
 | 30.md | [Archive PR](https://github.com/peterhut/personal-finance/pull/30), 2026-12-22 20:45:49 |
 | checks.json | [Deploy job](https://github.com/peterhut/personal-finance/actions/runs/51165583629/job/158021856158) with head_sha, name, conclusion, details_url and completed_at |
 
-Record drift if a source changed. A fresh export is a new run. The available inputs intentionally omit the experiment, expected findings, answer key and Git history. The reference comparison changes one line in a disposable copy of CONTEXT.md. The judge sees the original evidence for both answers.
+Record drift if a source changed. A fresh export is a new run. After review we added a guard that reconstructs both permitted variants from the judge’s snapshot and rejects differing prompts or files. Replaying all 27 completed sessions offline with model calls disabled reproduced their inputs and prompts. The available inputs intentionally omit the experiment, expected findings, answer key and Git history. The reference comparison changes one line in a disposable copy of CONTEXT.md. The judge sees the original evidence for both answers.
 
 ## Opt in to individual sessions
 

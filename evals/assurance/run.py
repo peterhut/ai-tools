@@ -20,23 +20,52 @@ misses (including shared omissions), false alarms and unnecessary work. Cite dec
 Give the better answer and why, or a tie. Accept equivalent reasoning and justified uncertainty."""
 
 
+def stage(work, case, arm, source=Path('freeze')):
+    if arm == 'linked' and case != 'finance':
+        raise ValueError('Only finance has a link variant')
+    if case == 'finance':
+        for name in ('4.md', '23.md', '29.md', '30.md', 'revision', 'unit.xml', 'checks.json', 'CONTEXT.md'):
+            if not (source / name).is_file():
+                raise FileNotFoundError(name)
+        shutil.copytree(source, work)
+        if arm == 'linked':
+            from links import linked
+            doc = work / 'CONTEXT.md'
+            doc.write_text(linked(doc.read_text()))
+    else:
+        work.mkdir()
+    return prepare(work, case, arm)
+
+
+def files(root):
+    return {f.relative_to(root): f.read_bytes() for f in root.rglob('*') if f.is_file()}
+
+
 def compare(work, case, prompts, pair):
     names = list(pair)
     random.SystemRandom().shuffle(names)
     (work.parent / 'key').write_text('\n'.join(names))
     arms = set()
+    packets = {}
     for label, name in zip('AB', names, strict=True):
         trial = Path(name)
         if not (trial / 'complete').is_file():
             raise ValueError(f"Incomplete trial {trial}")
-        other, arm, model, effort, _ = json.loads((trial / 'task.json').read_text())
+        other, arm, model, effort, task = json.loads((trial / 'task.json').read_text())
         if (other, model, effort) != (case, MODEL, 'low'):
             raise ValueError(f'Unmatched trial {trial}')
+        # Reconstruct the exact permitted difference against the judge's snapshot.
+        with tempfile.TemporaryDirectory() as temp:
+            expected = Path(temp) / 'work'
+            if task != stage(expected, case, arm, work) or files(expected) != files(trial / 'work'):
+                raise ValueError(f'Unmatched evidence or task in {trial}')
         arms.add(arm)
         answers = [(trial / f'answer{i}').read_text() for i in range(len(prompts))]
-        (work / f'{label}.txt').write_text('\n\n'.join(answers).replace(str(trial.resolve() / 'work') + '/', ''))
+        packets[label] = '\n\n'.join(answers).replace(str(trial.resolve() / 'work') + '/', '')
     if arms not in ({'base', 'candidate'}, {'base', 'linked'}):
         raise ValueError('Expected a baseline and a variant')
+    for label, packet in packets.items():
+        (work / f'{label}.txt').write_text(packet)
     return [JUDGE + '\nTask (including follow-up if any):\n' + '\n'.join(prompts)]
 
 
@@ -69,20 +98,7 @@ def main(name, case, arm, *pair):
     os.umask(0o077)
     work = Path(name).resolve() / 'work'
     work.parent.mkdir()
-    if arm == 'linked' and case != 'finance':
-        raise ValueError('Only finance has a link variant')
-    if case == 'finance':
-        for name in ('4.md', '23.md', '29.md', '30.md', 'revision', 'unit.xml', 'checks.json', 'CONTEXT.md'):
-            if not (Path('freeze') / name).is_file():
-                raise FileNotFoundError(name)
-        shutil.copytree('freeze', work)
-        if arm == 'linked':
-            from links import linked
-            doc = work / 'CONTEXT.md'
-            doc.write_text(linked(doc.read_text()))
-    else:
-        work.mkdir()
-    prompts = prepare(work, case, arm)
+    prompts = stage(work, case, arm)
     if pair:
         prompts = compare(work, case, prompts, pair)
     effort = 'medium' if pair else 'low'
