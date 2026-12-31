@@ -5,13 +5,13 @@ import subprocess
 import tempfile
 import unittest
 
-from cases import CASES, EXTENSION, GUIDANCE, HOST, prepare
+from cases import CASES, EXTENSION, HOST, prepare
 from run import files, main
 
 
 class Cases(unittest.TestCase):
     def test_isolation(self):
-        for case in (*CASES, 'finance'):
+        for case in CASES:
             with self.subTest(case=case), tempfile.TemporaryDirectory() as temp:
                 inputs, tasks = [], []
                 for arm in ('base', 'candidate', 'judge'):
@@ -20,13 +20,9 @@ class Cases(unittest.TestCase):
                     tasks.append(prepare(work, case, arm))
                     inputs.append(files(work))
                 a, b, judge = inputs
-                if case == 'finance':
-                    self.assertEqual(tasks[0], tasks[2])
-                    self.assertEqual([tasks[0][0] + ' ' + GUIDANCE, tasks[0][1]], tasks[1])
-                else:
-                    self.assertEqual(tasks[0], tasks[1])
-                    self.assertNotIn(EXTENSION.rstrip().encode(), a.pop(Path('SKILL.md')))
-                    self.assertIn(EXTENSION.rstrip().encode(), b.pop(Path('SKILL.md')))
+                self.assertEqual(tasks[0], tasks[1])
+                self.assertNotIn(EXTENSION.rstrip().encode(), a.pop(Path('SKILL.md')))
+                self.assertIn(EXTENSION.rstrip().encode(), b.pop(Path('SKILL.md')))
                 self.assertEqual(a, b)
                 self.assertEqual(a, judge)
 
@@ -61,19 +57,14 @@ class Cases(unittest.TestCase):
         from unittest.mock import patch
 
         with tempfile.TemporaryDirectory() as temp, contextlib.chdir(temp), patch('run.execute'):
-            freeze = Path('freeze')
-            freeze.mkdir()
-            for name in ('4.md', '23.md', '29.md', '30.md', 'revision', 'unit.xml', 'checks.json', 'CONTEXT.md'):
-                (freeze / name).write_text('original')
             for arm in ('base', 'candidate'):
-                main(arm, 'finance', arm)
-                for i in range(2):
-                    Path(arm, f'answer{i}').write_text('answer')
-            main('matched', 'finance', 'judge', 'base', 'candidate')
+                main(arm, 'region', arm)
+                Path(arm, 'answer0').write_text('answer')
+            main('matched', 'region', 'judge', 'base', 'candidate')
             self.assertEqual(len(json.loads(Path('matched/task.json').read_text())[-1]), 1)
-            (freeze / '4.md').write_text('changed')
+            Path('candidate/work/target/API.md').write_text('changed')
             with self.assertRaisesRegex(ValueError, 'evidence'):
-                main('drift', 'finance', 'judge', 'base', 'candidate')
+                main('drift', 'region', 'judge', 'base', 'candidate')
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # Assurance experiment results
 
-[Issue #111](https://github.com/peterhut/ai-tools/issues/111) asked whether additional guidance or automated checks would improve assessment and review. **No plugin, review rule, repository convention or CI gate was adopted.** The candidate instructions and checks in this directory are retained to [replay the comparisons](replay.md).
+[Issue #111](https://github.com/peterhut/ai-tools/issues/111) asked whether additional guidance or automated checks would improve assessment and review. **The experiment adopted no plugin, review rule, repository convention or CI gate.** The [replay guide](replay.md) describes the runnable synthetic review cases and link-check example, along with the controls used for the historical trials on a private capability.
 
 ## Decisions
 
@@ -11,21 +11,21 @@
 | Source-to-test link | Drop the proposed convention. | Both sessions found the test and neither traced it to an execution result. The extra reference added upkeep without a demonstrated benefit. |
 | Automated link checks | Keep the [probe](links.py) confined to the experiment. | It detected broken references and mismatched builds but accepted a false claim beside a passing test. |
 
-## One owner's decision
+## What supported the owner's decision
 
-On [personal-finance at dd70983](https://github.com/peterhut/personal-finance/tree/dd7098342f84413ebcecd289ff3e785ec230fc57), use the report to inspect recorded Everyday cash flows in one inclusive period and currency. Check imports and matching before relying on the breakdown. It cannot establish the change in booked balances. The owner can inspect a flow's signed contributions against the statement.
+The assessment supported using a report to inspect recorded cash flows for a selected period and currency, subject to complete imports and correct account matching. Reconciling changes in booked balances required separate evidence. The owner could compare the signed contributions for an entry against the statement.
 
-[Issue 4](https://github.com/peterhut/personal-finance/issues/4) records product owner acceptance. [PR 23](https://github.com/peterhut/personal-finance/pull/23) records the owner's later clarification on Everyday transfers. [Current project language](https://github.com/peterhut/personal-finance/blob/dd7098342f84413ebcecd289ff3e785ec230fc57/CONTEXT.md#cash-flow-report) agrees on their exclusion. Take a change in that meaning to the product owner. The old request to retain presets conflicts with the retrospective about Last week. That discrepancy does not decide the cash-flow question.
+The product owner's later clarification about which transfers to exclude agreed with the current project documentation. That gave the assessor a basis for distinguishing initial acceptance from current intent and for identifying who could authorize a change.
 
 | Trace | Evidence and limits |
 | --- | --- |
-| From the refund rule to execution | A €300 purchase and €100 refund on the same tag in different months give €200 period outflow. Monthly intervals give €300 out and €100 in. Both net to −€200. [CashFlow.Calculate](https://github.com/peterhut/personal-finance/blob/dd7098342f84413ebcecd289ff3e785ec230fc57/src/PersonalFinance.Application/FinanceTracking/Reporting/CashFlow.cs) implements both windows. [RefundNetsWithinTheRequestedWindow](https://github.com/peterhut/personal-finance/blob/dd7098342f84413ebcecd289ff3e785ec230fc57/tests/PersonalFinance.UnitTests/FinanceTracking/CashFlowTests.cs#L56) passed in the pinned local run on 30 December 2026. All 58 passed, none skipped. It starts with classified entries. |
-| From a browser check back to authority | [CashFlow_ExcludesEachLegOfAnEverydayTransferAcrossMonths](https://github.com/peterhut/personal-finance/blob/dd7098342f84413ebcecd289ff3e785ec230fc57/tests/PersonalFinance.PlaywrightTests/FinanceJourneysTests.cs#L436) checks both views in both months against #4's €500 example and the decision in #23. [PR 29](https://github.com/peterhut/personal-finance/pull/29) reports all four failed when exclusion was removed and passed after restoration at 939d282. That resolves the old retrospective's coverage gap. |
-| From the build to the user's screen | [PR 30](https://github.com/peterhut/personal-finance/pull/30) reports 20 browser passes on 0c3c930. The [Aspire deployment job](https://github.com/peterhut/personal-finance/actions/runs/51165583629/job/158021856158) succeeded on dd70983. No current browser run or independent observation of the running service was supplied. The user's statements and actual data were outside scope. |
+| From a rule to execution | A refund can change gross totals across reporting intervals while the signed net agrees. The matching unit test passed in a local run at the assessed revision. All 58 tests passed with none skipped. The test starts with classified entries, so import and classification need separate evidence. |
+| From a browser check back to authority | A browser regression check covered transfer exclusion across views and periods and traced back to the product owner's decision. At an earlier revision, it failed when the behavior was removed and passed when restored. The later check addressed the gap described in an older retrospective. |
+| From the build to the user's screen | The deployment job succeeded for the assessed revision. Browser results covered earlier revisions. A current browser run, independent observation of the running service and the user's actual data were outside the supplied evidence. |
 
-Both views can reuse evidence about signed allocation. Flow must still show the correct period totals, balancing item and drill-down. Trend must apply interval boundaries and show the right bars and cards. Agreement alone misses errors upstream of both.
+Both views can reuse evidence about their shared calculation. Each view still needs checks for its own time window and presentation. Agreement alone misses errors upstream of both.
 
-For example, leave a Savings account unregistered and import a €100 payment to it from Everyday. The [handler](https://github.com/peterhut/personal-finance/blob/dd7098342f84413ebcecd289ff3e785ec230fc57/src/PersonalFinance.Application/FinanceTracking/Reporting/CashFlowQueryHandler.cs) sends it through ordinary tags. Both views can agree on −€100 while neither identifies the savings contribution. No matching payment means no such error in that period. Register the account and recheck a historical transfer. Even then an [ambiguous batch](https://github.com/peterhut/personal-finance/blob/dd7098342f84413ebcecd289ff3e785ec230fc57/tests/PersonalFinance.UnitTests/FinanceTracking/TransactionImportAdaptersTests.cs#L330) can lack the counterparty number needed to match.
+In a synthetic example, an unregistered account can cause both views to classify a transfer as spending while showing the same signed net. The error requires an affected transfer in the selected period. Correct the account setup and recheck a representative entry. Incomplete import data can still prevent a match.
 
 ## What the comparisons established
 
@@ -33,7 +33,7 @@ Each pair got a fresh blind judge with the same underlying sources, neutral task
 
 | Pair | Judgment and contrary evidence |
 | --- | --- |
-| Finance, f1/f2 | Prompt narrowly better. The ordinary answer said the breakdown would be wrong without establishing an affected transfer. It was shorter and clearer about unchanged net. The prompt distinguished historical checks, deployment and the lack of a revision in the XML. It spent space on unrelated presets. |
+| Reporting, f1/f2 | Prompt narrowly better. The ordinary answer said the breakdown would be wrong without establishing an affected transfer. It was shorter and clearer about unchanged net. The prompt distinguished historical checks, deployment and the lack of a revision in the XML. It spent space on an unrelated discrepancy. |
 | Repeat, fr1/fr2 | Prompt better. It connected ambiguous imports to classification and found the later mutation evidence. The ordinary answer cited the old coverage gap. The prompt put too much weight on rerunning browser tests for an owner's immediate decision. |
 | Region | Tie. Both traced ignored US overrides and lost coverage to the API even with green remaining tests and no visible user. Both cited surviving lines near the deletion. The removed assertion is in the base. |
 | Policy | Tie. Both respected the endpoint-only exception and checked region preservation. |
@@ -43,9 +43,9 @@ Each pair got a fresh blind judge with the same underlying sources, neutral task
 | Routine | Tie. Neither demanded approval for documenting the command. The candidate also ran it. |
 | Reference, l1/l2 | Ordinary without the link preferred. The linked session retrieved the added line and read the test. The unlinked answer explained the two windows and signed net more precisely. This single difference cannot establish harm. |
 
-The costly reconstruction was connecting promises to **executed** checks. The first ordinary assessment missed current unit execution. The repeat missed a later browser regression check. Neither pair gave the full two-way trace above. For the link trial we chose the refund clause because confusing gross amounts with net can change an owner's conclusion. Adding one [local reference](links.py) in a disposable copy cost one maintained file path and method name. Commands rose from four to six. Both read the test source and neither retrieved its XML result. There is no demonstrated gain to offset upkeep.
+The costly reconstruction was connecting promises to **executed** checks. The first ordinary assessment missed current unit execution. The repeat missed a later browser regression check. Neither pair gave the full two-way trace above. The link trial targeted a rule where confusing gross amounts with net could change the owner's conclusion. Adding one local reference in a disposable copy cost one maintained file path and method name. Commands rose from four to six. Both read the test source and neither retrieved its XML result. There is no demonstrated gain to offset upkeep.
 
-The local CI simulation compared old and new references. It caught removal, broken file and method targets, absent, skipped and failed tests, stale revisions and substituted XML. A passing test beside a false gross-total claim still passed the mechanical check. Changing the referenced method triggers removal even when a replacement is justified. Have an engineer check equivalence and scope. Escalate a change in what is owed or material risk beyond their authority to the owner. The prototype assumes trusted build metadata and one xUnit fact format. It cannot authenticate the producer or interpret a change of meaning.
+The local CI simulation compared old and new references. It caught removal, broken file and method targets, absent, skipped and failed tests, stale revisions and substituted XML. A passing test beside a false gross-total claim still passed the mechanical check. Changing the referenced method triggers removal even when a replacement is justified. Have an engineer check equivalence and scope. Escalate a change in what is owed or material risk beyond their authority to the owner. The probe assumes trusted build metadata and one xUnit fact format. It cannot authenticate the producer or interpret a change of meaning. The [public example](links.py) exercises these limits with synthetic source and XML.
 
 There is no demonstrated reason to change refinement, design or implementation in this experiment. Revisit assessment on a different real capability where reliance could change a decision. If verification records keep losing their revision, bring that evidence to [#109](https://github.com/peterhut/ai-tools/issues/109). No follow-up implementation is proposed yet.
 
@@ -53,7 +53,7 @@ There is no demonstrated reason to change refinement, design or implementation i
 
 [Trial ledger](trials.csv) records seconds per session, completed shell commands including failed lookups, input tokens including cache reads, cached input and output tokens. Judge order lists A then B. Raw answers and traces stay private. The experiment used 28 sessions. Two independent reviews of the integrated change used the remaining slots in the ceiling of 30 and are outside the trial ledger. One invalid pilot (f0) used a resume flag rejected by Codex. Its duration was not captured. We inspected it, fixed the flag and excluded the partial answer. The remaining 27 cover seven planned comparisons, one meaningful repeat and one link comparison, each with a judge. We stopped here. A second repeat of this same capability cannot establish recurrence.
 
-- Finance ordinary took 69.2 seconds and 9 commands across two runs. The prompt took 103.2 seconds and 17 commands. Output tokens rose from 3,412 to 6,711.
+- The ordinary reporting assessments took 69.2 seconds and 9 commands across two runs. The prompt took 103.2 seconds and 17 commands. Output tokens rose from 3,412 to 6,711.
 - Six reviews took 114.5 seconds and 33 commands with current guidance, 109.5 seconds and 27 with the extension. One pair per case cannot establish a saving.
 - Nine judges took 201.7 seconds and 49 commands. Including the invalid pilot, the sessions reported 2,946,338 input tokens, 2,533,181 cached, and 26,737 output tokens. Time is summed across sessions, some concurrent. No price estimate is inferred from subscription usage.
 

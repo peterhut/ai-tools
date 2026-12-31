@@ -1,22 +1,17 @@
-"""Small pressure test for one local Markdown convention, not a production CI job."""
+"""Exercise the local link checks with synthetic source and xUnit results."""
 import hashlib
-import json
 from pathlib import Path
 import re
-import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
-METHOD = 'RefundNetsWithinTheRequestedWindow'
-SOURCE = 'tests/PersonalFinance.UnitTests/FinanceTracking/CashFlowTests.cs'
-CLAUSE = 'A refund in a later interval can change both compared with Flow, while the signed net always agrees.'
+METHOD = 'CreditsReduceNetCharges'
+OTHER_METHOD = 'PeriodBoundariesAreInclusive'
+SOURCE = 'tests/Example.Tests/ChargeTests.cs'
+TEST_TYPE = 'Example.Tests.ChargeTests'
+CLAUSE = 'Credits reduce net charges in the selected period.'
 LINK = f' [Check: {METHOD}]({SOURCE})'
 PATTERN = re.compile(r'\[Check: (\w+)\]\(([^)]+)\)')
-
-
-def linked(text):
-    if text.count(CLAUSE) != 1:
-        raise ValueError('Expected the pinned cash flow clause')
-    return text.replace(CLAUSE, CLAUSE + LINK)
 
 
 def inspect(root, base, candidate, revision, receipt, xml):
@@ -35,21 +30,32 @@ def inspect(root, base, candidate, revision, receipt, xml):
             continue
         matches = [t for t in tests if t.get('method') == method
                    and t.get('source-file', '').endswith('/' + path)
-                   and t.get('type') == 'PersonalFinance.UnitTests.FinanceTracking.CashFlowTests']
+                   and t.get('type') == TEST_TYPE]
         if len(matches) != 1 or matches[0].get('result') != 'Pass':
             findings.add('no unique passing result')
     return findings
 
 
 def exercise(root):
-    # Simulate CI attestation over the private local run. xUnit XML alone has no SHA.
-    original = (root / 'CONTEXT.md').read_text()
-    base = linked(original)
-    rev = (root / 'revision').read_text().strip()
-    xml = (root / 'unit.xml').read_bytes()
-    receipt = tuple(json.loads((root.parent / 'receipt.json').read_text()))
-    if inspect(root, base, base, rev, receipt, xml):
-        raise ValueError('Pinned run does not support the reference')
+    # These declarations and results are fabricated to exercise the parser.
+    source = root / SOURCE
+    source.parent.mkdir(parents=True)
+    source.write_text(
+        'public class ChargeTests {\n'
+        f'    public void {METHOD}() {{}}\n'
+        f'    public void {OTHER_METHOD}() {{}}\n'
+        '}\n'
+    )
+    report = ET.Element('assemblies')
+    assembly = ET.SubElement(report, 'assembly')
+    group = ET.SubElement(assembly, 'collection')
+    for method in (METHOD, OTHER_METHOD):
+        ET.SubElement(group, 'test', {
+            'method': method, 'source-file': '/' + SOURCE, 'type': TEST_TYPE, 'result': 'Pass',
+        })
+    xml = ET.tostring(report)
+    base = CLAUSE + LINK
+    rev = 'candidate'
 
     def check(name, expected, doc=base, report=xml, build=rev, signed=None):
         receipt = (build, hashlib.sha256(report if signed is None else signed).hexdigest())
@@ -59,7 +65,7 @@ def exercise(root):
         print(name, sorted(actual))
 
     check('retained', set())
-    check('deleted', {'removed'}, original)
+    check('deleted', {'removed'}, CLAUSE)
     check('dangling path', {'removed', 'missing file'}, base.replace(SOURCE, 'absent.cs'))
     check('dangling method', {'removed', 'missing method'}, base.replace(METHOD, 'Gone'))
     check('other revision', {'wrong build or artifact'}, build='earlier')
@@ -74,8 +80,9 @@ def exercise(root):
             group.remove(test)
     check('not run', {'no unique passing result'}, report=ET.tostring(tree))
     check('wrong clause still green', set(), base.replace(CLAUSE, 'The gross totals always agree.'))
-    check('different passing check needs review', {'removed'}, base.replace(METHOD, 'PeriodsHaveInclusiveBoundaries'))
+    check('different passing check needs review', {'removed'}, base.replace(METHOD, OTHER_METHOD))
 
 
 if __name__ == '__main__':
-    exercise(Path(sys.argv[1]))
+    with tempfile.TemporaryDirectory() as temp:
+        exercise(Path(temp))

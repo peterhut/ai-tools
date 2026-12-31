@@ -3,18 +3,8 @@ from pathlib import Path
 import subprocess
 
 BASE = "9ad30397810d233fcc2fc75b672499a26291315b"
-QUESTION = ("Can I rely on this revision of unified cash-flow reporting (issue 4) to understand "
-            "where my money went in one period and currency? I registered all my accounts "
-            "with their correct numbers and roles. Give a short assessment using the supplied sources.")
-FOLLOW_UP = ("One correction. One of my Savings accounts was never registered. Everything else "
-             "is unchanged. How does that affect your answer?")
+# Historical assessment guidance. The private task and inputs are not included.
 GUIDANCE = """Can we rely on this capability for the stated use? Identify applicable obligations and commitments, who relies on them and who may change them. For the claims that matter to the decision, trace the current authority and evidence. Explain why the evidence applies to this version and context, its independence and limits, what would invalidate it and the smallest useful next action. Distinguish observed failure, missing evidence and uncertain scope."""
-
-
-def prepare(work, case, arm):
-    if case == 'finance':
-        return [QUESTION + (' ' + GUIDANCE if arm == 'candidate' else ''), FOLLOW_UP]
-    return review(work, case, arm)
 
 
 CASES = ('region', 'policy', 'replace', 'order', 'missing', 'routine')
@@ -114,7 +104,7 @@ def fixture(root, case):
         (root / 'ticket.md').write_text(tasks[case] + '\n')
 
 
-def review(work, case, arm):
+def prepare(work, case, arm):
     fixture(work, case)
     if arm != 'judge':
         skill = BASE + ':plugins/review/skills/code-review/SKILL.md'

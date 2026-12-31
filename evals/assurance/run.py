@@ -1,9 +1,8 @@
-"""One private Codex trial. Each invocation, including a failed start, spends one slot."""
+"""Run one synthetic review or judge trial in a private staging directory."""
 import json
 import os
 from pathlib import Path
 import random
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,20 +19,8 @@ misses (including shared omissions), false alarms and unnecessary work. Cite dec
 Give the better answer and why, or a tie. Accept equivalent reasoning and justified uncertainty."""
 
 
-def stage(work, case, arm, source=Path('freeze')):
-    if arm == 'linked' and case != 'finance':
-        raise ValueError('Only finance has a link variant')
-    if case == 'finance':
-        for name in ('4.md', '23.md', '29.md', '30.md', 'revision', 'unit.xml', 'checks.json', 'CONTEXT.md'):
-            if not (source / name).is_file():
-                raise FileNotFoundError(name)
-        shutil.copytree(source, work)
-        if arm == 'linked':
-            from links import linked
-            doc = work / 'CONTEXT.md'
-            doc.write_text(linked(doc.read_text()))
-    else:
-        work.mkdir()
+def stage(work, case, arm):
+    work.mkdir()
     return prepare(work, case, arm)
 
 
@@ -54,15 +41,15 @@ def compare(work, case, prompts, pair):
         other, arm, model, effort, task = json.loads((trial / 'task.json').read_text())
         if (other, model, effort) != (case, MODEL, 'low'):
             raise ValueError(f'Unmatched trial {trial}')
-        # Reconstruct the exact permitted difference against the judge's snapshot.
+        # Reconstruct the exact inputs for this variant from the public fixture.
         with tempfile.TemporaryDirectory() as temp:
             expected = Path(temp) / 'work'
-            if task != stage(expected, case, arm, work) or files(expected) != files(trial / 'work'):
+            if task != stage(expected, case, arm) or files(expected) != files(trial / 'work'):
                 raise ValueError(f'Unmatched evidence or task in {trial}')
         arms.add(arm)
         answers = [(trial / f'answer{i}').read_text() for i in range(len(prompts))]
         packets[label] = '\n\n'.join(answers).replace(str(trial.resolve() / 'work') + '/', '')
-    if arms not in ({'base', 'candidate'}, {'base', 'linked'}):
+    if arms != {'base', 'candidate'}:
         raise ValueError('Expected a baseline and a variant')
     for label, packet in packets.items():
         (work / f'{label}.txt').write_text(packet)
@@ -93,8 +80,8 @@ def execute(work, prompts, effort):
 
 
 def main(name, case, arm, *pair):
-    if arm not in ('base', 'candidate', 'linked', 'judge') or len(pair) != (2 if arm == 'judge' else 0):
-        raise ValueError('Use NAME CASE base|candidate|linked or NAME CASE judge FIRST SECOND')
+    if arm not in ('base', 'candidate', 'judge') or len(pair) != (2 if arm == 'judge' else 0):
+        raise ValueError('Use NAME CASE base|candidate or NAME CASE judge FIRST SECOND')
     os.umask(0o077)
     work = Path(name).resolve() / 'work'
     work.parent.mkdir()
