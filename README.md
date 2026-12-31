@@ -19,7 +19,7 @@ This repository currently contains:
 │   ├── development/                        # Implement and verify changes
 │   ├── review/                             # Assess decisions and tradeoffs
 │   ├── core/                               # Coordinate work and share context
-│   ├── knowledge/                          # Scout, research and curate
+│   ├── knowledge/                          # Scout, research, curate and present
 │   ├── improvement/                        # Run retrospectives
 │   └── visualisation/                      # Explore architecture
 ├── tools/AgentAwake.cs                     # File-based .NET utility
@@ -120,6 +120,7 @@ one incident.
 | [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
 | [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
 | [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
+| [knowledge](#knowledge) | `stakeholder-views` | Any role generates a specification, design or assessment that a reviewer can check |
 | [improvement](#improvement) | `evaluate-skill`, `retro` | Evaluate a skill or learn from completed work |
 | [visualisation](#visualisation) | `architecture-views` | Analysis, Development, Review and Operations inspect structure and changes |
 
@@ -289,6 +290,13 @@ collection. For example, ask `$knowledge:curate` in Codex or `/knowledge:curate`
 to check which guidance a new release affects. Curate preserves the original
 evidence and distinguishes factual errors from changes in applicability.
 See the [Curate evaluation](docs/knowledge-and-exploration/curate-evaluation.md).
+
+Use [`stakeholder-views`](plugins/knowledge/skills/stakeholder-views/SKILL.md) to generate a functional specification, a high-level design or an assurance assessment of a system as it is now. The document opens with the exceptions that matter to its reader and traces its claims to their sources. It is a view of one revision, written outside the repository unless you ask otherwise. Use `explain` to understand something step by step and `architecture-views` to explore a structure interactively.
+
+- `Use $knowledge:stakeholder-views to generate a functional specification of the refund process.`
+- `Use $knowledge:stakeholder-views to assess whether I can rely on the export to move my data.`
+
+In Copilot use `/knowledge:stakeholder-views`. Codex 0.180 lists skills by name only, so ask for this one by name there. See the [evaluation](evals/stakeholder-views/README.md).
 
 ### `core`
 
