@@ -7,10 +7,12 @@ import random
 import shutil
 import subprocess
 import sys
+import stat
 import time
 from hashlib import sha256
+from uuid import uuid4
 
-from run import ROOT, SUBJECT, JUDGE, install_market, documents
+from run import ROOT, SUBJECT, JUDGE, install_market
 
 HERE = Path(__file__).resolve().parent
 BASE = "d07ce0ad4eacc460fbf93f138e40dfadc20521fc"
@@ -95,15 +97,42 @@ def package(rows, version, trial, work):
         answer = work / label
         answer.mkdir()
         prior = Path("trials", item)
-        paths = [prior / "reply.md", *(prior / "session/tmp").rglob("*.md"), *documents(prior / "session")]
-        for i, path in enumerate(paths):
-            if path.is_symlink() or not path.resolve().is_relative_to(prior.resolve()):
-                raise ValueError("Unexpected delivery path")
-            shutil.copyfile(path, answer / f"{i}-{path.name}")
+        for name in ("reply.md", "assessment.md"):
+            (answer / name).write_text(delivery(prior / name))
 
 
-def sandbox(session, judge):
-    exe = Path(shutil.which("claude" if judge else "codex")).resolve()
+def delivery(path):
+    if not stat.S_ISREG(path.lstat().st_mode) or path.stat().st_nlink != 1:
+        raise ValueError(f"Expected a regular file at {path}")
+    content = path.read_text()
+    if not content.strip():
+        raise ValueError(f"Empty delivery at {path}")
+    return content
+
+
+def subject_command(session):
+    home = session / "home"
+    exe = Path(shutil.which("codex")).resolve()
+    rg = Path(shutil.which("rg")).resolve()
+    config = home / "config.toml"
+    settings = config.read_text().replace("/session/market", str(session / "market"))
+    access = {":minimal": "read", ":project_roots": "write", str(exe): "read",
+              str(rg): "read", str(home / "plugins"): "read", str(session / "market"): "read",
+              str(session / "tmp"): "write"}
+    rules = "".join(f'{json.dumps(k)} = "{v}"\n' for k, v in access.items())
+    config.write_text('default_permissions = "assessment"\n' + settings +
+                      '\n[permissions.assessment.filesystem]\n' + rules)
+    env = dict(HOME=str(home), CODEX_HOME=str(home), TMPDIR=str(session / "tmp"),
+               PATH=f"{exe.parent}:{rg.parent}:/usr/bin:/bin")
+    # Verify the active profile before spending a session.
+    check = 'test -r ../home/plugins/cache/ai-tools/knowledge/*/skills/assurance-assessment/SKILL.md && ' \
+            'test ! -r ../home/config.toml && test ! -r ../../../../pins.json && test -w ../tmp'
+    subprocess.run([exe, "sandbox", "--", "sh", "-ec", check], cwd=session / "work", env=env, check=True)
+    return [str(exe)], env
+
+
+def judge_command(session):
+    exe = Path(shutil.which("claude")).resolve()
     cmd = ["bwrap", "--unshare-pid", "--die-with-parent", "--clearenv", "--proc", "/proc",
            "--dev", "/dev", "--ro-bind", "/usr", "/usr", "--ro-bind", "/etc", "/etc",
            "--ro-bind", "/etc/resolv.conf", str(Path("/etc/resolv.conf").resolve()), "--tmpfs", "/tmp",
@@ -112,11 +141,8 @@ def sandbox(session, judge):
            "--setenv", "PATH", "/tools/bin:/tools/codex-path:/usr/bin:/bin"]
     for folder in ("bin", "lib", "lib64", "sbin"):
         cmd.extend(["--symlink", "usr/" + folder, "/" + folder])
-    if judge:
-        cmd.extend(["--ro-bind", str(exe), "/tools/bin/claude", "--ro-bind", str(session / "work"), "/session/work"])
-    else:
-        cmd.extend(["--ro-bind", str(exe.parents[1]), "/tools", "--setenv", "CODEX_HOME", "/session/home"])
-    return cmd
+    cmd.extend(["--ro-bind", str(exe), "/tools/bin/claude", "--ro-bind", str(session / "work"), "/session/work"])
+    return cmd, {}
 
 
 def save(ledger, rows):
@@ -132,7 +158,7 @@ def launch(variant, version):
         raise SystemExit("Outside the current stage, inspection gate or session budget")
     pins = json.loads(Path("pins.json").read_text())
     judge = variant == "judge"
-    trial = Path("trials", str(len(rows) + 1)).resolve()
+    trial = Path("trials", uuid4().hex).resolve()
     session = trial / "session"
     work, home = session / "work", session / "home"
     (session / "tmp").mkdir(parents=True)
@@ -142,6 +168,7 @@ def launch(variant, version):
         raise ValueError("Source drift")
     if judge:
         package(rows, version, trial, work)
+        cmd, env = judge_command(session)
         secret = Path(".claude/.credentials.json")
         model, effort = JUDGE, "medium"
         args = ["claude", "-p", JUDGMENT + pins["request"], "--model", model, "--effort", effort,
@@ -154,12 +181,12 @@ def launch(variant, version):
             raise ValueError("Plugin drift")
         secret = Path(".codex/auth.json")
         model, effort = SUBJECT, "low"
-        args = ["codex", "exec", "--skip-git-repo-check", "-m", model, "--effort", effort,
-                "--sandbox", "workspace-write", "-c", "sandbox_workspace_write.exclude_slash_tmp=true",
-                "--json", "-o", "/session/reply.md", pins["request"]]
+        cmd, env = subject_command(session)
+        args = ["exec", "--skip-git-repo-check", "-m", model, "--effort", effort,
+                "--json", "-o", str(trial / "raw.md"), pins["request"] +
+                "\nWrite the assessment to $TMPDIR/assessment.md."]
     credential = home / (secret if judge else Path("auth.json"))
     credential.parent.mkdir(exist_ok=True, parents=True)
-    cmd = sandbox(session, judge)
     row = dict(id=trial.name, variant=variant, version=version, status="started", model=model, effort=effort)
     rows.append(row)
     save(ledger, rows)
@@ -167,14 +194,17 @@ def launch(variant, version):
     try:
         shutil.copyfile(Path.home() / secret, credential)
         with (trial / "trace.jsonl").open("w") as out, (trial / "err.log").open("w") as err:
-            subprocess.run(cmd + args, stdin=subprocess.DEVNULL, stdout=out, stderr=err, timeout=900, check=True)
+            subprocess.run(cmd + args, cwd=work, env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err, timeout=900, check=True)
         if judge:
             result = json.loads((trial / "trace.jsonl").read_text())
             if result.get("is_error"):
                 raise ValueError("Judge failed")
             (trial / "verdict.md").write_text(result["result"])
         else:
-            (session / "reply.md").rename(trial / "reply.md")
+            for path, name in [(trial / "raw.md", "reply.md"), (session / "tmp/assessment.md", "assessment.md")]:
+                if not path.resolve().is_relative_to(trial):
+                    raise ValueError("Invalid delivery path")
+                (trial / name).write_text(delivery(path).replace(str(trial), "<trial>"))
         if not (trial / ("verdict.md" if judge else "reply.md")).read_text().strip():
             raise ValueError("Empty delivery")
         row["status"] = "complete"

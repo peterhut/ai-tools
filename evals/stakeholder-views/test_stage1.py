@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 
 import stage1
 
@@ -44,6 +43,20 @@ class StageOne(unittest.TestCase):
         self.rows[0]["status"] = "started"
         self.assertFalse(stage1.allowed(self.rows))
 
+    def test_only_regular_nonempty_deliveries(self):
+        path = Path("assessment.md")
+        with self.assertRaises(FileNotFoundError):
+            stage1.delivery(path)
+        path.touch()
+        with self.assertRaises(ValueError):
+            stage1.delivery(path)
+        path.write_text("answer")
+        link = Path("link")
+        link.symlink_to(path)
+        with self.assertRaises(ValueError):
+            stage1.delivery(link)
+        self.assertEqual(stage1.delivery(path), "answer")
+
     def test_panel(self):
         trial = Path("judge")
         work = trial / "session/work"
@@ -54,10 +67,10 @@ class StageOne(unittest.TestCase):
             prior = Path("trials", item)
             (prior / "session/tmp").mkdir(parents=True)
             (prior / "reply.md").write_text("reply")
-            (prior / "session/tmp/map.md").write_text("map")
+            (prior / "assessment.md").write_text("map")
+            (prior / "session/tmp/scratch.md").write_text("private")
             (prior / "trace.jsonl").write_text("private")
-        with patch.object(stage1, "documents", return_value=[]):
-            stage1.package(self.rows, "a", trial, work)
+        stage1.package(self.rows, "a", trial, work)
         self.assertEqual(set(json.loads((trial / "key.json").read_text())), set(map(str, range(1,19,2))))
         self.assertEqual(len(list(work.iterdir())), 9)
         self.assertEqual(len(list(work.rglob("*.md"))), 18)
