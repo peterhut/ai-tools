@@ -19,6 +19,27 @@ class Schedule(unittest.TestCase):
             self.assertFalse(permit(self.rows, row))
             row["status"] = "complete"
 
+    def test_stale_inspection_cannot_advance_an_unfinished_pilot(self):
+        for case in ("map", "a", "breadth"):
+            Path("inspected-" + case).touch()
+        self.attempt("discovery", "map", "entries", "names", expected=False)
+        self.attempt("transfer", "a", "released")
+        for status in ("started", "failed"):
+            self.rows[0]["status"] = status
+            self.attempt("transfer", "b", "released", expected=False)
+            self.attempt("transfer", "a", "focused", expected=False)
+        self.attempt("breadth", "breadth", "matrix", expected=False)
+
+    def test_terra_attempts_cost_budget_without_joining_the_comparison(self):
+        self.rows = [dict(group="transfer", case="a", variant="released", mode="1",
+                          model="gpt-6.1-terra", status=status) for status in ("failed", "complete")]
+        Path("inspected-a").touch()
+        self.attempt("transfer", "a", "focused", expected=False)
+        self.attempt("transfer", "a", "released")
+        self.attempt("transfer", "a", "focused")
+        self.rows += [dict(self.rows[0]) for _ in range(10)]
+        self.attempt("transfer", "b", "released", expected=False)
+
     def test_discovery(self):
         for case in ("map", "use", "review", "investigate", "refine"):
             self.attempt("discovery", case, "released", "names")

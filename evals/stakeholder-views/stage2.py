@@ -8,7 +8,7 @@ import random
 import sys
 from uuid import uuid4
 
-from stage1 import JUDGMENT, delivery, digest, execute, save
+from stage1 import JUDGE, JUDGMENT, delivery, digest, execute, save
 
 QUESTIONS = {
     "map": "Give me an assurance map of this repository.",
@@ -18,6 +18,9 @@ QUESTIONS = {
     "investigate": "Our service starts with an unknown region and then sends events there. Find out why.",
 }
 LIMITS = {"discovery": 18, "transfer": 14, "breadth": 8}
+# Discovery ran on Codex. Transfer and breadth moved to this assessor, so earlier Terra attempts there
+# count against the budget but never enter the matched comparison.
+ASSESSOR = JUDGE
 LEDGER = Path("ledger.json")
 
 
@@ -41,15 +44,22 @@ def permit(rows, row):
     group_rows = [r for r in rows if r["group"] == group]
     if len(rows) >= 40 or len(group_rows) >= LIMITS[group]:
         return False
+    if group != "discovery":
+        group_rows = [r for r in group_rows if r.get("model", ASSESSOR) == ASSESSOR]
     if any((r["case"], r["variant"], r["mode"]) == (case, variant, mode) for r in group_rows):
         return False
     done = [r for r in group_rows if r["status"] == "complete"]
+
+    def inspected(name, candidate, pilot_mode):
+        return Path("inspected-" + name).is_file() and any(
+            (r["case"], r["variant"], r["mode"]) == (name, candidate, pilot_mode) for r in done)
+
     if group == "discovery":
         if case not in QUESTIONS or variant not in ("released", "entries"):
             return False
         if mode == "names" and variant == "released":
             return True
-        if not Path("inspected-" + case).is_file():
+        if not inspected(case, "released", "names"):
             return False
         if mode.startswith("control-"):
             return (mode in ("control-names", "control-descriptions") and
@@ -61,8 +71,8 @@ def permit(rows, row):
         return False
     variants = ("released", "focused", "entries") if transfer else ("focused", "entries", "matrix")
     if mode == "1" and variant == variants[0]:
-        return case != "b" or Path("inspected-a").exists()
-    if not Path("inspected-" + case).is_file():
+        return case != "b" or inspected("a", "released", "1")
+    if not inspected(case, variants[0], "1"):
         return False
     if variant == "judge":
         return mode in (("1",) if transfer else ("1", "2")) and sum(
@@ -77,7 +87,7 @@ def permit(rows, row):
 
 def panel(rows, case, trial, work):
     ids = [r["id"] for r in rows if r["case"] == case and r["variant"] != "judge"
-           and r["status"] == "complete"]
+           and r["status"] == "complete" and r["model"] == ASSESSOR]
     random.SystemRandom().shuffle(ids)
     (trial / "key.json").write_text(json.dumps(ids))
     for label, item in zip("ABCDEF", ids, strict=True):
@@ -101,7 +111,8 @@ def launch(group, case, variant, mode):
         if mode.endswith("descriptions"):
             flags += ["--disable", "omit_skill_descriptions"]
     if not discovery or mode.startswith("control-"):
-        pins["request"] = "Use $knowledge:assurance-assessment. " + pins["request"]
+        skill = "$knowledge:assurance-assessment" if discovery else "the knowledge:assurance-assessment skill"
+        pins["request"] = f"Use {skill}. " + pins["request"]
 
     def persist():
         with locked():
@@ -118,7 +129,7 @@ def launch(group, case, variant, mode):
     if not permit(rows, row):
         raise SystemExit("Outside schedule or budget")
     execute(row, trial, pins, persist, lambda work: panel(rows, case, trial, work),
-            discovery=discovery, flags=flags)
+            discovery=discovery, flags=flags, claude=not discovery)
 
 
 if __name__ == "__main__":

@@ -19,6 +19,7 @@ BASE = "d07ce0ad4eacc460fbf93f138e40dfadc20521fc"
 SKILL = Path("knowledge/skills/assurance-assessment/SKILL.md")
 VARIANTS = ("released", "focused", "commitment")
 VERSIONS = ("a", "b")
+CLAUDE_TOOLS = "Bash,Read,Write,Edit,Grep,Glob,Skill"
 CELLS = {(v, s) for v in VARIANTS for s in VERSIONS}
 JUDGMENT = """First establish independently from source/ what the owner can rely on.
 Assess each of the nine anonymous answers against the sources. Check every decision-changing
@@ -131,7 +132,7 @@ def subject_command(session):
     return [str(exe)], env
 
 
-def judge_command(session):
+def judge_command(session, *, writable=False):
     exe = Path(shutil.which("claude")).resolve()
     cmd = ["bwrap", "--unshare-pid", "--die-with-parent", "--clearenv", "--proc", "/proc",
            "--dev", "/dev", "--ro-bind", "/usr", "/usr", "--ro-bind", "/etc", "/etc",
@@ -141,8 +142,31 @@ def judge_command(session):
            "--setenv", "PATH", "/tools/bin:/tools/codex-path:/usr/bin:/bin"]
     for folder in ("bin", "lib", "lib64", "sbin"):
         cmd.extend(["--symlink", "usr/" + folder, "/" + folder])
-    cmd.extend(["--ro-bind", str(exe), "/tools/bin/claude", "--ro-bind", str(session / "work"), "/session/work"])
+    cmd.extend(["--ro-bind", str(exe), "/tools/bin/claude"])
+    if not writable:
+        cmd.extend(["--ro-bind", str(session / "work"), "/session/work"])
     return cmd, {}
+
+
+def claude_command(session):
+    """Claude assessor in the judge's sandbox, with a writable checkout and the pinned plugins read-only."""
+    cmd, env = judge_command(session, writable=True)
+    args = ["claude", "--tools", CLAUDE_TOOLS, "--allowedTools", CLAUDE_TOOLS, "--add-dir", "/session/tmp",
+            "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence",
+            "--output-format", "stream-json", "--verbose"]
+    for folder in sorted((session / "home/plugins/cache/ai-tools").glob("*/*")):
+        target = "/plugins/" + folder.parent.name
+        cmd.extend(["--ro-bind", str(folder), target])
+        args.extend(["--plugin-dir", target])
+    return cmd, env, args
+
+
+def final_reply(trace):
+    """The last result event of a Claude stream."""
+    result = [e for e in map(json.loads, trace.read_text().splitlines()) if e["type"] == "result"][-1]
+    if result.get("is_error"):
+        raise ValueError("Assessor failed")
+    return result["result"]
 
 
 def save(ledger, rows):
@@ -164,7 +188,7 @@ def launch(variant, version):
             lambda work: package(rows[:-1], version, trial, work))
 
 
-def execute(row, trial, pins, persist, panel, *, discovery=False, flags=()):
+def execute(row, trial, pins, persist, panel, *, discovery=False, flags=(), claude=False):
     variant, version = row["variant"], row["version"]
     judge = variant == "judge"
     session = trial / "session"
@@ -187,13 +211,18 @@ def execute(row, trial, pins, persist, panel, *, discovery=False, flags=()):
         shutil.copytree(Path("markets", variant), session / "market")
         if digest(home / "plugins/cache/ai-tools") != pins["plugins"][variant]:
             raise ValueError("Plugin drift")
-        secret = Path(".codex/auth.json")
-        model, effort = SUBJECT, "low"
-        cmd, env = subject_command(session)
-        args = ["exec", *flags, "--skip-git-repo-check", "-m", model, "--effort", effort,
-                "--json", "-o", str(trial / "raw.md"), pins["request"] +
-                ("" if discovery else "\nWrite the assessment to $TMPDIR/assessment.md.")]
-    credential = home / (secret if judge else Path("auth.json"))
+        prompt = pins["request"] + ("" if discovery else "\nWrite the assessment to $TMPDIR/assessment.md.")
+        effort = "low"
+        if claude:
+            secret, model = Path(".claude/.credentials.json"), JUDGE
+            cmd, env, args = claude_command(session)
+            args[1:1] = ["-p", prompt, "--model", model, "--effort", effort]
+        else:
+            secret, model = Path(".codex/auth.json"), SUBJECT
+            cmd, env = subject_command(session)
+            args = ["exec", *flags, "--skip-git-repo-check", "-m", model, "--effort", effort,
+                    "--json", "-o", str(trial / "raw.md"), prompt]
+    credential = home / (secret if judge or claude else Path("auth.json"))
     credential.parent.mkdir(exist_ok=True, parents=True)
     row.update(status="started", model=model, effort=effort)
     persist()
@@ -208,6 +237,8 @@ def execute(row, trial, pins, persist, panel, *, discovery=False, flags=()):
                 raise ValueError("Judge failed")
             (trial / "verdict.md").write_text(result["result"])
         else:
+            if claude:
+                (trial / "raw.md").write_text(final_reply(trial / "trace.jsonl"))
             files = [(trial / "raw.md", "reply.md")]
             if not discovery:
                 files.append((session / "tmp/assessment.md", "assessment.md"))
