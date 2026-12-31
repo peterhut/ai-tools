@@ -1,0 +1,4 @@
+interface:
+  display_name: "High-level design"
+  short_description: "Document an existing design so engineers can review it"
+  default_prompt: "Use $knowledge:high-level-design to generate a high-level design of this service."

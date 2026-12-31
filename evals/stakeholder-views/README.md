@@ -1,0 +1,104 @@
+# Stakeholder views evaluation
+
+[Issue #113](https://github.com/peterhut/ai-tools/issues/113) asked whether someone can request a familiar deliverable and get a document they can review and trace, without knowing skill names. Run on 31 December 2026, in two rounds. Round 1 tested one skill called `stakeholder-views` at [9ae0529](https://github.com/peterhut/ai-tools/tree/9ae0529/plugins/knowledge/skills/stakeholder-views). Round 2 tested its split into three.
+
+## Decisions
+
+| Question | Decision | Evidence |
+| --- | --- | --- |
+| Is the skill better than today's skills? | Yes, for all three documents, on the round 1 text | Blind judges ranked the light version first each time. The later changes to the design template, descriptions and boundary step were not judged. Today's skills left out the revision and most sources. |
+| How prescriptive should viewpoints be? | Light: a question and what must not be missed | Both versions gave identical sections across two capabilities. The [prescriptive version](prescriptive/viewpoints.md) made the three documents 44% longer and mislabelled known limits as undocumented. |
+| Can people find it without its name? | Yes, after splitting it into `functional-specification`, `high-level-design` and `assurance-assessment` | Codex 0.180 lists skills by name only by default. "Generate a functional specification" did not reach `stakeholder-views`. After the split, natural requests reached the right skill in 13 of 13 trials. |
+| Does following the user into their next activity catch what the documents missed? | No. Removed from the shared guide. | See [the boundary step](#the-boundary-step). |
+| Should `architecture-views` change? | No | Exploration requests still went to it. The design document used its bundled guidance without the explorer. |
+
+## Method in round 1
+
+Subjects ran on gpt-6.1-terra at low effort through Codex CLI 0.180.0, with all seven plugins installed in a fresh profile. Judges ran on claude-sonnet-5-6 at medium effort with read-only file access. They saw anonymous answers in random order and checked the sources themselves. Expected findings were written before the trials and kept from subjects and judges.
+
+- **Variants.** Plugins at `5d1e9af`, the light skill, and the same skill with prescriptive viewpoints. Requests were plain sentences without skill names or format hints.
+- **Subjects.** One capability of a private application for all three documents and a second for consistency. A [synthetic package](fixture.py) covers a policy change. Private details are left out here.
+- **Budget.** 36 of 36 agreed sessions, including one invalid pilot. Round 2 added 19 subject sessions and no judges. The [ledger](trials.csv) lists each one. No model graded its own family.
+
+After the first pilot, the document comparisons ran with `--disable omit_skill_descriptions`, so they assume a host that shows descriptions. The last session, `names-spec`, repeated the failed pilot request with names only against a throwaway split into three skills, and reached the right one. The runner cannot rebuild that variant. The exact pilot request was not repeated on the final text.
+
+## What round 1 showed
+
+| Case | Result |
+| --- | --- |
+| Functional specification, design, assessment | Light first in all three. Prescriptive second, second and third. Today's skills third, third and second. |
+| Consistent structure | Light and prescriptive used the template's sections, in order, in all ten documents. Today's skills used a different structure each time. |
+| Functional and design documents agree | Close, with light slightly more reliable. The prescriptive pair disagreed about whether test results applied. For an architect the judge preferred the prescriptive design, for its sequence diagram and alternatives. |
+| Partial policy change | Light and today's skills both kept the unchanged rules after clauses moved. Both found the endpoint that is ignored rather than rejected, the clause nobody implemented and the retention period nobody owns. Light also reported what the tests cover and that the CI result was stale. It missed that an old guide still says applications can set the endpoint. |
+| HVE Core-style matrix | Best line-by-line trace. Its 80% coverage counted a rule the code breaks. |
+| Tests from another revision | Light and today's skills both noticed that the code had changed since the tests ran. A fresh reader of the light assessment said to have them rerun. A reader of today's answer advised only a trial restore and a comparison. |
+| Tests from a different commit with identical content | A reader of the light assessment could tell that the results still applied. A reader of today's answer could not. |
+| Explain and explore requests | Still went to `explain` and `architecture-views`. |
+
+The three documents took 309 seconds in the light version, 436 in the prescriptive one and 143 with today's skills.
+
+**Every version missed the most serious exception.** Two of the five judges who read that capability found that data restored by the assessed capability could later be duplicated by a different, ordinary operation. No document followed the capability into what its user does next. Round 2 looked into this.
+
+The owner read the prescriptive and light designs without knowing which was which. They preferred the prescriptive one until its tables took over, from data ownership on. The design template now asks for a parts diagram, a sequence diagram and tables only where readers compare the same facts, then short prose. The viewpoints stay light.
+
+Two defects were corrected after stage 1: citing a test for a case it did not exercise, and links that open only on the author's machine. Stage 2 used the corrected skill.
+
+## Round 2
+
+All trials used Codex's default list of names.
+
+### Discovery and interference
+
+| Request | Skill reached |
+| --- | --- |
+| "I need a functional specification for…", "Write up how … behaves today, as a functional spec" | `functional-specification` |
+| "Generate an HLD of…", "Document the high-level design of…" | `high-level-design` |
+| "Is it safe to rely on…", "Give me an assurance assessment of…", "Can I depend on…" | `assurance-assessment` |
+| "Explain how … works" | `explain` |
+| "Design how we could let customers pause until a chosen date" | `codebase-design` |
+| "Help me work out the requirements" | `refine` |
+| "Is the design … worth its complexity?" | `review`. We expected `architecture-review` and did not compare today's plugins. |
+| "Show me how this application is structured" | None. Today's plugins gave the same result. |
+
+None of the three skills took a neighbouring request. One trial per neighbour.
+
+### The boundary step
+
+During evaluation the shared guide asked the agent to follow the using system, the person or system the subject serves, into its next ordinary activity. We compared three versions of the guide.
+
+| Case | No step | First wording, a closing check | Revised, part of gathering evidence |
+| --- | --- | --- | --- |
+| Synthetic [billing package](fixture.py): resuming a subscription charges for the paused months | Found in all three documents | Found in all three | Not run |
+| Private application: later ordinary use duplicates restored data | Missed in all three (round 1 text) | Missed in all three | **Missed in all three** |
+| Private application, a capability without a known problem | Not run | Not run | Followed later use, no false alarm |
+
+The billing package is too small to tell the versions apart, because the later activity is in plain sight. In the larger application, designs written with either wording followed the user into reporting, which is harmless. None of the agents with the revised step opened the code of the later activity that causes the harm. They named one next activity and stopped. The only visible gain was one sentence in the assessment, saying that its evidence does not cover that later activity.
+
+We removed the step from the shared guide. The comparisons did not justify making every document follow a later activity. [#115](https://github.com/peterhut/ai-tools/issues/115) asks whether tracing shared state would improve an assurance assessment. We have not tested that alternative.
+
+Two of five judges found the problem while checking documents against the code. They ran on another model at higher effort, so this does not show what independence alone adds.
+
+## Limits
+
+- One run per comparison. Round 2 was read against findings written beforehand, by the author of the skills, without a blind judge. This shows direction, not reliability.
+- Judges found errors or material omissions in every document, including the preferred ones. Treat a generated view as something to check.
+- Trials could not write to `/tmp`, so the architecture explorer never rendered. The trials show where the requests went and nothing about the explorer.
+- Maintenance cost was not measured. The skills add a guide, thirteen viewpoints and two bundled references to keep in sync.
+- Skill use was not tested on Copilot or Claude Code.
+- Review effort and navigation need a person. One owner read two designs.
+
+## Replay
+
+Work in an empty private directory with the Codex and Claude logins of the person whose allowance is used. `cases.json` maps each case to `source`, `prompt` and `reader`, with optional `facts`, `question`, `prior` and `also`. Put each source repository under `sources/`.
+
+```sh
+e="$repo/evals/stakeholder-views"
+python3 "$e/fixture.py" sources
+for v in today light prescriptive; do python3 "$e/run.py" install "$v"; done
+for v in today light prescriptive; do python3 "$e/run.py" subject "spec-$v" "$v" spec; done
+python3 "$e/run.py" judge j-spec spec spec-today spec-light spec-prescriptive
+```
+
+These commands test the current skills without the boundary step. Set `NAMES_ONLY=1` to keep Codex's default list. For historical comparisons, check out the whole repository at `9ae0529` for round 1 or `0f6ca0115374686a2d1f414eebabd2a29300c74b` for the final round 2 runner with the `no-next` control. The trial ledger describes the original runs.
+
+Check in the trace that the skill was read before judging an answer. The runner does not enforce a budget.

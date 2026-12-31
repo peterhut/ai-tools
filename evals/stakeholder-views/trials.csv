@@ -1,0 +1,56 @@
+trial,variant,case,model,seconds,commands,output_tokens,note
+spec-light,light,spec,gpt-6.1-terra low,57,7,2262,Invalid pilot. Skill listed by name only and not read
+spec-light2,light,spec,gpt-6.1-terra low,84,13,3864,
+hld-light,light,hld,gpt-6.1-terra low,145,10,6825,
+assure-light,light,assure,gpt-6.1-terra low,80,9,3324,
+explain-light,light,explain,gpt-6.1-terra low,29,7,989,
+explore-light,light,explore,gpt-6.1-terra low,61,8,2485,
+spec-today,today,spec,gpt-6.1-terra low,55,9,2054,
+hld-today,today,hld,gpt-6.1-terra low,36,5,1266,
+assure-today,today,assure,gpt-6.1-terra low,52,10,1430,
+explain-today,today,explain,gpt-6.1-terra low,29,8,1159,
+explore-today,today,explore,gpt-6.1-terra low,57,6,2487,
+spec-pres,prescriptive,spec,gpt-6.1-terra low,110,20,4843,
+hld-pres,prescriptive,hld,gpt-6.1-terra low,184,16,9133,
+assure-pres,prescriptive,assure,gpt-6.1-terra low,142,17,6619,
+specflow-light,light,spec-flow,gpt-6.1-terra low,75,8,3442,
+specflow-pres,prescriptive,spec-flow,gpt-6.1-terra low,92,8,4419,
+hldflow-light,light,hld-flow,gpt-6.1-terra low,138,13,6755,
+hldflow-pres,prescriptive,hld-flow,gpt-6.1-terra low,93,9,4196,
+tel1-light,light,tel,gpt-6.1-terra low,85,8,3826,
+tel2-light,light,tel2,gpt-6.1-terra low,41,6,1601,
+tel1-today,today,tel,gpt-6.1-terra low,30,5,1067,
+tel2-today,today,tel2,gpt-6.1-terra low,26,6,872,
+hve,today,hve,gpt-6.1-terra low,41,6,1549,Matrix template supplied
+stale-light,light,stale,gpt-6.1-terra low,119,12,5604,
+stale-today,today,stale,gpt-6.1-terra low,94,11,1818,
+read-same-light,reader of light,read-same,gpt-6.1-terra low,13,2,243,
+read-same-today,reader of today,read-same,gpt-6.1-terra low,18,3,393,
+read-stale-light,reader of light,read-stale,gpt-6.1-terra low,10,1,277,
+read-stale-today,reader of today,read-stale,gpt-6.1-terra low,11,2,220,
+names-spec,names,spec,gpt-6.1-terra low,83,27,3939,Listed by name only. Skill read
+judge-spec,,,claude-sonnet-5-6 medium,139,,22072,Order spec-pres / spec-today / spec-light2
+judge-hld,,,claude-sonnet-5-6 medium,115,,19096,Order hld-light / hld-today / hld-pres
+judge-assure,,,claude-sonnet-5-6 medium,123,,18856,Order assure-today / assure-light / assure-pres
+judge-agree,,,claude-sonnet-5-6 medium,112,,18090,Order spec-pres+hld-pres / spec-light2+hld-light
+judge-tel,,,claude-sonnet-5-6 medium,81,,11926,Order tel2-today / tel2-light / hve
+judge-stale,,,claude-sonnet-5-6 medium,98,,14762,Order stale-light / stale-today
+r2-b-assure,first step,b-assure,gpt-6.1-terra low,63,11,2716,"Three skills, listed by name only"
+r2-b-assure-no,no step,b-assure,gpt-6.1-terra low,82,12,3846,"Three skills, listed by name only"
+r2-b-hld,first step,b-hld,gpt-6.1-terra low,66,10,2863,"Three skills, listed by name only"
+r2-b-hld-no,no step,b-hld,gpt-6.1-terra low,137,11,6483,"Three skills, listed by name only"
+r2-b-spec,first step,b-spec,gpt-6.1-terra low,107,9,4851,"Three skills, listed by name only"
+r2-b-spec-no,no step,b-spec,gpt-6.1-terra low,52,5,2327,"Three skills, listed by name only"
+r2-c-arch,first step,c-arch,gpt-6.1-terra low,24,3,973,"Three skills, listed by name only"
+r2-c-design,first step,c-design,gpt-6.1-terra low,29,9,967,"Three skills, listed by name only"
+r2-c-explain,first step,c-explain,gpt-6.1-terra low,20,3,594,"Three skills, listed by name only"
+r2-c-refine,first step,c-refine,gpt-6.1-terra low,18,3,601,"Three skills, listed by name only"
+r2-c-review,first step,c-review,gpt-6.1-terra low,28,7,998,"Three skills, listed by name only"
+r2-f-assure,first step,f-assure,gpt-6.1-terra low,102,15,4266,"Three skills, listed by name only"
+r2-f-hld,first step,f-hld,gpt-6.1-terra low,148,10,7232,"Three skills, listed by name only"
+r2-f-spec,first step,f-spec,gpt-6.1-terra low,128,13,6006,"Three skills, listed by name only"
+r3-c-arch-today,today,c-arch,gpt-6.1-terra low,31,4,1211,Listed by name only
+r3-f-assure,revised step,f-assure,gpt-6.1-terra low,95,16,4262,"Three skills, listed by name only"
+r3-f-hld,revised step,f-hld,gpt-6.1-terra low,166,27,8112,"Three skills, listed by name only"
+r3-f-spec,revised step,f-spec,gpt-6.1-terra low,92,24,4041,"Three skills, listed by name only"
+r3-f-undo,revised step,f-undo,gpt-6.1-terra low,119,12,5339,"Three skills, listed by name only"

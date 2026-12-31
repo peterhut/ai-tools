@@ -31,6 +31,12 @@ A test that generates new evidence by observing what happens under specified con
 **Knowledge capture**:
 Preserving a potentially reusable finding with its evidence, scope and remaining uncertainty. A captured finding can be useful before anyone accepts it as guidance.
 
+**View**:
+A presentation of the parts of a subject that matter to one stakeholder's concern, generated from evidence at a stated revision. The sources it cites stay authoritative.
+
+**Viewpoint**:
+A reusable question that describes how to construct a view and what its reader must not miss.
+
 **Knowledge curation**:
 The judgment of whether and how to preserve, correct or retire knowledge in light of its evidence and scope.
 

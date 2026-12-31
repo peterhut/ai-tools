@@ -19,7 +19,7 @@ This repository currently contains:
 │   ├── development/                        # Implement and verify changes
 │   ├── review/                             # Assess decisions and tradeoffs
 │   ├── core/                               # Coordinate work and share context
-│   ├── knowledge/                          # Scout, research and curate
+│   ├── knowledge/                          # Scout, research, curate and present
 │   ├── improvement/                        # Run retrospectives
 │   └── visualisation/                      # Explore architecture
 ├── tools/AgentAwake.cs                     # File-based .NET utility
@@ -120,6 +120,7 @@ one incident.
 | [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
 | [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
 | [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
+| [knowledge](#knowledge) | `functional-specification`, `high-level-design`, `assurance-assessment` | Any role generates a document that a reviewer can check |
 | [improvement](#improvement) | `evaluate-skill`, `retro` | Evaluate a skill or learn from completed work |
 | [visualisation](#visualisation) | `architecture-views` | Analysis, Development, Review and Operations inspect structure and changes |
 
@@ -289,6 +290,19 @@ collection. For example, ask `$knowledge:curate` in Codex or `/knowledge:curate`
 to check which guidance a new release affects. Curate preserves the original
 evidence and distinguishes factual errors from changes in applicability.
 See the [Curate evaluation](docs/knowledge-and-exploration/curate-evaluation.md).
+
+Three skills generate a document about a system as it is now, for a reader who has to judge it.
+
+| Ask for | Skill |
+| --- | --- |
+| What it does, for a product owner | [`functional-specification`](plugins/knowledge/skills/functional-specification/SKILL.md) |
+| How it is built and why, for engineers and architects | [`high-level-design`](plugins/knowledge/skills/high-level-design/SKILL.md) |
+| Whether you can rely on it for a stated use | [`assurance-assessment`](plugins/knowledge/skills/assurance-assessment/SKILL.md) |
+
+- `Generate an HLD of the import service.`
+- `Is it safe to rely on the export to move my data?`
+
+Each document opens with the exceptions that matter and traces its claims to sources at one revision. It can miss things, so have a consequential one checked. The skills share a [guide](plugins/knowledge/references/stakeholder-views/guide.md) and [viewpoints](plugins/knowledge/references/stakeholder-views/viewpoints.md). Use `explain` to understand something step by step, `architecture-views` to explore a structure and `design` to work out a new approach. See the [evaluation](evals/stakeholder-views/README.md).
 
 ### `core`
 

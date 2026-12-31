@@ -30,6 +30,9 @@ def bundles():
     yield ("development/skills/codebase-design/SKILL.md",
            "development/explicit-skills/codebase-design/SKILL.md")
     yield "review/skills/code-review", "development/references/review/code-review"
+    for file in ("dimensions.md", "discovery.md"):
+        yield (f"visualisation/skills/architecture-views/references/{file}",
+               f"knowledge/references/visualisation/architecture-views/{file}")
 
 
 def check_retro(role):
