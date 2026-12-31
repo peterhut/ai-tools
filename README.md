@@ -297,7 +297,7 @@ Three skills generate a document about a system as it is now, for a reader who h
 | --- | --- |
 | What it does, for a product owner | [`functional-specification`](plugins/knowledge/skills/functional-specification/SKILL.md) |
 | How it is built and why, for engineers and architects | [`high-level-design`](plugins/knowledge/skills/high-level-design/SKILL.md) |
-| Whether you can rely on it for a stated use | [`assurance-assessment`](plugins/knowledge/skills/assurance-assessment/SKILL.md) |
+| What you can rely on, delegate or change, for a repository or one stated use | [`assurance-assessment`](plugins/knowledge/skills/assurance-assessment/SKILL.md) |
 
 - `Generate an HLD of the import service.`
 - `Is it safe to rely on the export to move my data?`
