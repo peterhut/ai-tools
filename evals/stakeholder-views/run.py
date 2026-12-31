@@ -1,6 +1,7 @@
 """Install plugin variants, run one Codex subject or one Sonnet judge per call, in a private directory.
 
-  run.py install VARIANT                today, light or prescriptive
+  run.py install VARIANT                today, light, prescriptive or no-next (light without the
+                                        guide's step past the boundary)
   run.py subject NAME VARIANT CASE [PRIOR]
                                         CASE comes from cases.json. PRIOR commits what that
                                         trial delivered at the case's "prior" path. Set NAMES_ONLY=1 to keep
@@ -21,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "5d1e9af"
 SUBJECT, JUDGE = "gpt-6.1-terra", "claude-sonnet-5-6"
 PLUGINS = ("analysis", "development", "review", "core", "knowledge", "improvement", "visualisation")
+GUIDANCE = "plugins/knowledge/references/stakeholder-views"
 QUESTION = """Judge anonymous answers to one request. The repository they describe is in source/, with GitHub
 records in source/records/. Each answer is a folder with a reply and any files it delivered.
 Check the sources yourself before comparing. For each answer list, with evidence:
@@ -50,7 +52,14 @@ def install(variant):
         shutil.copytree(ROOT / ".agents", market / ".agents")
     if variant == "prescriptive":
         shutil.copyfile(Path(__file__).parent / "prescriptive/viewpoints.md",
-                        market / "plugins/knowledge/skills/stakeholder-views/references/viewpoints.md")
+                        market / GUIDANCE / "viewpoints.md")
+    if variant == "no-next":
+        guide = market / GUIDANCE / "guide.md"
+        lines = guide.read_text().splitlines(keepends=True)
+        kept = [line for line in lines if not line.startswith("**Follow the using system past the boundary.**")]
+        if len(kept) != len(lines) - 1:
+            sys.exit("Expected one step past the boundary")
+        guide.write_text("".join(kept))
     codex(home, "plugin", "marketplace", "add", str(market))
     for plugin in PLUGINS:
         codex(home, "plugin", "add", f"{plugin}@ai-tools")

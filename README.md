@@ -120,7 +120,7 @@ one incident.
 | [knowledge](#knowledge) | `scout` | Analysis and Operations spot changes worth investigating |
 | [knowledge](#knowledge) | `research` | Any role weighs evidence for a decision |
 | [knowledge](#knowledge) | `curate` | Any role maintains guidance for the next reader |
-| [knowledge](#knowledge) | `stakeholder-views` | Any role generates a specification, design or assessment that a reviewer can check |
+| [knowledge](#knowledge) | `functional-specification`, `high-level-design`, `assurance-assessment` | Any role generates a document that a reviewer can check |
 | [improvement](#improvement) | `evaluate-skill`, `retro` | Evaluate a skill or learn from completed work |
 | [visualisation](#visualisation) | `architecture-views` | Analysis, Development, Review and Operations inspect structure and changes |
 
@@ -291,12 +291,18 @@ to check which guidance a new release affects. Curate preserves the original
 evidence and distinguishes factual errors from changes in applicability.
 See the [Curate evaluation](docs/knowledge-and-exploration/curate-evaluation.md).
 
-Use [`stakeholder-views`](plugins/knowledge/skills/stakeholder-views/SKILL.md) to generate a functional specification, a high-level design or an assurance assessment of a system as it is now. The document opens with the exceptions that matter to its reader and traces its claims to their sources. It is a view of one revision, written outside the repository unless you ask otherwise. Use `explain` to understand something step by step and `architecture-views` to explore a structure interactively.
+Three skills generate a document about a system as it is now, for a reader who has to judge it.
 
-- `Use $knowledge:stakeholder-views to generate a functional specification of the refund process.`
-- `Use $knowledge:stakeholder-views to assess whether I can rely on the export to move my data.`
+| Ask for | Skill |
+| --- | --- |
+| What it does, for a product owner | [`functional-specification`](plugins/knowledge/skills/functional-specification/SKILL.md) |
+| How it is built and why, for engineers and architects | [`high-level-design`](plugins/knowledge/skills/high-level-design/SKILL.md) |
+| Whether you can rely on it for a stated use | [`assurance-assessment`](plugins/knowledge/skills/assurance-assessment/SKILL.md) |
 
-In Copilot use `/knowledge:stakeholder-views`. Codex 0.180 lists skills by name only, so ask for this one by name there. See the [evaluation](evals/stakeholder-views/README.md).
+- `Generate an HLD of the import service.`
+- `Is it safe to rely on the export to move my data?`
+
+Each document opens with the exceptions that matter and traces its claims to sources at one revision. It can miss things, so have a consequential one checked. The skills share a [guide](plugins/knowledge/references/stakeholder-views/guide.md) and [viewpoints](plugins/knowledge/references/stakeholder-views/viewpoints.md). Use `explain` to understand something step by step, `architecture-views` to explore a structure and `design` to work out a new approach. See the [evaluation](evals/stakeholder-views/README.md).
 
 ### `core`
 

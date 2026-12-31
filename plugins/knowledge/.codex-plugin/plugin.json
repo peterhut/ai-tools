@@ -20,7 +20,7 @@
     "defaultPrompt": [
       "Use $knowledge:research to check whether the evidence supports switching.",
       "Use $knowledge:curate to review this finding against our existing guidance.",
-      "Use $knowledge:stakeholder-views to generate a high-level design of this service."
+      "Use $knowledge:high-level-design to generate a high-level design of this service."
     ],
     "websiteURL": "https://github.com/peterhut/ai-tools"
   }

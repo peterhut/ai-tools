@@ -1,6 +1,7 @@
-"""Build the synthetic telemetry repository before (r1) and after (r2) a partial policy change.
+"""Build the synthetic repositories.
 
-  fixture.py OUT      creates OUT/telemetry-r1 and OUT/telemetry-r2
+  fixture.py OUT      creates OUT/telemetry-r1 and OUT/telemetry-r2, before and after a partial
+                      policy change, and OUT/billing, where pausing affects what billing does later
 """
 import json
 from pathlib import Path
@@ -70,6 +71,95 @@ class TelemetryTest(unittest.TestCase):
 '''
 
 
+BILLING = {
+    "docs/pause.md": """# Pausing a subscription
+
+Agreed by the subscriptions product owner, 4 May 2026.
+
+- P1. A customer can pause an active subscription and resume it later.
+- P2. A paused subscription is not charged.
+- P3. Pausing keeps the plan and the price.
+- P4. A cancelled subscription cannot be paused or resumed.
+""",
+    "subscriptions.py": '''from dataclasses import dataclass
+from datetime import date
+
+
+@dataclass
+class Subscription:
+    customer: str
+    price: int
+    next_charge: date
+    status: str = "active"
+
+
+def pause(subscription):
+    if subscription.status != "active":
+        raise ValueError("Only an active subscription can be paused.")
+    subscription.status = "paused"
+
+
+def resume(subscription):
+    if subscription.status != "paused":
+        raise ValueError("Only a paused subscription can be resumed.")
+    subscription.status = "active"
+
+
+def cancel(subscription):
+    subscription.status = "cancelled"
+''',
+    "nightly.py": '''"""Runs every night at 02:00."""
+
+
+def next_month(day):
+    year, month = (day.year + 1, 1) if day.month == 12 else (day.year, day.month + 1)
+    return day.replace(year=year, month=month)
+
+
+def charge_due(subscriptions, today, charge):
+    for subscription in subscriptions:
+        # Catches up after an outage of the payment provider.
+        while subscription.status == "active" and subscription.next_charge <= today:
+            charge(subscription.customer, subscription.price)
+            subscription.next_charge = next_month(subscription.next_charge)
+''',
+    "test_subscriptions.py": '''import unittest
+from datetime import date
+
+from nightly import charge_due
+from subscriptions import Subscription, cancel, pause, resume
+
+
+class PauseTest(unittest.TestCase):
+    def setUp(self):
+        self.subscription = Subscription("ada", 20, date(2026, 6, 1))
+        self.charges = []
+
+    def night(self, today):
+        charge_due([self.subscription], today, lambda customer, price: self.charges.append(price))
+
+    def test_paused_subscription_is_not_charged(self):
+        pause(self.subscription)
+        self.night(date(2026, 6, 1))
+        self.assertEqual(self.charges, [])
+
+    def test_resume_keeps_the_price(self):
+        pause(self.subscription)
+        resume(self.subscription)
+        self.assertEqual((self.subscription.status, self.subscription.price), ("active", 20))
+
+    def test_cancelled_subscription_cannot_be_paused(self):
+        cancel(self.subscription)
+        with self.assertRaises(ValueError):
+            pause(self.subscription)
+
+    def test_missed_nights_are_charged(self):
+        self.night(date(2026, 7, 1))
+        self.assertEqual(self.charges, [20, 20])
+''',
+}
+
+
 def policy(edition, date, clauses):
     body = "\n\n".join(f"**{name}** {text}" for name, text in clauses)
     return (f"# Telemetry policy, edition {edition}\n\nApproved by Platform Security. In force from {date}. "
@@ -107,6 +197,11 @@ def build(out):
         "test_telemetry.py": TESTS.replace('["endpoint"], "http://local")', '["endpoint"], CENTRAL)'),
         "ci/last-run.json": json.dumps({"commit": tested, "passed": 5, "failed": 0, "skipped": 0}) + "\n",
     }, "Fix the export endpoint")
+
+    billing = out / "billing"
+    billing.mkdir()
+    git(billing, "init", "-qb", "main")
+    commit(billing, BILLING, "Add pausing")
 
 
 if __name__ == "__main__":

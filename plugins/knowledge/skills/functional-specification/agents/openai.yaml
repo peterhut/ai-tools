@@ -1,0 +1,4 @@
+interface:
+  display_name: "Functional specification"
+  short_description: "Describe current behavior so its owner can review it"
+  default_prompt: "Use $knowledge:functional-specification to generate a functional specification of this feature."

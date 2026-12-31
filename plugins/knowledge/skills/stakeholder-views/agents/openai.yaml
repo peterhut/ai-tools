@@ -1,4 +1,0 @@
-interface:
-  display_name: "Stakeholder views"
-  short_description: "Specifications, designs and assurance assessments you can check"
-  default_prompt: "Use $knowledge:stakeholder-views to generate a high-level design of this service."
