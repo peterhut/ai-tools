@@ -9,7 +9,7 @@
 | Is the skill better than today's skills? | Yes, for all three documents, on the round 1 text | Blind judges ranked the light version first each time. The later changes to the design template, descriptions and boundary step were not judged. Today's skills left out the revision and most sources. |
 | How prescriptive should viewpoints be? | Light: a question and what must not be missed | Both versions gave identical sections across two capabilities. The [prescriptive version](prescriptive/viewpoints.md) made the three documents 44% longer and mislabelled known limits as undocumented. |
 | Can people find it without its name? | Yes, after splitting it into `functional-specification`, `high-level-design` and `assurance-assessment` | Codex 0.180 lists skills by name only by default. "Generate a functional specification" did not reach `stakeholder-views`. After the split, natural requests reached the right skill in 13 of 13 trials. |
-| Does following the user into their next activity catch what the documents missed? | No. Kept as a short step on weak evidence. | See [the boundary step](#the-boundary-step). |
+| Does following the user into their next activity catch what the documents missed? | No. Removed from the shared guide. | See [the boundary step](#the-boundary-step). |
 | Should `architecture-views` change? | No | Exploration requests still went to it. The design document used its bundled guidance without the explorer. |
 
 ## Method in round 1
@@ -64,7 +64,7 @@ None of the three skills took a neighbouring request. One trial per neighbour.
 
 ### The boundary step
 
-The shared guide asks the agent to follow the using system, the person or system the subject serves, into its next ordinary activity. We compared three versions of the guide.
+During evaluation the shared guide asked the agent to follow the using system, the person or system the subject serves, into its next ordinary activity. We compared three versions of the guide.
 
 | Case | No step | First wording, a closing check | Revised, part of gathering evidence |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ The shared guide asks the agent to follow the using system, the person or system
 
 The billing package is too small to tell the versions apart, because the later activity is in plain sight. In the larger application, designs written with either wording followed the user into reporting, which is harmless. None of the agents with the revised step opened the code of the later activity that causes the harm. They named one next activity and stopped. The only visible gain was one sentence in the assessment, saying that its evidence does not cover that later activity.
 
-The step is kept because it is short, matches how we think about services and raised no false alarm. It has not been shown to improve the documents. A step that asks what else reads or adds to the same data might reach the right code. That is untested, and we stopped after one revision to avoid fitting the guide to this case.
+We removed the step from the shared guide. The comparisons did not justify making every document follow a later activity. [#115](https://github.com/peterhut/ai-tools/issues/115) asks whether tracing shared state would improve an assurance assessment. We have not tested that alternative.
 
 Two of five judges found the problem while checking documents against the code. They ran on another model at higher effort, so this does not show what independence alone adds.
 
@@ -99,6 +99,6 @@ for v in today light prescriptive; do python3 "$e/run.py" subject "spec-$v" "$v"
 python3 "$e/run.py" judge j-spec spec spec-today spec-light spec-prescriptive
 ```
 
-These commands test the current skills. Use the runner at `9ae0529` for round 1. The `no-next` variant leaves out the boundary step, and `NAMES_ONLY=1` keeps Codex's default list.
+These commands test the current skills without the boundary step. Set `NAMES_ONLY=1` to keep Codex's default list. For historical comparisons, check out the whole repository at `9ae0529` for round 1 or `0f6ca0115374686a2d1f414eebabd2a29300c74b` for the final round 2 runner with the `no-next` control. The trial ledger describes the original runs.
 
 Check in the trace that the skill was read before judging an answer. The runner does not enforce a budget.

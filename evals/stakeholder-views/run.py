@@ -1,7 +1,6 @@
 """Install plugin variants, run one Codex subject or one Sonnet judge per call, in a private directory.
 
-  run.py install VARIANT                today, light, prescriptive or no-next (light without the
-                                        guide's step past the boundary)
+  run.py install VARIANT                today, light or prescriptive
   run.py subject NAME VARIANT CASE [PRIOR]
                                         CASE comes from cases.json. PRIOR commits what that
                                         trial delivered at the case's "prior" path. Set NAMES_ONLY=1 to keep
@@ -41,6 +40,8 @@ def codex(home, *args, **kwargs):
 
 
 def install(variant):
+    if variant not in {"today", "light", "prescriptive"}:
+        sys.exit(f"Unknown variant: {variant}. See README.md for historical replays.")
     market, home = Path("market", variant).resolve(), Path("homes", variant).resolve()
     market.mkdir(parents=True)
     home.mkdir(parents=True)
@@ -53,13 +54,6 @@ def install(variant):
     if variant == "prescriptive":
         shutil.copyfile(Path(__file__).parent / "prescriptive/viewpoints.md",
                         market / GUIDANCE / "viewpoints.md")
-    if variant == "no-next":
-        guide = market / GUIDANCE / "guide.md"
-        lines = guide.read_text().splitlines(keepends=True)
-        kept = [line for line in lines if not line.startswith("**Follow the using system past the boundary.**")]
-        if len(kept) != len(lines) - 1:
-            sys.exit("Expected one step past the boundary")
-        guide.write_text("".join(kept))
     codex(home, "plugin", "marketplace", "add", str(market))
     for plugin in PLUGINS:
         codex(home, "plugin", "add", f"{plugin}@ai-tools")

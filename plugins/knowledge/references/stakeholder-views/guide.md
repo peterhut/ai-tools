@@ -12,8 +12,6 @@ Describe the checked-out revision unless the request says otherwise. State assum
 
 Read the records of intent (work items, decisions, policies, glossary) and the code, configuration, tests and results that show what happened to it. Follow each statement that could change the reader's judgment to the source responsible for it.
 
-**Follow the using system past the boundary.** The subject serves a person or system with work of their own. Name the next ordinary activity they return to after using it, and read how that activity treats what the subject produced, changed or left behind. Include the result as a scenario or claim, also when nothing goes wrong, and say so when you could not follow it that far.
-
 - **Keep three things apart:** what someone intended, what is implemented and what was observed when it ran. Code cannot show approval, and a test's existence cannot show that it passed.
 - **Locate sources so they can be found again.** Use the owner's own identifier with a version or date and a precise place, such as a policy edition and clause, an issue comment, or a commit with path and symbol. Write paths relative to the repository root, because a link into your own checkout opens nowhere else. Page numbers and headings can move. If the source has no identifiers, cite its version and best locator and say what is ambiguous.
 - **Number sources locally** as S1, S2 and so on, and list each once at the end with its full identity. These numbers belong to this document. Use the source's own identity to refer to it from anywhere else.
