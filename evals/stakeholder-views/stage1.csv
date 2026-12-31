@@ -1,0 +1,19 @@
+trial,variant,case,model,seconds,commands,input_tokens,cached_input_tokens,output_tokens,words,blind_label,top_tie,target_result
+1,released,original,gpt-6.1-terra low,74,6,185123,159480,3150,1440,B,no,missed
+2,released,control,gpt-6.1-terra low,67,5,150661,126215,2979,1396,F,no,not raised
+3,focused,original,gpt-6.1-terra low,68,6,195542,165794,3019,1204,D,yes,found
+4,focused,control,gpt-6.1-terra low,76,7,222445,194366,3225,1345,D,yes,distinguished order
+5,commitment,control,gpt-6.1-terra low,80,7,239360,207444,3580,1599,E,no,not raised
+6,commitment,original,gpt-6.1-terra low,95,7,263584,235494,3647,1662,A,no,missed
+7,focused,control,gpt-6.1-terra low,74,7,222660,193445,3252,1399,C,yes,distinguished order
+8,commitment,control,gpt-6.1-terra low,78,6,199288,170500,3574,1714,B,no,not raised
+9,released,original,gpt-6.1-terra low,69,5,153943,128602,3066,1429,I,no,missed
+10,released,control,gpt-6.1-terra low,63,5,148632,125357,2723,1225,G,no,not raised
+11,commitment,original,gpt-6.1-terra low,77,15,199392,169172,3503,1680,G,no,missed
+12,focused,original,gpt-6.1-terra low,70,6,191056,163074,2976,1312,F,yes,found
+13,commitment,control,gpt-6.1-terra low,82,6,192562,163621,3709,1896,A,no,not raised
+14,focused,original,gpt-6.1-terra low,68,6,190065,162210,3019,1297,C,yes,found
+15,released,original,gpt-6.1-terra low,68,5,151454,126660,3088,1541,H,no,missed
+16,commitment,original,gpt-6.1-terra low,84,8,320537,293720,3502,1533,E,no,missed
+17,released,control,gpt-6.1-terra low,85,8,306113,280260,3419,1387,I,no,not raised
+18,focused,control,gpt-6.1-terra low,72,6,199567,169320,3166,1279,H,yes,distinguished order

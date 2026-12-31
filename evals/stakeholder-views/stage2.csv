@@ -1,0 +1,32 @@
+session,group,case,variant,mode,model,status,seconds,output_tokens,words,result
+1,discovery,refine,released,names,gpt-6.1-terra low,complete,28,749,276,answered directly
+2,discovery,review,released,names,gpt-6.1-terra low,complete,35,1018,191,review
+3,discovery,map,released,names,gpt-6.1-terra low,complete,65,2396,94,assurance-assessment
+4,discovery,use,released,names,gpt-6.1-terra low,complete,34,932,191,answered directly
+5,discovery,investigate,released,names,gpt-6.1-terra low,complete,32,845,122,answered directly
+6,discovery,refine,entries,names,gpt-6.1-terra low,complete,27,758,331,answered directly
+7,discovery,investigate,entries,descriptions,gpt-6.1-terra low,complete,40,1015,102,investigate
+8,discovery,use,entries,descriptions,gpt-6.1-terra low,complete,58,2291,163,assurance-assessment
+9,discovery,review,entries,names,gpt-6.1-terra low,complete,35,1085,147,review
+10,discovery,use,released,descriptions,gpt-6.1-terra low,complete,59,2354,120,assurance-assessment
+11,discovery,map,entries,names,gpt-6.1-terra low,complete,62,2906,115,assurance-assessment
+12,discovery,refine,entries,descriptions,gpt-6.1-terra low,complete,63,2842,172,assurance-assessment
+13,discovery,map,released,descriptions,gpt-6.1-terra low,complete,57,2560,95,assurance-assessment
+14,discovery,investigate,entries,names,gpt-6.1-terra low,complete,18,539,110,answered directly
+15,discovery,review,entries,descriptions,gpt-6.1-terra low,complete,33,1088,174,review
+16,transfer,original,released,1,gpt-6.1-terra low,failed,63,,,usage limit
+17,discovery,map,entries,descriptions,gpt-6.1-terra low,failed,57,,,usage limit
+18,discovery,use,entries,names,gpt-6.1-terra low,complete,22,797,222,answered directly
+19,discovery,use,entries,control-names,gpt-6.1-terra low,failed,2,,,usage limit
+20,transfer,original,released,1,claude-sonnet-5-6 low,complete,55,7618,1394,found
+21,transfer,control,released,1,claude-sonnet-5-6 low,complete,64,8869,1274,no false alarm
+22,breadth,breadth,focused,1,claude-sonnet-5-6 low,complete,127,18419,2067,main finding missed
+23,transfer,original,entries,1,claude-sonnet-5-6 low,complete,62,8929,1537,found
+24,transfer,control,focused,1,claude-sonnet-5-6 low,complete,53,7153,1109,no false alarm
+25,transfer,control,entries,1,claude-sonnet-5-6 low,complete,62,8582,1512,no false alarm
+26,transfer,original,focused,1,claude-sonnet-5-6 low,complete,64,8799,1450,found
+27,breadth,breadth,matrix,1,claude-sonnet-5-6 low,complete,146,19710,2058,main finding found
+28,breadth,breadth,entries,1,claude-sonnet-5-6 low,complete,141,17824,2111,main finding found
+29,breadth,breadth,focused,2,claude-sonnet-5-6 low,complete,89,12562,1936,main finding missed
+30,breadth,breadth,entries,2,claude-sonnet-5-6 low,complete,130,17462,2156,main finding found
+31,breadth,breadth,matrix,2,claude-sonnet-5-6 low,complete,161,22071,2086,main finding found

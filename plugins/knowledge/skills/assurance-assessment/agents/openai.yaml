@@ -1,4 +1,4 @@
 interface:
   display_name: "Assurance assessment"
-  short_description: "Judge whether the evidence supports relying on something"
+  short_description: "Map what you can rely on, delegate or change"
   default_prompt: "Use $knowledge:assurance-assessment to assess whether we can rely on this for our use."

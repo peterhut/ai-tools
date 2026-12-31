@@ -54,6 +54,10 @@ def install(variant):
     if variant == "prescriptive":
         shutil.copyfile(Path(__file__).parent / "prescriptive/viewpoints.md",
                         market / GUIDANCE / "viewpoints.md")
+    install_market(home, market)
+
+
+def install_market(home, market):
     codex(home, "plugin", "marketplace", "add", str(market))
     for plugin in PLUGINS:
         codex(home, "plugin", "add", f"{plugin}@ai-tools")
