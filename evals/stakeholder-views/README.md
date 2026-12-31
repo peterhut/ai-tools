@@ -128,3 +128,23 @@ Stop at six unless a candidate traces both operations, shows how the fault arise
 The runner pins Terra at low effort and Sonnet at medium effort, with 900 seconds per session. A private ledger reserves each launch before execution. Inspect failures and interruptions before any further work. They count against the 20 sessions. A failed launch stops the schedule because a full replacement would exceed the budget. Do not reset the ledger. Keep any incomplete comparison explicit.
 
 Run the offline checks from the repository root with `python3 -B -m unittest discover -s evals/stakeholder-views`.
+
+### Stage 1 results, 31 December 2026
+
+**Take the focused paragraph forward for this kind of reliance decision.** Only that guidance led the assessor to explain how later use could count the same event twice and change the owner's decision. The owner could defer the overlapping operation and check it on a disposable copy. The commitment entries often recommended a trial of ordinary use without specifying the overlap that would expose the failure. The released skill and shared guidance remain unchanged.
+
+| Guidance | Found the fault | False alarms on the verified sequence | Top group in blind review | Median seconds | Median document words |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Released | 0/3 | 0/3 | 0/6 | 68.5 | 1,412.5 |
+| Focused | 3/3 | 0/3 | 6/6 | 71 | 1,304.5 |
+| Commitment entries | 0/3 | 0/3 | 0/6 | 81 | 1,671 |
+
+**What changed.** All 18 sessions received the skill and read both shared references. Only the six focused traces showed the implementation of how the later operation established identity alongside the restore logic. Repeating the restore had passed historically. That evidence could not establish what would happen on a later import. Both judges preferred the proposed combined check over rerunning the existing suite. Each independently placed all three focused answers in a tie for first on its version. The other answers generally avoided a false alarm by leaving the interaction unexamined.
+
+**Control limits.** Before the trials an independent comparison of saved records reproduced the original failure and verified that the correction retained one copy, preserved a distinct similar event and accepted an unrelated addition. The owner reviewed and accepted this control. The check used an in-memory database and stable event references. All three focused control answers distinguished the verified order from a risk in the reverse order. A separate check confirmed that reversing the order did duplicate the event. The participants saw neither the probe nor its results.
+
+The control judge identified another limitation missed by all nine answers on that version. Without a stable reference, equivalent numeric values written with different decimal precision can produce different identities. A subsequent in-memory check reproduced duplication when the representation changed, while repeating the original representation kept one copy. Whether production storage causes that change was untested. The control establishes only the agreed sequence with the tested inputs. Some answers also described effects of failed submissions without distinguishing rejection before submission. The judges' other observations were not all independently verified.
+
+**Effort and limits.** All 20 budgeted sessions completed, including the first six and twelve repeats. The [assessment ledger](stage1.csv) records three trials per combination, with blind labels local to each version. Codex CLI 0.180.0 ran `gpt-6.1-terra` at low effort for 1,350 seconds total, with 121 shell commands and 58,597 output tokens. Input includes cached tokens. Claude Code 2.1.358 ran `claude-sonnet-5-6` at medium effort once per version. Reviewing nine answers took 207 seconds on the original and 242 on the control, with 63,813 output tokens combined. The client estimated USD 2.46 for judging. Subscription charges and human review time were not measured.
+
+The assessors could inspect source and historical reports but could neither run the application tests nor compare the historical commit with the isolated snapshots. Variant names and trial order were hidden, although format could reveal which answers belonged together. One judge per version gives no measure of agreement between judges. Three repeats on one capability do not establish reliability or transfer. Explicit invocation leaves discovery untested. The owner decision still open is whether to budget Stage 2 for the separate question of a unit-wide map, including the entries and matrix comparison. Snapshot refresh remains deferred.
