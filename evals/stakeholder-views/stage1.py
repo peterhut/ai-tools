@@ -157,8 +157,16 @@ def launch(variant, version):
     if (variant, version) not in allowed(rows):
         raise SystemExit("Outside the current stage, inspection gate or session budget")
     pins = json.loads(Path("pins.json").read_text())
-    judge = variant == "judge"
     trial = Path("trials", uuid4().hex).resolve()
+    row = dict(id=trial.name, variant=variant, version=version)
+    rows.append(row)
+    execute(row, trial, pins, lambda: save(ledger, rows),
+            lambda work: package(rows[:-1], version, trial, work))
+
+
+def execute(row, trial, pins, persist, panel, *, discovery=False, flags=()):
+    variant, version = row["variant"], row["version"]
+    judge = variant == "judge"
     session = trial / "session"
     work, home = session / "work", session / "home"
     (session / "tmp").mkdir(parents=True)
@@ -167,11 +175,11 @@ def launch(variant, version):
     if digest(source) != pins["sources"][version]:
         raise ValueError("Source drift")
     if judge:
-        package(rows, version, trial, work)
+        panel(work)
         cmd, env = judge_command(session)
         secret = Path(".claude/.credentials.json")
         model, effort = JUDGE, "medium"
-        args = ["claude", "-p", JUDGMENT + pins["request"], "--model", model, "--effort", effort,
+        args = ["claude", "-p", pins.get("judgment", JUDGMENT) + pins["request"], "--model", model, "--effort", effort,
                 "--tools", "Read,Grep,Glob", "--setting-sources", "", "--strict-mcp-config",
                 "--no-session-persistence", "--output-format", "json"]
     else:
@@ -182,14 +190,13 @@ def launch(variant, version):
         secret = Path(".codex/auth.json")
         model, effort = SUBJECT, "low"
         cmd, env = subject_command(session)
-        args = ["exec", "--skip-git-repo-check", "-m", model, "--effort", effort,
+        args = ["exec", *flags, "--skip-git-repo-check", "-m", model, "--effort", effort,
                 "--json", "-o", str(trial / "raw.md"), pins["request"] +
-                "\nWrite the assessment to $TMPDIR/assessment.md."]
+                ("" if discovery else "\nWrite the assessment to $TMPDIR/assessment.md.")]
     credential = home / (secret if judge else Path("auth.json"))
     credential.parent.mkdir(exist_ok=True, parents=True)
-    row = dict(id=trial.name, variant=variant, version=version, status="started", model=model, effort=effort)
-    rows.append(row)
-    save(ledger, rows)
+    row.update(status="started", model=model, effort=effort)
+    persist()
     start = time.monotonic()
     try:
         shutil.copyfile(Path.home() / secret, credential)
@@ -201,7 +208,10 @@ def launch(variant, version):
                 raise ValueError("Judge failed")
             (trial / "verdict.md").write_text(result["result"])
         else:
-            for path, name in [(trial / "raw.md", "reply.md"), (session / "tmp/assessment.md", "assessment.md")]:
+            files = [(trial / "raw.md", "reply.md")]
+            if not discovery:
+                files.append((session / "tmp/assessment.md", "assessment.md"))
+            for path, name in files:
                 if not path.resolve().is_relative_to(trial):
                     raise ValueError("Invalid delivery path")
                 (trial / name).write_text(delivery(path).replace(str(trial), "<trial>"))
@@ -214,7 +224,7 @@ def launch(variant, version):
     finally:
         credential.unlink(missing_ok=True)
         row["seconds"] = round(time.monotonic() - start)
-        save(ledger, rows)
+        persist()
 
 
 if __name__ == "__main__":
