@@ -6,10 +6,10 @@
 
 | Question | Decision | Evidence |
 | --- | --- | --- |
-| Is the skill better than today's skills? | Yes, for all three documents | Blind judges ranked the light version first each time. Today's skills left out the revision and most sources. |
+| Is the skill better than today's skills? | Yes, for all three documents, on the round 1 text | Blind judges ranked the light version first each time. The later changes to the design template, descriptions and boundary step were not judged. Today's skills left out the revision and most sources. |
 | How prescriptive should viewpoints be? | Light: a question and what must not be missed | Both versions gave identical sections across two capabilities. The [prescriptive version](prescriptive/viewpoints.md) made the three documents 44% longer and mislabelled known limits as undocumented. |
 | Can people find it without its name? | Yes, after splitting it into `functional-specification`, `high-level-design` and `assurance-assessment` | Codex 0.180 lists skills by name only by default. "Generate a functional specification" did not reach `stakeholder-views`. After the split, natural requests reached the right skill in 13 of 13 trials. |
-| Does following the user into their next activity catch what the documents missed? | Not reliably. Kept as a short step, without that claim. | See [the boundary step](#the-boundary-step). |
+| Does following the user into their next activity catch what the documents missed? | No. Kept as a short step on weak evidence. | See [the boundary step](#the-boundary-step). |
 | Should `architecture-views` change? | No | Exploration requests still went to it. The design document used its bundled guidance without the explorer. |
 
 ## Method in round 1
@@ -20,7 +20,7 @@ Subjects ran on gpt-6.1-terra at low effort through Codex CLI 0.180.0, with all 
 - **Subjects.** One capability of a private application for all three documents and a second for consistency. A [synthetic package](fixture.py) covers a policy change. Private details are left out here.
 - **Budget.** 36 of 36 agreed sessions, including one invalid pilot. Round 2 added 19 subject sessions and no judges. The [ledger](trials.csv) lists each one. No model graded its own family.
 
-After the first pilot, every variant ran with `--disable omit_skill_descriptions`, so the document comparisons assume a host that shows descriptions.
+After the first pilot, the document comparisons ran with `--disable omit_skill_descriptions`, so they assume a host that shows descriptions. The last session, `names-spec`, repeated the failed pilot request with names only against a throwaway split into three skills, and reached the right one. The runner cannot rebuild that variant. The exact pilot request was not repeated on the final text.
 
 ## What round 1 showed
 
@@ -31,13 +31,13 @@ After the first pilot, every variant ran with `--disable omit_skill_descriptions
 | Functional and design documents agree | Close, with light slightly more reliable. The prescriptive pair disagreed about whether test results applied. For an architect the judge preferred the prescriptive design, for its sequence diagram and alternatives. |
 | Partial policy change | Light and today's skills both kept the unchanged rules after clauses moved. Both found the endpoint that is ignored rather than rejected, the clause nobody implemented and the retention period nobody owns. Light also reported what the tests cover and that the CI result was stale. It missed that an old guide still says applications can set the endpoint. |
 | HVE Core-style matrix | Best line-by-line trace. Its 80% coverage counted a rule the code breaks. |
-| Tests from another revision | Light and today's skills both noticed that the code had changed since the tests ran. Fresh readers of either document said to rerun them. |
+| Tests from another revision | Light and today's skills both noticed that the code had changed since the tests ran. A fresh reader of the light assessment said to have them rerun. A reader of today's answer advised only a trial restore and a comparison. |
 | Tests from a different commit with identical content | A reader of the light assessment could tell that the results still applied. A reader of today's answer could not. |
 | Explain and explore requests | Still went to `explain` and `architecture-views`. |
 
 The three documents took 309 seconds in the light version, 436 in the prescriptive one and 143 with today's skills.
 
-**Every version missed the most serious exception.** The judges found that data restored by the assessed capability could later be duplicated by a different, ordinary operation. No document followed the capability into what its user does next. Round 2 looked into this.
+**Every version missed the most serious exception.** Two of the five judges who read that capability found that data restored by the assessed capability could later be duplicated by a different, ordinary operation. No document followed the capability into what its user does next. Round 2 looked into this.
 
 The owner read the prescriptive and light designs without knowing which was which. They preferred the prescriptive one until its tables took over, from data ownership on. The design template now asks for a parts diagram, a sequence diagram and tables only where readers compare the same facts, then short prose. The viewpoints stay light.
 
@@ -57,7 +57,7 @@ All trials used Codex's default list of names.
 | "Explain how … works" | `explain` |
 | "Design how we could let customers pause until a chosen date" | `codebase-design` |
 | "Help me work out the requirements" | `refine` |
-| "Is the design … worth its complexity?" | `review` |
+| "Is the design … worth its complexity?" | `review`. We expected `architecture-review` and did not compare today's plugins. |
 | "Show me how this application is structured" | None. Today's plugins gave the same result. |
 
 None of the three skills took a neighbouring request. One trial per neighbour.
@@ -72,15 +72,18 @@ The shared guide asks the agent to follow the using system, the person or system
 | Private application: later ordinary use duplicates restored data | Missed in all three (round 1 text) | Missed in all three | **Missed in all three** |
 | Private application, a capability without a known problem | Not run | Not run | Followed later use, no false alarm |
 
-The billing package is too small to tell the versions apart, because the later activity is in plain sight. In the larger application the first wording left no trace in the documents. The revised one did: the design followed the user into reporting, and the assessment said its evidence does not cover the later activity that causes the harm. The agents opened that code and did not see the consequence.
+The billing package is too small to tell the versions apart, because the later activity is in plain sight. In the larger application, designs written with either wording followed the user into reporting, which is harmless. None of the agents with the revised step opened the code of the later activity that causes the harm. They named one next activity and stopped. The only visible gain was one sentence in the assessment, saying that its evidence does not cover that later activity.
 
-So the step makes the limit visible and does not find the problem. Round 1's judges did find it, while checking documents against the code. For a decision that matters, an independent check is worth more than further wording. We stopped after one revision to avoid fitting the guide to this case.
+The step is kept because it is short, matches how we think about services and raised no false alarm. It has not been shown to improve the documents. A step that asks what else reads or adds to the same data might reach the right code. That is untested, and we stopped after one revision to avoid fitting the guide to this case.
+
+Two of five judges found the problem while checking documents against the code. They ran on another model at higher effort, so this does not show what independence alone adds.
 
 ## Limits
 
 - One run per comparison. Round 2 was read against findings written beforehand, by the author of the skills, without a blind judge. This shows direction, not reliability.
-- Judges found errors in every document, including the preferred ones. Treat a generated view as something to check.
+- Judges found errors or material omissions in every document, including the preferred ones. Treat a generated view as something to check.
 - Trials could not write to `/tmp`, so the architecture explorer never rendered. The trials show where the requests went and nothing about the explorer.
+- Maintenance cost was not measured. The skills add a guide, thirteen viewpoints and two bundled references to keep in sync.
 - Skill use was not tested on Copilot or Claude Code.
 - Review effort and navigation need a person. One owner read two designs.
 

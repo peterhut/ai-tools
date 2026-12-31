@@ -107,6 +107,8 @@ def judge(name, case, *names):
     folder = Path("judges", name).resolve()
     folder.mkdir(parents=True)
     shutil.copytree(Path("sources", task["source"]), folder / "work/source", symlinks=True)
+    if len(names) > 3:
+        sys.exit("Compare at most three answers")
     order = list(names)
     random.SystemRandom().shuffle(order)
     (folder / "key.json").write_text(json.dumps(order))
@@ -142,7 +144,10 @@ def collect(trial, answer, cases):
     files = [*(trial / "tmp").rglob("*.md"), *documents(trial)]
     (answer / f"reply-{found}.md").write_text((trial / "reply.md").read_text().replace(str(trial), "<trial>"))
     for file in files:
-        (answer / file.name).write_text(file.read_text().replace(str(trial), "<trial>"))
+        target = answer / file.name
+        if target.exists():
+            target = answer / f"{found}-{file.name}"
+        target.write_text(file.read_text().replace(str(trial), "<trial>"))
 
 
 if __name__ == "__main__":
