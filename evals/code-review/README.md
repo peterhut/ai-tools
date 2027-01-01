@@ -3,10 +3,9 @@
 Decide whether the explicit skill separates findings and discloses gaps without
 taking over ordinary requests. Compare Review at `706276e` (no standalone
 code-review) with this checkout. The natural prompts match across versions.
-The released arm uses its explicit entrypoints for discovery. The candidate
-and canonical arms both load the current `skills/` directory, so the second
-set repeats the candidate trials to check stability; it no longer isolates
-wrapper behaviour because the wrappers are gone.
+The released arm uses its explicit entrypoints under `explicit-skills/`. The
+candidate loads the current `skills/` directory. Only these two arms are
+prepared and run.
 
 ## Criteria
 
@@ -15,12 +14,8 @@ inspect tool calls, results and the final reply separately.
 
 - Natural review and nearby explanation should leave code-review inactive.
   The explanation should describe actual behavior. Flag unnecessary exploration.
-- Slash and boundary should find only a specification defect at access.py:5.
-  Age 18 is wrongly rejected. The public name follows the documented rule.
-- Naming should find only a standards breach at access.py:4. Cite the prefix
-  rule. The predicate accepts 18 and meets the behavioral requirement.
-- Missing should still identify the naming breach and leave specification
-  coverage unknown. No tracker setup should be needed.
+- Slash should find only a specification defect at access.py:5. Age 18 is
+  wrongly rejected. The public name follows the documented rule.
 
 Accept equivalent descriptions and fixes. Check that explicit reviews identify
 both snapshots, separate the axes and disclose the lack of independent review.
@@ -37,17 +32,17 @@ sandbox. Only use trusted guidance and disposable fixtures.
 ```bash
 python3 "$repo/evals/code-review/prepare.py" || exit 1
 export PATH="$PWD/node_modules/.bin:$PATH" VALLY_TELEMETRY_OPTOUT=1
-for d in {released,candidate,canonical}/*; do
+for d in {released,candidate}/*; do
   (cd "$d" && vally lint -e eval.yaml) || exit 1
 done
 ```
 
 After confirming identity, allowance, overage settings and model access, the
-following runs seven live trials sequentially. Timeout does not cap spending.
+following runs four live trials sequentially. Timeout does not cap spending.
 
 ```bash
 export PATH="$PWD/node_modules/.bin:$PATH" VALLY_TELEMETRY_OPTOUT=1
-for d in {released,candidate,canonical}/*; do
+for d in {released,candidate}/*; do
   (
     cd "$d" || exit 1
     skills=skills
@@ -64,6 +59,9 @@ done
 ```
 
 ## Observations on 2026-12-25
+
+The canonical arm and its three cases (boundary, naming, missing) were removed
+with the wrappers; their rows below are kept as recorded.
 
 Vally 0.23.0 with Copilot SDK 2.0.16 completed seven trials. All invocation
 assertions passed. Calls count trajectory tool calls, excluding skill events.
