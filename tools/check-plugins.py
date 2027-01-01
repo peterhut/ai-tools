@@ -31,8 +31,6 @@ def bundles():
     yield "core/references/writing-for-agents", "improvement/references/core/writing-for-agents"
     yield "analysis/skills/domain-modeling", "development/references/analysis/domain-modeling"
     yield "development/references/codebase-design", "analysis/references/codebase-design"
-    yield ("development/skills/codebase-design/SKILL.md",
-           "development/explicit-skills/codebase-design/SKILL.md")
     yield "review/skills/code-review", "development/references/review/code-review"
     for file in ("dimensions.md", "discovery.md"):
         yield (f"visualisation/skills/architecture-views/references/{file}",
@@ -96,12 +94,14 @@ def check_manifests(plugin):
         errors.append(f"{plugin.name}/.claude-plugin/plugin.json: skills must be ./skills/ or absent")
 
     # APM and Copilot read skill folders from plugin.json, and a name that appears in two
-    # folders installs in neither. Only skills/ is declared; explicit-skills/ holds the
-    # Copilot-specific wrappers that the evaluations and docs use directly.
+    # folders installs in neither, so each plugin has one skill folder: skills/.
     if copilot.get("skills") not in ("skills/", ["skills/"]):
         errors.append(f"{plugin.name}/plugin.json: skills must be skills/")
     if codex.get("skills") != "./skills/":
         errors.append(f"{plugin.name}/.codex-plugin/plugin.json: skills must be ./skills/")
+    if (plugin / "explicit-skills").exists():
+        errors.append(f"{plugin.name}: remove explicit-skills/; explicit-only skills use "
+                      "disable-model-invocation in skills/ and agents/openai.yaml")
 
     interface = mapping(codex.get("interface"))
     for field in ("displayName", "shortDescription", "longDescription", "developerName", "category"):
@@ -140,9 +140,8 @@ def check_skill(path):
         errors.append(f"{where}: description must be 1-1024 characters without < or >")
     if unknown := set(meta) - FRONT_MATTER_KEYS:
         errors.append(f"{where}: unknown front matter keys {sorted(map(str, unknown))}")
-    # Only deployed skill folders carry the policy; references/ copies are read as files.
-    deployed = path.parent.parent.name in ("skills", "explicit-skills")
-    canonical = deployed and "explicit-skills" not in path.parts
+    # Only skill folders under skills/ carry the policy; references/ copies are read as files.
+    canonical = path.parent.parent.name == "skills"
     explicit_only = canonical and path.parent.name in EXPLICIT_ONLY
     if "disable-model-invocation" in meta and not isinstance(meta["disable-model-invocation"], bool):
         errors.append(f"{where}: disable-model-invocation must be true or false")
@@ -185,7 +184,7 @@ def git(*args):
 
 def check_release(plugin, base):
     package = f"plugins/{plugin}"
-    paths = [f"{package}/{part}" for part in ("skills", "explicit-skills", "references", "plugin.json",
+    paths = [f"{package}/{part}" for part in ("skills", "references", "plugin.json",
                                                ".codex-plugin", ".claude-plugin")]
     if not git("diff", "--name-only", base, "--", *paths):
         return

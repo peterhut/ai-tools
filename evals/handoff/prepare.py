@@ -58,9 +58,8 @@ def stage(version, name, request):
             subprocess.run(["tar", "-x"], cwd=dest, input=archive, check=True)
     else:
         core = ROOT / "plugins/core"
-        for source in ("explicit-skills/handoff", "skills/handoff"):
-            shutil.copytree(core / source, path / source)
-        shutil.copytree(core / "skills/work-item-context", path / "explicit-skills/work-item-context")
+        shutil.copytree(core / "skills/handoff", path / "skills/handoff")
+        shutil.copytree(core / "skills/work-item-context", path / "skills/work-item-context")
     fixture(path / "work")
     (path / "tmp").mkdir()
     ordinary = name == "ordinary"

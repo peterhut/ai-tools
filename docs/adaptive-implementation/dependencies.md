@@ -54,8 +54,7 @@ Compare `SKILL.md` and `agents/openai.yaml`
 byte for byte with that directory and `LICENSE` with the repository root at
 the same revision. Keep host policy in the canonical [skill](../../plugins/core/skills/grilling):
 `agents/openai.yaml` blocks implicit use in Codex, and `disable-model-invocation: true`
-does so in Claude Code and Copilot. The [explicit-skills wrapper](../../plugins/core/explicit-skills/grilling)
-serves Copilot-specific evaluations.
+does so in Claude Code and Copilot.
 
 Analysis and Development bundle this tree at `references/core/grilling`.
 Refinement and design use it for unresolved choices.
@@ -77,8 +76,7 @@ each copy.
 Analysis owns [domain-modeling](../../plugins/analysis/skills/domain-modeling),
 adapted from [Matt Pocock’s MIT-licensed skill at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering/domain-modeling).
 Maintain the skill and both formats together. Preserve the upstream
-description and license. Keep the [explicit-skills wrapper](../../plugins/analysis/explicit-skills/domain-modeling/SKILL.md)
-with the same description for Copilot-specific evaluations. Codex and Copilot load the canonical directory.
+description and license. Codex, Copilot and Claude Code all load the canonical directory.
 
 Refinement reads the Analysis skill. Sync its entire directory to
 `plugins/development/references/analysis/domain-modeling` for standalone

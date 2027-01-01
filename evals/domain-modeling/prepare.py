@@ -73,7 +73,8 @@ def stage(version, name, plugin, skill, prompts):
         subprocess.run(["tar", "-x"], cwd=path, input=archive, check=True)
     else:
         shutil.copytree(ROOT / "plugins" / plugin, path, dirs_exist_ok=True)
-    entrypoints = "skills" if plugin == "development" else "explicit-skills"
+    released_entrypoints = "skills" if plugin == "development" else "explicit-skills"
+    entrypoints = released_entrypoints if version == "released" else "skills"
     (path / "skill-dir").write_text(entrypoints + "\n")
     fixture(path / "work")
     config = {"required": [skill]} if skill else {"disallowed": ["domain-modeling"]}

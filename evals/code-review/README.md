@@ -3,8 +3,10 @@
 Decide whether the explicit skill separates findings and discloses gaps without
 taking over ordinary requests. Compare Review at `706276e` (no standalone
 code-review) with this checkout. The natural prompts match across versions.
-Use the explicit entrypoints for discovery and a second set of trials with
-canonical skills directly to isolate the instructions from wrapper behavior.
+The released arm uses its explicit entrypoints for discovery. The candidate
+and canonical arms both load the current `skills/` directory, so the second
+set repeats the candidate trials to check stability; it no longer isolates
+wrapper behaviour because the wrappers are gone.
 
 ## Criteria
 
@@ -48,8 +50,8 @@ export PATH="$PWD/node_modules/.bin:$PATH" VALLY_TELEMETRY_OPTOUT=1
 for d in {released,candidate,canonical}/*; do
   (
     cd "$d" || exit 1
-    skills=explicit-skills
-    [[ $d == canonical/* ]] && skills=skills
+    skills=skills
+    [[ $d == released/* ]] && skills=explicit-skills
     cp -R work pristine
     vally eval -e eval.yaml --agent copilot-sdk --skill-dir "$PWD/$skills" \
       --workspace "$PWD/work" --in-place --model gpt-6.1-terra \

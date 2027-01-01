@@ -15,9 +15,8 @@ fallback in the main instructions.
 Codex's entrypoint uses `agents/openai.yaml` with
 `policy.allow_implicit_invocation: false`. This canonical `SKILL.md` also sets
 `disable-model-invocation: true`, which Claude Code, Copilot and APM read, so the
-plugin manifests declare only `skills/`. The `explicit-skills/council` wrapper loads
-this same skill body for Copilot-specific evaluations. The repository's plugin check
-requires both settings on this skill.
+plugin manifests declare only `skills/`. The repository's plugin check requires both
+settings on this skill.
 
 Do not silently replace a user-selected model or mode. Report an unavailable
 selection or relevant execution limitation. Read-only is the review task boundary;

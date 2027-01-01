@@ -35,7 +35,6 @@ for d in released/{analysis,development} candidate/{analysis,development,core}; 
   skills=skills
   if [[ $plugin == core ]]; then
     scenario=standalone
-    skills=explicit-skills
   fi
   cp "$repo/evals/grilling/$scenario.yaml" "$d/eval.yaml"
   if [[ $d == released/* ]]; then

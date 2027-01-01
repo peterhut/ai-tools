@@ -47,9 +47,7 @@ def stage(archive, variant, name, prompt):
     if variant == "candidate":
         plugin = ROOT / "plugins/development"
         shutil.copytree(plugin / "references" / SKILL, trial / "references" / SKILL)
-        wrapper = trial / "explicit-skills" / SKILL
-        wrapper.mkdir()
-        shutil.copyfile(plugin / "skills" / SKILL / "SKILL.md", wrapper / "SKILL.md")
+        shutil.copytree(plugin / "skills" / SKILL, trial / "skills" / SKILL)
     work = trial / "work"
     work.mkdir()
     (work / "shipping.py").write_text(SHIPPING)
