@@ -4,7 +4,7 @@ Tested revision `34df91d` with Engineering Workflow 0.7.0 and Core 0.5.1. The qu
 
 ## Method
 
-Give each scenario to a fresh agent with the relevant Engineering Workflow [refinement](../../plugins/analysis/explicit-skills/refine/SKILL.md) or [implementation](../../plugins/development/explicit-skills/implement/SKILL.md) entrypoint. Supply the paths and frontmatter of all installed Core skills as the host catalog. Leave skill selection to the agent. Ask for the response to the requester and a separate account of skills used and interruptions.
+Give each scenario to a fresh agent with the relevant Engineering Workflow [refinement](../../plugins/analysis/skills/refine/SKILL.md) or [implementation](../../plugins/development/skills/implement/SKILL.md) entrypoint. Supply the paths and frontmatter of all installed Core skills as the host catalog. Leave skill selection to the agent. Ask for the response to the requester and a separate account of skills used and interruptions.
 
 Use isolated temporary directories, local delivery and fictional evidence. Allow the agent to read the bundled references. Exclude network calls, nested delegation and publication. Check actual files and run each Python check independently. Count blocking requests for human input separately from optional feedback at delivery.
 

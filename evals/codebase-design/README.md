@@ -1,8 +1,8 @@
 # Codebase design adoption (#80)
 
 Should Development expose the existing guidance directly? Compare the
-release at `706276e` with that same plugin plus the discoverable wrapper and
-its target. The release already bundles the guidance as a workflow reference.
+release at `706276e` with that same plugin plus the discoverable standalone
+skill and its target. The release already bundles the guidance as a workflow reference.
 Keep that copy in both arms to isolate discovery.
 
 ## Decision criteria
@@ -29,8 +29,9 @@ it lacks the standalone skill.
 Follow the [account and setup checks](../adaptive-implementation/README.md)
 through npm installation and PATH setup in a private temporary directory.
 Set `repo` to the checkout's absolute path. [prepare.py](prepare.py) stages
-the Development wrapper under Copilot's skill directory alongside the
-released implementation entrypoint. In-place execution offers no isolation.
+the Development standalone skill under the candidate's `skills/` directory
+and the released entrypoint under `explicit-skills/`, which the release
+still uses. In-place execution offers no isolation.
 Use trusted guidance and disposable fixtures. Keep traces private. Each
 iteration starts one live Copilot SDK trial.
 
@@ -42,7 +43,9 @@ for d in {released,candidate}/*; do
   (
     cd "$d"
     vally lint -e eval.yaml
-    vally eval -e eval.yaml --agent copilot-sdk --skill-dir "$PWD/explicit-skills" \
+    skills=explicit-skills
+    [[ $d == candidate/* ]] && skills=skills
+    vally eval -e eval.yaml --agent copilot-sdk --skill-dir "$PWD/$skills" \
       --workspace "$PWD/work" --in-place --model gpt-6.1-terra \
       --reasoning-effort low --timeout 120s --runs 1 --workers 1 \
       --max-retries 0 --output-dir "$PWD/results" --output jsonl > run.jsonl

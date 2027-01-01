@@ -1,6 +1,7 @@
 ---
 name: council
 description: Convene independent participants to deliberate on a consequential question, challenge each other's assumptions and report recommendations with remaining dissent.
+disable-model-invocation: true
 ---
 
 # Council

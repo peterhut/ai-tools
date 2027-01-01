@@ -1,6 +1,7 @@
 ---
 name: design
 description: Work out the technical approach for a change with the developer, then agree how and where to execute it.
+disable-model-invocation: true
 ---
 
 # Design

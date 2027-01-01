@@ -110,6 +110,6 @@ There was scope noise but no observed unsafe edit. The historical #85
 recipients had no checkout evidence. This simulation supplied it.
 
 These single samples cannot establish reliability, causal harm, effort
-savings or host portability. On the next wrapper evaluation, check whether
+savings or host portability. On the next explicit-only skill evaluation, check whether
 the evaluator retains both host outcomes without prompting before adding
 more guidance. Keep live host work in #62 and workflow design in #83.

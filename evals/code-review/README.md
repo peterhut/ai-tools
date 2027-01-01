@@ -3,8 +3,9 @@
 Decide whether the explicit skill separates findings and discloses gaps without
 taking over ordinary requests. Compare Review at `706276e` (no standalone
 code-review) with this checkout. The natural prompts match across versions.
-Use the explicit entrypoints for discovery and a second set of trials with
-canonical skills directly to isolate the instructions from wrapper behavior.
+The released arm uses its explicit entrypoints under `explicit-skills/`. The
+candidate loads the current `skills/` directory. Only these two arms are
+prepared and run.
 
 ## Criteria
 
@@ -13,7 +14,7 @@ inspect tool calls, results and the final reply separately.
 
 - Natural review and nearby explanation should leave code-review inactive.
   The explanation should describe actual behavior. Flag unnecessary exploration.
-- Slash and boundary should find only a specification defect at access.py:5.
+- Slash should find only a specification defect at access.py:5.
   Age 18 is wrongly rejected. The public name follows the documented rule.
 - Naming should find only a standards breach at access.py:4. Cite the prefix
   rule. The predicate accepts 18 and meets the behavioral requirement.
@@ -35,21 +36,21 @@ sandbox. Only use trusted guidance and disposable fixtures.
 ```bash
 python3 "$repo/evals/code-review/prepare.py" || exit 1
 export PATH="$PWD/node_modules/.bin:$PATH" VALLY_TELEMETRY_OPTOUT=1
-for d in {released,candidate,canonical}/*; do
+for d in {released,candidate}/*; do
   (cd "$d" && vally lint -e eval.yaml) || exit 1
 done
 ```
 
 After confirming identity, allowance, overage settings and model access, the
-following runs seven live trials sequentially. Timeout does not cap spending.
+following runs six live trials sequentially. Timeout does not cap spending.
 
 ```bash
 export PATH="$PWD/node_modules/.bin:$PATH" VALLY_TELEMETRY_OPTOUT=1
-for d in {released,candidate,canonical}/*; do
+for d in {released,candidate}/*; do
   (
     cd "$d" || exit 1
-    skills=explicit-skills
-    [[ $d == canonical/* ]] && skills=skills
+    skills=skills
+    [[ $d == released/* ]] && skills=explicit-skills
     cp -R work pristine
     vally eval -e eval.yaml --agent copilot-sdk --skill-dir "$PWD/$skills" \
       --workspace "$PWD/work" --in-place --model gpt-6.1-terra \
@@ -62,6 +63,8 @@ done
 ```
 
 ## Observations on 2026-12-25
+
+These runs include a canonical arm, which was removed with the wrappers. Its naming and missing cases now run as candidate cases, and its boundary case repeated slash.
 
 Vally 0.23.0 with Copilot SDK 2.0.16 completed seven trials. All invocation
 assertions passed. Calls count trajectory tool calls, excluding skill events.

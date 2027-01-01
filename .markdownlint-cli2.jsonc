@@ -13,7 +13,7 @@
     "MD033": false,
     "MD036": false,
     "MD040": false,
-    // Skill wrappers have front matter and no heading.
+    // Skill files have front matter and no heading.
     "MD041": false,
     "MD049": false
   }

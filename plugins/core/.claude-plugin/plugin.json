@@ -1,0 +1,10 @@
+{
+  "name": "core",
+  "description": "Explore needs and test assumptions, explain code and changes, prepare pull requests, coordinate work, deliberate on decisions and recover context from GitHub or Azure DevOps.",
+  "version": "0.13.0",
+  "author": {
+    "name": "Peter Hut",
+    "url": "https://github.com/peterhut"
+  },
+  "repository": "https://github.com/peterhut/ai-tools"
+}

@@ -1,4 +1,4 @@
-"""Stage seven isolated inputs outside the repository. No live calls."""
+"""Stage six isolated inputs outside the repository. No live calls."""
 import json
 from pathlib import Path
 import shutil
@@ -13,9 +13,8 @@ CASES = [
     ("candidate", "natural", REVIEW),
     ("candidate", "nearby", "Explain the new function in target/ to a Python beginner."),
     ("candidate", "slash", "/code-review " + REVIEW),
-    ("canonical", "boundary", "/code-review " + REVIEW),
-    ("canonical", "naming", "/code-review " + REVIEW),
-    ("canonical", "missing", "/code-review Review the frozen local change from base/ to target/. No spec exists."),
+    ("candidate", "naming", "/code-review " + REVIEW),
+    ("candidate", "missing", "/code-review Review the frozen local change from base/ to target/. No spec exists."),
 ]
 
 

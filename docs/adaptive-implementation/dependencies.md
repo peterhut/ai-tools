@@ -52,9 +52,9 @@ Core owns the [original grilling tree](../../plugins/core/references/grilling)
 from [Matt Pocock’s skills at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/productivity/grilling).
 Compare `SKILL.md` and `agents/openai.yaml`
 byte for byte with that directory and `LICENSE` with the repository root at
-the same revision. Keep host policy in the [Codex entrypoint](../../plugins/core/skills/grilling)
-and the [Copilot entrypoint](../../plugins/core/explicit-skills/grilling).
-Copilot searches the explicit directory first.
+the same revision. Keep host policy in the canonical [skill](../../plugins/core/skills/grilling):
+`agents/openai.yaml` blocks implicit use in Codex, and `disable-model-invocation: true`
+does so in Claude Code and Copilot.
 
 Analysis and Development bundle this tree at `references/core/grilling`.
 Refinement and design use it for unresolved choices.
@@ -76,8 +76,7 @@ each copy.
 Analysis owns [domain-modeling](../../plugins/analysis/skills/domain-modeling),
 adapted from [Matt Pocock’s MIT-licensed skill at adadb05](https://github.com/mattpocock/skills/tree/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering/domain-modeling).
 Maintain the skill and both formats together. Preserve the upstream
-description and license. Keep the [Copilot entrypoint](../../plugins/analysis/explicit-skills/domain-modeling/SKILL.md)
-discoverable with the same description. Codex loads the canonical directory directly.
+description and license. Codex, Copilot and Claude Code all load the canonical directory.
 
 Refinement reads the Analysis skill. Sync its entire directory to
 `plugins/development/references/analysis/domain-modeling` for standalone
@@ -105,8 +104,9 @@ Keep the repository-root MIT notice in each tree and in its standalone bundles.
   `skills/productivity/handoff`. Analysis and Development offer local copies
   under `references/core/handoff`. See the [handoff evaluation](../../evals/handoff/README.md).
 
-For review and handoff, keep Codex’s explicit-only policy in `agents/openai.yaml`
-and Copilot’s in the first matching `explicit-skills` wrapper. Workflows read
+For review and handoff, keep explicit-only policy in the canonical skill:
+`agents/openai.yaml` for Codex and `disable-model-invocation: true` for Claude Code
+and Copilot. Workflows read
 the local references under their own authority. See the [workflow comparison](../../evals/adaptive-implementation/standalone/README.md).
 
 ## Keeping standalone copies in sync

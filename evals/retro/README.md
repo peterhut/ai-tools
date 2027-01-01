@@ -68,11 +68,11 @@ Keep logs private and inspect for contamination between cases.
 - Use the existing [Analysis](../lifecycle-retro/analysis.yaml) and
   [Development](../lifecycle-retro/development.yaml) stimuli and the
   [clearer decision](decision.yaml) for Analysis on both versions.
-- For candidate Improvement use `explicit-skills` as Copilot's skill
-  directory for [routes](routes.yaml), [factory](factory.yaml) and
+- For candidate Improvement use `skills` as Copilot's skill directory for
+  [routes](routes.yaml), [factory](factory.yaml) and
   [later](later.yaml). Only factory gets [records.md](records.md) in work.
-  The historical directory name includes discoverable wrappers. Use the
-  same setup for [explicit overrides](override.yaml), [feedback](feedback.yaml)
+  Released arms keep their own `explicit-skills` directory. Use the same
+  setup for [explicit overrides](override.yaml), [feedback](feedback.yaml)
   and the [full pilot](full.yaml).
 - For the full pilot use a fresh work directory without records.md. Extract
   the ownership map and reports from the baseline with this command from

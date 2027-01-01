@@ -44,8 +44,10 @@ for d in {released,candidate}/*; do vally lint -e "$d/eval.yaml"; done
 for d in {released,candidate}/*; do
   (
     cd "$d"
+    skills=explicit-skills
+    [[ $d == candidate/* ]] && skills=skills
     TMPDIR="$PWD/tmp" vally eval -e eval.yaml --agent copilot-sdk \
-      --skill-dir "$PWD/explicit-skills" --workspace "$PWD/work" --in-place \
+      --skill-dir "$PWD/$skills" --workspace "$PWD/work" --in-place \
       --model gpt-6.1-terra --reasoning-effort low --timeout 120s --runs 1 \
       --workers 1 --max-retries 0 --output-dir "$PWD/results" --output jsonl > run.jsonl
     git -C work status --short

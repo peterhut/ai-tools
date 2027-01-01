@@ -1,13 +1,11 @@
 {
   "name": "analysis",
   "description": "Refine proposed changes, model domain language and decisions, and diagnose unexpected behaviour.",
-  "version": "0.17.0",
+  "version": "0.17.1",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
   },
   "repository": "https://github.com/peterhut/ai-tools",
-  "skills": [
-    "explicit-skills/"
-  ]
+  "skills": "skills/"
 }
