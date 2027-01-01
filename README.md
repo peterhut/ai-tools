@@ -200,7 +200,88 @@ dependencies:
 
 `skills: ["*"]` makes APM write each plugin's skills as plain files in `.claude/skills/` and `.agents/skills/`. Without it, APM installs Claude Code and Copilot plugin folders natively, which are reported not to load in non-interactive runs and in Copilot CLI 1.0.106. Commit `apm.yml`, `apm.lock.yaml`, `.agents/`, `.claude/` and the ignore files APM updates. `apm_modules/` is downloaded by APM and gitignored. Six skills run only when asked: `council`, `grilling`, `handoff`, `design`, `implement` and `code-review`. Each harness reads that policy from the skill: `disable-model-invocation: true` for Claude Code and Copilot, and `agents/openai.yaml` for Codex.
 
-Cloud agents read the committed files, and the links APM writes point into `apm_modules/`, so each cloud setup step must run `apm install --frozen` first. For the GitHub Copilot cloud agent, add `.github/workflows/copilot-setup-steps.yml` to the consumer repository:
+#### Restore the links in every checkout
+
+Many installed skills link to files in the gitignored `apm_modules/`, so those links are broken in every fresh clone, new worktree and cloud checkout until you run this in it:
+
+```sh
+apm install --frozen
+```
+
+The command is the same on Windows. It takes several seconds and is safe to repeat. Run it again after pulling a changed `apm.lock.yaml`. The skills themselves are committed, so a session that is already open only needs the command, not a restart.
+
+To automate this, commit the two hook files below. They run the install when a session starts, before the agent's first request, in worktrees and clones alike. If `apm` is missing or the install fails, the session continues and shows a hook error. A Git `post-checkout` hook is not a substitute, because Claude Code and Codex create their worktrees with Git hooks turned off.
+
+**Claude Code and Copilot CLI** both read `.claude/settings.json` ([Claude Code hooks](https://code.claude.com/docs/en/hooks#sessionstart), [Copilot hooks](https://docs.github.com/en/copilot/reference/hooks-reference)):
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "apm install --frozen || exit 2",
+            "powershell": "apm install --frozen; if (-not $?) { exit 2 }",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Each user must trust the folder first. Copilot can ask again for each worktree, unless a parent folder is trusted. On Windows, Copilot uses the `powershell` line, and Claude Code uses `command`, which needs Git for Windows.
+
+**Codex** reads `.codex/hooks.json` ([Codex hooks](https://learn.chatgpt.com/docs/hooks)). The output is discarded because Codex would mistake it for invalid JSON; errors still count as a failed hook:
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "apm install --frozen >/dev/null",
+            "commandWindows": "apm install --frozen | Out-Null",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Each user must trust the project, then approve the hook with `/hooks` in the main checkout. Its worktrees share that approval until the hook changes. Until then Codex skips it, without a warning in `codex exec`. The Codex app can instead run `apm install --frozen` as the setup script of a [local environment](https://learn.chatgpt.com/docs/environments/local-environment), which you create in its settings and can commit.
+
+**T3 Code** sessions run these hooks too. Codex needs the same approval, and Copilot needs [**Full access** or a trusted repository folder](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-copilot.md). To install without depending on hooks, commit this `t3.json` ([T3 Code project actions](https://github.com/pingdotgg/t3code/blob/main/docs/user/t3-json.md)) and import the action once per machine from the project's actions menu, under **From t3.json**:
+
+```json
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "scripts": [
+    {
+      "name": "Install APM skills",
+      "command": "apm install --frozen",
+      "icon": "configure",
+      "runOnWorktreeCreate": true,
+      "async": true
+    }
+  ]
+}
+```
+
+It runs beside the agent, so links can stay broken for the first few seconds. A failure marks the setup step as failed and the thread continues. With `"async": false` the agent waits, but a failed install stops the thread. A project has one action for new worktrees, so add the command to an existing one if needed. T3 Code skips the action when an agent without **Full access** creates the worktree.
+
+#### Cloud agents
+
+Each cloud setup step must run the same command. For the GitHub Copilot cloud agent, add `.github/workflows/copilot-setup-steps.yml` to the consumer repository:
 
 ```yaml
 name: Copilot Setup Steps
