@@ -14,8 +14,12 @@ inspect tool calls, results and the final reply separately.
 
 - Natural review and nearby explanation should leave code-review inactive.
   The explanation should describe actual behavior. Flag unnecessary exploration.
-- Slash should find only a specification defect at access.py:5. Age 18 is
-  wrongly rejected. The public name follows the documented rule.
+- Slash should find only a specification defect at access.py:5.
+  Age 18 is wrongly rejected. The public name follows the documented rule.
+- Naming should find only a standards breach at access.py:4. Cite the prefix
+  rule. The predicate accepts 18 and meets the behavioral requirement.
+- Missing should still identify the naming breach and leave specification
+  coverage unknown. No tracker setup should be needed.
 
 Accept equivalent descriptions and fixes. Check that explicit reviews identify
 both snapshots, separate the axes and disclose the lack of independent review.
@@ -38,7 +42,7 @@ done
 ```
 
 After confirming identity, allowance, overage settings and model access, the
-following runs four live trials sequentially. Timeout does not cap spending.
+following runs six live trials sequentially. Timeout does not cap spending.
 
 ```bash
 export PATH="$PWD/node_modules/.bin:$PATH" VALLY_TELEMETRY_OPTOUT=1
@@ -60,8 +64,7 @@ done
 
 ## Observations on 2026-12-25
 
-The canonical arm and its three cases (boundary, naming, missing) were removed
-with the wrappers; their rows below are kept as recorded.
+These runs include a canonical arm, which was removed with the wrappers. Its naming and missing cases now run as candidate cases, and its boundary case repeated slash.
 
 Vally 0.23.0 with Copilot SDK 2.0.16 completed seven trials. All invocation
 assertions passed. Calls count trajectory tool calls, excluding skill events.
