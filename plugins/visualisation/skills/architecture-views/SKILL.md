@@ -28,7 +28,7 @@ For a focused scenario already diagnosed in the conversation, reuse that evidenc
 
 ## Explore
 
-1. Read applicable `AGENTS.md` files, then `CONTEXT-MAP.md`/`CONTEXT.md` and relevant ADRs when present. Domain docs supply terminology and intent; they do not override contradictory current code.
+1. Read applicable `AGENTS.md` files, then the glossary (`GLOSSARY-MAP.md`/`GLOSSARY.md`, or the repository's own, such as `CONTEXT.md`) and relevant ADRs when present. Domain docs supply terminology and intent; they do not override contradictory current code.
 2. Follow high-signal evidence from broad to narrow: manifests and project references, runtime/deployment configuration, entry points and composition roots, then only the modules needed for the question. When selected, use the scenario to bound the relevant slice rather than treating all available evidence as diagram content. For Process, trace the selected scenario end to end.
 3. Maintain a scratch evidence map. Every element and relationship must be observed, documented, inferred, or in conflict, with confidence and source evidence. Surface contradictions instead of reconciling them silently.
 

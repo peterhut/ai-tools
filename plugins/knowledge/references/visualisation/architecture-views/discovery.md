@@ -7,7 +7,7 @@ Discover only enough architecture to answer the framed question. Keep inventorie
 Use these sources in this order of authority for different kinds of claim:
 
 1. **Source and configuration**: current implementation and runtime reality.
-2. **`CONTEXT-MAP.md` / `CONTEXT.md`**: canonical domain terms and meaning that code cannot reveal reliably.
+2. **`GLOSSARY-MAP.md` / `GLOSSARY.md`**, or the repository's own glossary, such as `CONTEXT.md`: canonical domain terms and meaning that code cannot reveal reliably.
 3. **Accepted ADRs**: architectural intent and trade-offs. Respect supersession metadata.
 4. **Tests, telemetry, and generated metadata**: corroborating behavior.
 5. **Inference**: allowed when evidence is incomplete, but label it and state the basis.
