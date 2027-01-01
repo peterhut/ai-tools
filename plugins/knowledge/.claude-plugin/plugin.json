@@ -1,7 +1,7 @@
 {
   "name": "knowledge",
   "description": "Spot relevant developments, weigh evidence for a decision, maintain reusable team knowledge and generate traceable specifications, designs and assessments.",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
