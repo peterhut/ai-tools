@@ -1,6 +1,7 @@
 ---
 name: code-review
 description: Review a PR, branch, commit range or uncommitted changes against the agreed specification and repository standards separately.
+disable-model-invocation: true
 ---
 
 # Code review

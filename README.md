@@ -98,7 +98,7 @@ dotnet run .\tools\AgentAwake.cs -- --self-test
 
 ## Plugin marketplaces
 
-[Codex](.agents/plugins/marketplace.json) and [GitHub Copilot CLI](.github/plugin/marketplace.json)
+[Codex](.agents/plugins/marketplace.json), [GitHub Copilot CLI](.github/plugin/marketplace.json) and [Claude Code](.claude-plugin/marketplace.json)
 publish the same seven plugins. Choose the contribution you want to make and
 add the shared capabilities you need. A person can switch roles, even within
 one incident.
@@ -153,8 +153,81 @@ copilot plugin install development@ai-tools
 copilot plugin install core@ai-tools
 ```
 
+For Claude Code, run the same steps with `claude`.
+
+```sh
+claude plugin marketplace add .
+claude plugin install analysis@ai-tools
+claude plugin install development@ai-tools
+claude plugin install core@ai-tools
+```
+
 Start a new session after installation. Install Core separately for tracked work.
 You also need tracker access and permission for any writes.
+
+### Use the plugins in other repositories
+
+Installing from this checkout keeps the plugins local to it. To give another repository all 28 skills in Claude Code, Codex and Copilot from committed files, use [APM](https://microsoft.github.io/apm/). Add this `apm.yml` to the consumer repository and run `apm install`:
+
+```yaml
+name: my-project
+version: 0.1.0
+targets: [claude, codex, copilot]
+dependencies:
+  apm:
+    - git: https://github.com/peterhut/ai-tools
+      path: plugins/analysis
+      skills: ["*"]
+    - git: https://github.com/peterhut/ai-tools
+      path: plugins/development
+      skills: ["*"]
+    - git: https://github.com/peterhut/ai-tools
+      path: plugins/review
+      skills: ["*"]
+    - git: https://github.com/peterhut/ai-tools
+      path: plugins/core
+      skills: ["*"]
+    - git: https://github.com/peterhut/ai-tools
+      path: plugins/knowledge
+      skills: ["*"]
+    - git: https://github.com/peterhut/ai-tools
+      path: plugins/improvement
+      skills: ["*"]
+    - git: https://github.com/peterhut/ai-tools
+      path: plugins/visualisation
+      skills: ["*"]
+```
+
+`skills: ["*"]` makes APM write each plugin's skills as plain files in `.claude/skills/` and `.agents/skills/`. Without it, APM installs Claude Code and Copilot plugin folders natively, which are reported not to load in non-interactive runs and in Copilot CLI 1.0.106. Commit `apm.yml`, `apm.lock.yaml`, `.agents/`, `.claude/` and the ignore files APM updates. `apm_modules/` is downloaded by APM and gitignored. Six skills run only when asked: `council`, `grilling`, `handoff`, `design`, `implement` and `code-review`. Each harness reads that policy from the skill: `disable-model-invocation: true` for Claude Code and Copilot, and `agents/openai.yaml` for Codex.
+
+Cloud agents read the committed files, and the links APM writes point into `apm_modules/`, so each cloud setup step must run `apm install --frozen` first. For the GitHub Copilot cloud agent, add `.github/workflows/copilot-setup-steps.yml` to the consumer repository:
+
+```yaml
+name: Copilot Setup Steps
+on: workflow_dispatch
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/apm-action@v1
+        with:
+          setup-only: 'true'
+          apm-version: '1.0.2'
+      - run: apm install --frozen
+```
+
+For Claude Code on the web and Codex cloud, put this in the environment's setup script:
+
+```sh
+curl -sSL https://aka.ms/apm-unix | sh -s -- --prefix "$HOME/.local"
+export PATH="$HOME/.local/bin:$PATH"
+apm install --frozen
+```
+
+`peterhut/ai-tools` is a public repository, so these steps need no token for the plugins. A consumer's private packages need their own credentials.
 
 ### Upgrade from the four-plugin marketplace
 
@@ -673,19 +746,23 @@ Use the same package shape as `visualisation`:
 
 ```text
 plugins/<plugin-name>/
+├── .claude-plugin/plugin.json  # Claude Code manifest
 ├── .codex-plugin/plugin.json   # Codex manifest
 ├── plugin.json                 # Copilot CLI manifest
 └── skills/<skill-name>/SKILL.md
 ```
 
-The plugin folder and both `plugin.json` `name` values must use the same normalized
-identifier. Register the plugin in both marketplaces:
+The plugin folder and all `name` values must use the same normalized identifier.
+Keep the three manifests at the same version, and the plugin check enforces it.
+Register the plugin in all three marketplaces:
 
 - **Codex** — add an entry to `.agents/plugins/marketplace.json` with
   `source.source: "local"`, `source.path: "./plugins/<plugin-name>"`, an
   installation policy, an authentication policy, and a category.
 - **Copilot CLI** — add an entry to `.github/plugin/marketplace.json`'s `plugins`
   array: `{ "name": "<plugin-name>", "source": "plugins/<plugin-name>", "description": "..." }`.
+- **Claude Code** — add an entry to `.claude-plugin/marketplace.json`'s `plugins`
+  array: `{ "name": "<plugin-name>", "source": "./plugins/<plugin-name>", "description": "..." }`.
 
 Keep marketplace paths relative to the repository root. Run the plugin check below
 before publishing a new package.

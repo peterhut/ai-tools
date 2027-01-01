@@ -1,6 +1,7 @@
 ---
 name: implement
 description: Coordinate an engineering change from alignment through implementation, integrated review, PR delivery, and retrospective.
+disable-model-invocation: true
 ---
 
 # Implementation

@@ -1,7 +1,7 @@
 {
   "name": "review",
   "description": "Help people review changes, check specifications and repository standards, assess design tradeoffs and maintainability.",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "author": {
     "name": "Peter Hut",
     "url": "https://github.com/peterhut"
@@ -17,8 +17,5 @@
     "tradeoffs",
     "rationale"
   ],
-  "skills": [
-    "explicit-skills/",
-    "skills/"
-  ]
+  "skills": "skills/"
 }

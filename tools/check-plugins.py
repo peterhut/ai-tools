@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGINS = ROOT / "plugins"
 FRONT_MATTER_KEYS = {"name", "description", "license", "allowed-tools", "metadata",
                      "disable-model-invocation"}
+# Skills that run only when the user asks. The canonical skills/ copy carries the flag,
+# so Claude Code, Copilot (native and APM) and Codex (agents/openai.yaml) all honour it.
+EXPLICIT_ONLY = {"council", "grilling", "handoff", "design", "implement", "code-review"}
+CLAUDE_FIELDS = ("name", "description", "author", "repository")
 
 
 def bundles():
@@ -69,9 +73,11 @@ def check_manifests(plugin):
     errors = []
     copilot = read_json(plugin / "plugin.json", errors)
     codex = read_json(plugin / ".codex-plugin/plugin.json", errors)
+    claude = read_json(plugin / ".claude-plugin/plugin.json", errors)
     if errors:
         return errors
-    for label, manifest in (("plugin.json", copilot), (".codex-plugin/plugin.json", codex)):
+    for label, manifest in (("plugin.json", copilot), (".codex-plugin/plugin.json", codex),
+                            (".claude-plugin/plugin.json", claude)):
         where = f"{plugin.name}/{label}"
         if manifest.get("name") != plugin.name:
             errors.append(f"{where}: name must be {plugin.name}")
@@ -79,21 +85,21 @@ def check_manifests(plugin):
             errors.append(f"{where}: description is required")
         if not re.fullmatch(r"(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}", str(manifest.get("version"))):
             errors.append(f"{where}: version must be MAJOR.MINOR.PATCH, with no suffix")
-    if copilot.get("version") != codex.get("version"):
-        errors.append(f"{plugin.name}: the two manifests have different versions")
+    for label, manifest in (("plugin.json", copilot), (".codex-plugin/plugin.json", codex),
+                            (".claude-plugin/plugin.json", claude)):
+        if manifest.get("version") != copilot.get("version"):
+            errors.append(f"{plugin.name}/{label}: version must match plugin.json")
+    for field in CLAUDE_FIELDS:
+        if claude.get(field) != copilot.get(field):
+            errors.append(f"{plugin.name}/.claude-plugin/plugin.json: {field} must match plugin.json")
+    if claude.get("skills", "./skills/") != "./skills/":
+        errors.append(f"{plugin.name}/.claude-plugin/plugin.json: skills must be ./skills/ or absent")
 
-    # Codex must not see explicit-skills. Copilot searches it first, and may then skip
-    # skills/ only when every skill there has an explicit-skills entrypoint.
-    declared = copilot.get("skills")
-    declared = declared if isinstance(declared, list) else [declared]
-    skills, explicit = plugin / "skills", plugin / "explicit-skills"
-    allowed = [["skills/"]]
-    if explicit.is_dir():
-        allowed = [["explicit-skills/", "skills/"]]
-        if {path.name for path in skills.iterdir()} <= {path.name for path in explicit.iterdir()}:
-            allowed.append(["explicit-skills/"])
-    if declared not in allowed:
-        errors.append(f"{plugin.name}/plugin.json: skills must be one of {allowed}")
+    # APM and Copilot read skill folders from plugin.json, and a name that appears in two
+    # folders installs in neither. Only skills/ is declared; explicit-skills/ holds the
+    # Copilot-specific wrappers that the evaluations and docs use directly.
+    if copilot.get("skills") not in ("skills/", ["skills/"]):
+        errors.append(f"{plugin.name}/plugin.json: skills must be skills/")
     if codex.get("skills") != "./skills/":
         errors.append(f"{plugin.name}/.codex-plugin/plugin.json: skills must be ./skills/")
 
@@ -134,10 +140,18 @@ def check_skill(path):
         errors.append(f"{where}: description must be 1-1024 characters without < or >")
     if unknown := set(meta) - FRONT_MATTER_KEYS:
         errors.append(f"{where}: unknown front matter keys {sorted(map(str, unknown))}")
-    if "disable-model-invocation" in meta and "explicit-skills" not in path.parts:
-        errors.append(f"{where}: disable-model-invocation belongs only in explicit-skills")
+    # Only deployed skill folders carry the policy; references/ copies are read as files.
+    deployed = path.parent.parent.name in ("skills", "explicit-skills")
+    canonical = deployed and "explicit-skills" not in path.parts
+    explicit_only = canonical and path.parent.name in EXPLICIT_ONLY
+    if "disable-model-invocation" in meta and not isinstance(meta["disable-model-invocation"], bool):
+        errors.append(f"{where}: disable-model-invocation must be true or false")
+    if canonical and (meta.get("disable-model-invocation") is True) != explicit_only:
+        errors.append(f"{where}: disable-model-invocation: true must match the explicit-only list")
 
     agent = path.parent / "agents/openai.yaml"
+    if explicit_only and not agent.is_file():
+        errors.append(f"{where}: explicit-only skills need agents/openai.yaml for Codex")
     if agent.is_file():
         where = agent.relative_to(ROOT)
         config = read_yaml(agent.read_text(encoding="utf-8"), where, errors)
@@ -147,6 +161,8 @@ def check_skill(path):
         allow = mapping(config.get("policy")).get("allow_implicit_invocation", True)
         if not isinstance(allow, bool):
             errors.append(f"{where}: policy.allow_implicit_invocation must be true or false")
+        if explicit_only and allow is not False:
+            errors.append(f"{where}: explicit-only skills must set allow_implicit_invocation: false")
     return errors
 
 
@@ -154,7 +170,8 @@ def check_marketplaces(names):
     errors = []
     for file, source in ((".agents/plugins/marketplace.json",
                           lambda name: {"source": "local", "path": f"./plugins/{name}"}),
-                         (".github/plugin/marketplace.json", lambda name: f"plugins/{name}")):
+                         (".github/plugin/marketplace.json", lambda name: f"plugins/{name}"),
+                         (".claude-plugin/marketplace.json", lambda name: f"./plugins/{name}")):
         entries = read_json(ROOT / file, errors).get("plugins", [])
         listed = {entry.get("name"): entry.get("source") for entry in entries}
         if len(listed) != len(entries) or listed != {name: source(name) for name in names}:
@@ -168,7 +185,8 @@ def git(*args):
 
 def check_release(plugin, base):
     package = f"plugins/{plugin}"
-    paths = [f"{package}/{part}" for part in ("skills", "explicit-skills", "references")]
+    paths = [f"{package}/{part}" for part in ("skills", "explicit-skills", "references", "plugin.json",
+                                               ".codex-plugin", ".claude-plugin")]
     if not git("diff", "--name-only", base, "--", *paths):
         return
     manifest = f"{package}/plugin.json"
